@@ -277,12 +277,14 @@ static uint16_t sendBufferAndCrcNonBlocking(const byte *buffer, size_t start, si
 */
 static void sendSerialPayloadNonBlocking(uint16_t payloadLength)
 {
-  //Start new transmission session
+  // Start new transmission session - fully non-blocking
+  // serialBytesRxTx encoding:
+  //   0 = length byte 0 (MSB) not sent
+  //   1 = length byte 1 (LSB) not sent
+  //   >=2 = payload+CRC index = serialBytesRxTx - 2
   serialStatusFlag = SERIAL_TRANSMIT_INPROGRESS;
-  serialWrite(payloadLength);
   serialPayloadLength = payloadLength;
-  serialBytesRxTx = sendBufferAndCrcNonBlocking(serialPayload, 0, payloadLength);
-  serialStatusFlag = serialBytesRxTx==payloadLength+sizeof(crc_t) ? SERIAL_INACTIVE : SERIAL_TRANSMIT_INPROGRESS;
+  serialBytesRxTx = 0;
 }
 
 // ====================================== TS Message Support =============================
@@ -493,14 +495,30 @@ void serialReceive(void)
       legacySerialCommand();
       return;
     }
+    // Always allow Q and S in legacy mode for connection detection (even after ALLOW_LEGACY_COMMS cleared)
+    else if( (highByte == 'Q') || (highByte == 'S') )
+    {
+      legacySerialCommand();
+      return;
+    }
     else
     {
       serialReceiveStartTime = millis();
       serialPayloadLength = readSerialIntegralTimeout<uint16_t>();
       if (!isRxTimeout()) 
       {
-        serialBytesRxTx = 0U;
-        serialStatusFlag = SERIAL_RECEIVE_INPROGRESS; //Flag the serial receive as being in progress
+        // VALIDAÇÃO CRÍTICA: Evita buffer overflow
+        if (serialPayloadLength > SERIAL_BUFFER_SIZE)
+        {
+          sendReturnCodeMsg(SERIAL_RC_RANGE_ERR);
+          flushRXbuffer();
+          serialStatusFlag = SERIAL_INACTIVE;
+        }
+        else
+        {
+          serialBytesRxTx = 0U;
+          serialStatusFlag = SERIAL_RECEIVE_INPROGRESS;
+        }
       }
     }
   }
@@ -567,8 +585,26 @@ void serialTransmit(void)
       break;
 
     case SERIAL_TRANSMIT_INPROGRESS:
-      serialBytesRxTx = sendBufferAndCrcNonBlocking(serialPayload, serialBytesRxTx, serialPayloadLength);
-      serialStatusFlag = serialBytesRxTx==serialPayloadLength+sizeof(crc_t) ? SERIAL_INACTIVE : SERIAL_TRANSMIT_INPROGRESS;
+      // State machine: send length (2 bytes, BE) then payload+CRC, all non-blocking
+      if (serialBytesRxTx == 0) {
+        // Send length MSB
+        byte lenMsb = (byte)(serialPayloadLength >> 8);
+        serialBytesRxTx += writeNonBlocking(&lenMsb, 1);
+      } else if (serialBytesRxTx == 1) {
+        // Send length LSB
+        byte lenLsb = (byte)(serialPayloadLength & 0xFF);
+        serialBytesRxTx += writeNonBlocking(&lenLsb, 1);
+      } else {
+        // Send payload + CRC (index = serialBytesRxTx - 2)
+        size_t payloadCrcIndex = serialBytesRxTx - 2;
+        size_t payloadCrcTotal = serialPayloadLength + sizeof(crc_t);
+        if (payloadCrcIndex < payloadCrcTotal) {
+          payloadCrcIndex = sendBufferAndCrcNonBlocking(serialPayload, payloadCrcIndex, serialPayloadLength);
+          serialBytesRxTx = payloadCrcIndex + 2;
+        }
+      }
+      // Complete when length(2) + payload + CRC all sent
+      serialStatusFlag = (serialBytesRxTx >= 2 + serialPayloadLength + sizeof(crc_t)) ? SERIAL_INACTIVE : SERIAL_TRANSMIT_INPROGRESS;
       break;
 
     default: // Nothing to do
@@ -583,6 +619,7 @@ void processSerialCommand(void)
 
     case 'A': // send x bytes of realtime values in legacy support format
       generateLiveValues(0, LOG_ENTRY_SIZE); 
+      sendSerialPayloadNonBlocking(LOG_ENTRY_SIZE + 1U);
       break;
 
     case 'b': // New EEPROM burn command to only burn a single page at a time 

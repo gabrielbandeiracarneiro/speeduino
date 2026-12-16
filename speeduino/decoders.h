@@ -51,6 +51,11 @@
 #define BIT_DECODER_TOOTH_ANG_CORRECT   6 //Whether or not the triggerToothAngle variable is currently accurate. Some patterns have times when the triggerToothAngle variable cannot be accurately set.
 
 #define TRIGGER_FILTER_OFF              0
+#define TRIGGER_FILTER_LEGACY_PCT       1  // Legacy percentage-based (25/50/75%)
+#define TRIGGER_FILTER_FIXED_US         2  // Fixed microseconds (uses triggerFixedFilterUs)
+#define TRIGGER_FILTER_ADAPTIVE_MEDIAN  3  // Adaptive median of last 8 gaps
+
+// Legacy aliases for backward compatibility
 #define TRIGGER_FILTER_LITE             1
 #define TRIGGER_FILTER_MEDIUM           2
 #define TRIGGER_FILTER_AGGRESSIVE       3

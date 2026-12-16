@@ -1,0 +1,64 @@
+=== Speeduino Serial Test (FORMATO CORRETO) ===
+Porta: COM3 @ 115200 baud
+
+Aguardando estabiliza��o (2s)...
+
+=== TESTE 1: Comando Q (vers�o) ===
+Bytes recebidos: 16
+Hex: 737065656475696e6f20323032353031
+Texto: speeduino 202501
+
+=== TESTE 2: r 0x30 offset=140 len=8 (FORMATO CORRETO) ===
+Enviando: 7200308c000800 (r + ignored + 0x30 + offset=140 + len=8)
+Bytes recebidos: 8
+Hex: 0000000000000000
+Traceback (most recent call last):
+  File "D:\speeduino\test_live_serial_fixed.py", line 103, in main
+    print("\u2717 FALHA - Resposta inv�lida ou timeout")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gabriel\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2717' in position 0: character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\speeduino\test_live_serial_fixed.py", line 170, in <module>
+    main()
+    ~~~~^^
+  File "D:\speeduino\test_live_serial_fixed.py", line 136, in main
+    print(f"\n\u2717 ERRO INESPERADO: {e}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gabriel\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2717' in position 2: character maps to <undefined>
+
+
+python test_live_serial_fixed.py
+=== Speeduino Serial Test (FORMATO CORRETO) ===
+Porta: COM3 @ 115200 baud
+
+Aguardando estabilização (2s)...
+
+=== TESTE 1: Comando Q (versão) ===
+Bytes recebidos: 16
+Hex: 737065656475696e6f20323032353031
+Texto: speeduino 202501
+
+=== TESTE 2: r 0x30 offset=140 len=8 (FORMATO CORRETO) ===
+Enviando: 7200308c000800 (r + ignored + 0x30 + offset=140 + len=8)
+Bytes recebidos: 8
+Hex: 0000000000000000
+✗ FALHA - Resposta inválida ou timeout
+  Primeiro byte: 0x00 (esperado 0x00)
+  Len: 8 (esperado >= 9)
+
+=== TESTE 3: p page=0 offset=140 len=8 ===
+Enviando: 7000008c000800
+Bytes recebidos: 8
+Hex: 0000000000000000
+✓ SUCESSO (page 0):
+  Trip: 0 dam = 0.00 km
+  Fuel: 0 ml = 0.000 L

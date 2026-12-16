@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de imagens DWIN - Painel completo</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+body { margin: 0; padding: 16px; background: #222; color: #fff; font-family: Arial, sans-serif; }
+canvas { display: block; border: 1px solid #555; margin-bottom: 12px; max-width: 100%; }
+label { display: block; margin: 8px 0; }
+input[type=range] { width: 500px; max-width: 90%; vertical-align: middle; }
+button, select { padding: 10px 18px; font-size: 16px; cursor: pointer; }
+.controle { padding: 10px; margin: 10px 0; background: #303030; border-radius: 6px; }
+.valor { display: inline-block; min-width: 45px; color: #159DD0; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<canvas id="tela"></canvas>
+
+<div class="controle">
+  <label>Display:
+    <select id="lado">
+      <option value="esq">Esquerdo (RPM, combustível, marcha)</option>
+      <option value="dir">Direito (velocidade, temperatura)</option>
+      <option value="diag_esq">Diagnóstico Speeduino - tela esquerda (1/2)</option>
+      <option value="diag_dir">Diagnóstico Speeduino - tela direita (2/2)</option>
+    </select>
+  </label>
+  <strong>Ajustes da curva</strong>
+  <label>Início da curva
+    <input type="range" id="inicioCurva" min="160" max="500" step="1" value="390">
+    <span class="valor" id="vInicio">390</span></label>
+  <label>Tamanho da curva
+    <input type="range" id="tamanhoCurva" min="160" max="500" step="1" value="450">
+    <span class="valor" id="vTamanho">450</span></label>
+</div>
+
+<div id="gEsq">
+  <label>RPM <input type="range" id="rpm" min="0" max="6000" step="25" value="2500"> <span id="vRpm"></span></label>
+  <label>Combustível <input type="range" id="comb" min="0" max="100" step="1" value="65"> <span id="vComb"></span></label>
+  <label>Marcha <select id="marcha"></select></label>
+</div>
+<div id="gDir" style="display:none">
+  <label>Velocidade <input type="range" id="vel" min="0" max="160" step="1" value="80"> <span id="vVel"></span></label>
+  <label>Temperatura <input type="range" id="temp" min="60" max="120" step="1" value="90"> <span id="vTemp"></span></label>
+</div>
+
+<label><input type="checkbox" id="exemplo" checked> Mostrar valores de exemplo na prévia (nas imagens exportadas eles não aparecem)</label>
+<label><input type="checkbox" id="indAtivos"> Mostrar indicadores ativos na prévia</label>
+<label><input type="checkbox" id="recortar"> Exportar combustível/temperatura recortados (para usar como ícone)</label>
+
+<button id="gerar">Gerar ZIP do display selecionado</button>
+<span id="status"></span>
+
+<script>
+// ===== CONFIGURAÇÃO =====
+const LARGURA = 800, ALTURA = 480, QUALIDADE = 0.95;
+const COR_FUNDO = "#111", COR_TRILHA = "#333", COR_BARRA = "#159DD0";
+const BASE = ALTURA - 28;
+const MEDIDA = 20; // distância (para dentro) onde o espaçamento é igual
+
+// maj = intervalo dos números, sub = divisões por intervalo
+const CFG = {
+  esq: { max: 6000, maj: 1000, sub: 10, div: 1000, passo: 25, fonte: 34 },
+  dir: { max: 160, maj: 10, sub: 10, div: 1, passo: 1, fonte: 28, margem: 30 }
+};
+
+const RC = {
+  comb: { x: 704, y: 105, w: 96, h: 260 },
+  temp: { x: 0, y: 105, w: 100, h: 320 },
+  marcha: { x: 290, y: 95, w: 220, h: 290 }
+};
+const MARCHAS = ["N", "1", "2", "3", "4", "5", "6", "R"];
+
+// Símbolos no padrão ISO 2575 (48x48)
+const SETA = "M 3 24 L 21 7 V 17 H 45 V 31 H 21 V 41 Z";
+const LANTERNA = "M 21 12 C 12 12 8 17 8 24 C 8 31 12 36 21 36 Z M 27 12 C 36 12 40 17 40 24 C 40 31 36 36 27 36 Z M 2 17 L 5 19 M 2 24 H 5 M 2 31 L 5 29 M 46 17 L 43 19 M 46 24 H 43 M 46 31 L 43 29";
+const ALTO = "M 18 8 C 36 8 44 14 44 24 C 44 34 36 40 18 40 Z M 14 12 H 2 M 14 20 H 2 M 14 28 H 2 M 14 36 H 2";
+const OLEO = "M 14 24 H 36 L 40 28 V 38 H 14 Z M 22 24 V 19 H 30 V 24 M 14 28 L 3 18 M 4 25 Q 7 29 4 32 Q 1 29 4 25 M 40 29 H 45 V 35 H 40 M 19 33 Q 22 30 25 33 T 31 33";
+const BATERIA = "M 4 14 H 44 V 38 H 4 Z M 10 14 V 8 H 18 V 14 M 30 14 V 8 H 38 V 14 M 11 26 H 19 M 29 26 H 37 M 33 22 V 30";
+const MOTOR = "M 12 18 H 17 V 12 H 22 V 9 H 30 V 12 H 35 L 38 16 H 44 V 34 H 38 L 35 31 H 17 L 12 26 Z M 5 20 V 30 M 5 25 H 12 M 22 21 H 36 M 22 26 H 36";
+const FREIO = "M 24 12 A 12 12 0 1 0 24.01 12 Z M 24 17 V 25 M 24 30 V 30.5 M 9 10 A 20 20 0 0 0 9 38 M 39 10 A 20 20 0 0 1 39 38";
+const FLUIDO = "M 19 8 H 29 M 21 8 V 15 L 11 22 V 40 H 37 V 22 L 27 15 V 8 M 11 32 Q 15 29 19 32 T 27 32 T 35 32 M 24 24 V 27 M 24 30 V 30.2";
+
+// nome, cor, desenho, 0=contorno 1=preenchido 2=ambos, espelhado, posição X
+const IND = {
+  esq: [
+    ["pisca_esq", "#2ECC40", SETA, 1, 0, 120],
+    ["oleo", "#E74C3C", OLEO, 0, 0, 190],
+    ["fluido_freio", "#E74C3C", FLUIDO, 0, 0, 260],
+    ["alternador", "#E74C3C", BATERIA, 0, 0, 330],
+    ["injecao", "#F1C40F", MOTOR, 0, 0, 400]
+  ],
+  dir: [
+    ["lanterna", "#2ECC40", LANTERNA, 2, 0, 470],
+    ["farol_alto", "#159DD0", ALTO, 2, 0, 540],
+    ["freio", "#E74C3C", FREIO, 0, 0, 610],
+    ["pisca_dir", "#2ECC40", SETA, 1, 1, 680]
+  ]
+};
+const indRect = i => ({ x: IND[lado][i][5] - 27, y: 413, w: 54, h: 54 });
+
+// rótulo, unidade, x, y, valor de exemplo
+const CAMPOS = {
+  esq: [
+    ["PRESSÃO ÓLEO", "bar", 215, 215, "4.2"],
+    ["PRESSÃO COMB.", "bar", 215, 305, "3.0"],
+    ["SONDA LAMBDA", "λ", 585, 215, "1.00"],
+    ["BATERIA", "V", 585, 305, "13.8"]
+  ],
+  dir: [
+    ["CONSUMO INST.", "km/l", 585, 215, "12.4"],
+    ["CONSUMO MÉDIO", "km/l", 585, 305, "10.8"],
+    ["HORA", "", 182, 125, "12:34"],
+    ["PNEU DE", "psi", 140, 215, "30"],
+    ["PNEU DD", "psi", 225, 215, "30"],
+    ["PNEU TE", "psi", 140, 305, "28"],
+    ["PNEU TD", "psi", 225, 305, "28"],
+    ["ODÔMETRO (km)", "", 170, 410, "012345"],
+    ["TRIP (km)", "", 350, 410, "123.4"]
+  ]
+};
+
+const tela = document.getElementById("tela");
+tela.width = LARGURA;
+tela.height = ALTURA;
+const ctx = tela.getContext("2d");
+
+let lado = "esq";
+let diag = false;
+let dBarra = "";
+let caminho, comprimento = 0, tabela = [], total = 0;
+
+const inputInicio = document.getElementById("inicioCurva");
+const inputTamanho = document.getElementById("tamanhoCurva");
+
+// ===== GEOMETRIA DINÂMICA (calibrada) =====
+function atualizarGeometria() {
+  const inicio = Number(inputInicio.value);
+  const tamanho = Number(inputTamanho.value);
+  const deltaY = inicio - 28;
+  const deltaX = tamanho - 28;
+  const fator = 0.5522848;
+  const controleY = inicio - deltaY * fator;
+  const controleX = tamanho - deltaX * fator;
+
+  dBarra = `M 28 ${BASE} L 28 ${inicio}
+    C 28 ${controleY}, ${controleX} 28, ${tamanho} 28
+    L 792 28`;
+
+  caminho = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  caminho.setAttribute("d", dBarra);
+  comprimento = caminho.getTotalLength();
+  construirTabela();
+
+  document.getElementById("vInicio").textContent = inicio;
+  document.getElementById("vTamanho").textContent = tamanho;
+  previa();
+}
+
+function obterPonto(pos) {
+  const p = caminho.getPointAtLength(pos);
+  const a = caminho.getPointAtLength(Math.max(0, pos - 0.5));
+  const b = caminho.getPointAtLength(Math.min(comprimento, pos + 0.5));
+  const m = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+  return { x: p.x, y: p.y, nx: -(b.y - a.y) / m, ny: (b.x - a.x) / m };
+}
+
+// Display direito: barra espelhada
+function pt(pos) {
+  const p = obterPonto(pos);
+  return lado === "dir" ? { x: LARGURA - p.x, y: p.y, nx: -p.nx, ny: p.ny } : p;
+}
+
+function construirTabela() {
+  tabela = [];
+  total = 0;
+  let anterior = null;
+  const passos = Math.ceil(comprimento * 2);
+  for (let i = 0; i <= passos; i++) {
+    const posicao = comprimento * i / passos;
+    const p = obterPonto(posicao);
+    const x = p.x + p.nx * MEDIDA, y = p.y + p.ny * MEDIDA;
+    if (anterior) total += Math.hypot(x - anterior.x, y - anterior.y);
+    tabela.push({ posicao, distancia: total });
+    anterior = { x, y };
+  }
+}
+
+function posicao(valor, max) {
+  const alvo = (total - (CFG[lado].margem || 0)) * valor / max;
+  const i = tabela.findIndex(t => t.distancia >= alvo);
+  if (i === 0) return 0;
+  if (i < 0) return comprimento;
+  const a = tabela[i - 1], b = tabela[i];
+  const f = (alvo - a.distancia) / (b.distancia - a.distancia || 1);
+  return a.posicao + (b.posicao - a.posicao) * f;
+}
+
+// ===== DESENHO =====
+function linha(x1, y1, x2, y2, cor, esp) {
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.strokeStyle = cor;
+  ctx.lineWidth = esp;
+  ctx.stroke();
+}
+
+function desenharBarra(valor) {
+  const c = CFG[lado];
+  const forma = new Path2D(dBarra);
+
+  ctx.save();
+  if (lado === "dir") { ctx.translate(LARGURA, 0); ctx.scale(-1, 1); }
+  ctx.lineWidth = 40;
+  ctx.lineCap = "butt";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = COR_TRILHA;
+  ctx.stroke(forma);
+  if (valor > 0) {
+    ctx.setLineDash([posicao(valor, c.max), comprimento * 2]);
+    ctx.strokeStyle = COR_BARRA;
+    ctx.stroke(forma);
+  }
+  ctx.restore();
+
+  // Segmentos SOBRE a barra (da borda interna para a externa)
+  ctx.font = `bold ${c.fonte}px Arial`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const n = c.max / c.maj * c.sub;
+
+  for (let i = 0; i <= n; i++) {
+    const v = i * c.max / n;
+    const p = pt(posicao(v, c.max));
+    const principal = i % c.sub === 0;
+    const fim = principal ? -20 : -2;
+
+    linha(p.x + p.nx * 20, p.y + p.ny * 20,
+          p.x + p.nx * fim, p.y + p.ny * fim,
+          "#fff", principal ? 3 : 2);
+
+    if (principal) {
+      const t = String(v / c.div);
+      const w = ctx.measureText(t).width;
+      const lx = Math.min(Math.max(p.x + p.nx * 48, w / 2 + 4), LARGURA - w / 2 - 4);
+      ctx.fillStyle = "#fff";
+      ctx.fillText(t, lx, p.y + p.ny * 48);
+    }
+  }
+}
+
+function iconeCombustivel(x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(3, 0, 21, 37);
+  ctx.fillRect(0, 36, 27, 4);
+  ctx.fillStyle = COR_FUNDO;
+  ctx.fillRect(7, 4, 13, 11);
+  ctx.strokeStyle = "#fff";
+  ctx.lineWidth = 3;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.stroke(new Path2D("M 24 19 Q 30 19 30 24 L 30 30 Q 30 34 33.5 34 Q 37 34 37 30 L 37 12 L 30 5"));
+  ctx.restore();
+}
+
+function iconeTemperatura(x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.strokeStyle = ctx.fillStyle = "#fff";
+  ctx.lineWidth = 3;
+  ctx.lineCap = ctx.lineJoin = "round";
+  ctx.stroke(new Path2D("M 9 24 V 8 A 5 5 0 0 1 19 8 V 24 A 9 9 0 1 1 9 24 Z"));
+  ctx.beginPath();
+  ctx.arc(14, 31, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+// Medidor vertical: segmentos sobre a barra, borda voltada para o centro
+function medidor(x, v0, v1, valor, digitos, borda) {
+  const topo = 115, alt = 240, base = topo + alt;
+
+  ctx.fillStyle = COR_TRILHA;
+  ctx.fillRect(x, topo, 28, alt);
+  const h = alt * (valor - v0) / (v1 - v0);
+  ctx.fillStyle = COR_BARRA;
+  ctx.fillRect(x, base - h, 28, h);
+
+  const b = borda === "E" ? x : x + 28;
+  const sinal = borda === "E" ? 1 : -1;
+  linha(b, topo, b, base, "#777", 2);
+  linha(x, topo, x + 28, topo, "#777", 2);
+  linha(x, base, x + 28, base, "#777", 2);
+
+  ctx.font = "bold 18px Arial";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+
+  for (let v = v0; v <= v1; v += digitos ? 2 : 10) {
+    const y = base - alt * (v - v0) / (v1 - v0);
+    const principal = digitos ? v % 10 === 0 : v % 50 === 0;
+    linha(b, y, b + sinal * (principal ? 28 : 16), y, "#fff", principal ? 3 : 2);
+    if (digitos && principal) {
+      ctx.fillStyle = "#fff";
+      ctx.fillText(v, b + 8, y);
+    }
+  }
+}
+
+function marcha(i) {
+  ctx.font = "bold 260px Arial";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fff";
+  ctx.fillText(MARCHAS[i], 400, 235);
+}
+
+function indicador(i, ligado) {
+  const [, cor, d, preencher, espelhar, cx] = IND[lado][i];
+  ctx.save();
+  ctx.translate(espelhar ? cx + 24 : cx - 24, 416);
+  if (espelhar) ctx.scale(-1, 1);
+  ctx.globalAlpha = ligado ? 1 : 0.15;
+  ctx.strokeStyle = ctx.fillStyle = cor;
+  ctx.lineWidth = 3;
+  ctx.lineJoin = ctx.lineCap = "round";
+  const p = new Path2D(d);
+  if (preencher) ctx.fill(p);
+  if (preencher !== 1) ctx.stroke(p);
+  ctx.restore();
+}
+
+function campos(exemplo) {
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  for (const [t, u, x, y, v] of CAMPOS[lado]) {
+    ctx.font = "bold 14px Arial";
+    ctx.fillStyle = "#999";
+    ctx.fillText(t, x, y);
+    if (exemplo) {
+      ctx.font = "bold 34px Arial";
+      ctx.fillStyle = "#fff";
+      ctx.fillText(v, x, y + 34);
+    }
+    if (u) {
+      ctx.font = "14px Arial";
+      ctx.fillStyle = "#999";
+      ctx.fillText(u, x, y + 64);
+    }
+  }
+}
+
+// o = { b: barra, m: medidor, g: marcha (-1 = nenhuma), ind: [8 booleanos], ex: exemplo }
+function cena(o) {
+  ctx.fillStyle = COR_FUNDO;
+  ctx.fillRect(0, 0, LARGURA, ALTURA);
+  desenharBarra(o.b || 0);
+  campos(o.ex);
+  const ind = o.ind || Array(IND[lado].length).fill(false);
+  for (let i = 0; i < IND[lado].length; i++) indicador(i, ind[i]);
+
+  if (lado === "esq") {
+    medidor(LARGURA - 36, 0, 100, o.m || 0, false, "E");
+    iconeCombustivel(LARGURA - 86, 215);
+    if (o.g >= 0) marcha(o.g);
+  } else {
+    medidor(8, 60, 120, o.m === undefined ? 60 : o.m, true, "D");
+    iconeTemperatura(8, 368);
+    ctx.font = "bold 20px Arial";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#999";
+    ctx.fillText("km/h", 400, 335);
+    if (o.ex) {
+      ctx.font = "bold 140px Arial";
+      ctx.fillStyle = "#fff";
+      ctx.fillText(String(o.b), 400, 235);
+    }
+  }
+}
+
+// ===== DIAGNÓSTICO SPEEDUINO (pacote de tempo real, offsets em bytes) =====
+// Fonte: [OutputChannels] do speeduino.ini 202501 (ochBlockSize = 130, offsets 0 a 129).
+// Se trocar a versão do firmware, atualize esta lista pelo .ini novo.
+// offset|nome|bytes|observação
+const DIAG = `0|secl|1|sec
+1|status1|1|bits
+2|engine|1|bits
+3|syncLossCounter|1|
+4|map|2|kpa
+6|iatRaw|1|°C; valor-40
+7|coolantRaw|1|°C; valor-40
+8|batCorrection|1|%
+9|batteryVoltage|1|V; escala 0.100
+10|afr|1|O2; escala 0.100
+11|egoCorrection|1|%
+12|airCorrection|1|%
+13|warmupEnrich|1|%
+14|rpm|2|rpm
+16|accelEnrich|1|%; escala 2.000
+17|gammaEnrich|2|%
+19|VE1|1|%
+20|VE2|1|%
+21|afrTarget|1|O2; escala 0.100
+22|TPSdot|2|%/s; com sinal
+24|advance|1|deg; com sinal
+25|tps|1|%; escala 0.500
+26|loopsPerSecond|2|loops
+28|freeRAM|2|bytes
+30|boostTarget|1|kPa; escala 2.000
+31|boostDuty|1|%
+32|status2|1|bits
+33|rpmDOT|2|rpm/s; com sinal
+35|flex|1|%
+36|flexFuelCor|1|%
+37|flexIgnCor|1|deg; com sinal
+38|idleLoad|1|conforme a configuração
+39|testoutputs|1|bits
+40|afr2|1|O2; escala 0.100
+41|baro|1|kpa
+42|auxin_gauge0|2|
+44|auxin_gauge1|2|
+46|auxin_gauge2|2|
+48|auxin_gauge3|2|
+50|auxin_gauge4|2|
+52|auxin_gauge5|2|
+54|auxin_gauge6|2|
+56|auxin_gauge7|2|
+58|auxin_gauge8|2|
+60|auxin_gauge9|2|
+62|auxin_gauge10|2|
+64|auxin_gauge11|2|
+66|auxin_gauge12|2|
+68|auxin_gauge13|2|
+70|auxin_gauge14|2|
+72|auxin_gauge15|2|
+74|tpsADC|1|ADC
+75|errors|1|bits
+76|pulseWidth|2|ms; escala 0.001
+78|pulseWidth2|2|ms; escala 0.001
+80|pulseWidth3|2|ms; escala 0.001
+82|pulseWidth4|2|ms; escala 0.001
+84|status3|1|bits
+85|engineProtectStatus|1|bits
+86|fuelLoad|2|conforme a configuração; com sinal
+88|ignLoad|2|conforme a configuração; com sinal
+90|dwell|2|ms; escala 0.001
+92|CLIdleTarget|1|RPM; escala 10.00
+93|MAPdot|2|kPa/s; com sinal
+95|vvt1Angle|2|deg; escala 0.50; com sinal
+97|vvt1Target|1|deg; escala 0.50
+98|vvt1Duty|1|%; escala 0.50
+99|flexBoostCor|2|kPa; com sinal
+101|baroCorrection|1|%
+102|veCurr|1|%
+103|ASECurr|1|%
+104|vss|2|km/h
+106|gear|1|
+107|fuelPressure|1|PSI
+108|oilPressure|1|PSI
+109|wmiPW|1|%
+110|status4|1|bits
+111|vvt2Angle|2|deg; escala 0.50; com sinal
+113|vvt2Target|1|deg; escala 0.50
+114|vvt2Duty|1|%; escala 0.50
+115|outputsStatus|1|bits
+116|fuelTempRaw|1|°C; valor-40
+117|fuelTempCor|1|%
+118|advance1|1|deg; com sinal
+119|advance2|1|deg; com sinal
+120|sd_status|1|
+121|emap|2|kpa
+123|fanDuty|1|%; escala 0.5
+124|airConStatus|1|bits
+125|dwellActual|2|ms; escala 0.001
+127|status5|1|bits
+128|knockEventCount|1|
+129|knockCor|1|deg`.split("\n").map(l => {
+  const [o, n, b, obs] = l.split("|");
+  return { o: +o, n, b: +b, obs };
+});
+
+// Ordem alfabética (sem diferenciar maiúsculas; números em ordem natural): canin2 antes de canin10
+const chaveOrdem = n => n.toLowerCase().replace(/\d+/g, d => d.padStart(5, "0"));
+DIAG.sort((a, b) => (chaveOrdem(a.n) < chaveOrdem(b.n) ? -1 : 1));
+
+const DIAG_VP_BASE = 0x3000; // ID no DWIN = 0x3000 + offset do campo no pacote da Speeduino
+const DIAG_POR_TELA = Math.ceil(DIAG.length / 2);       // metade em cada tela
+const DIAG_LINHAS = Math.ceil(DIAG_POR_TELA / 3);       // 3 colunas
+const DIAG_PASSO = Math.min(28, Math.floor(410 / DIAG_LINHAS));
+const diagXY = k => ({ x: 8 + Math.floor(k / DIAG_LINHAS) * 262, y: 54 + (k % DIAG_LINHAS) * DIAG_PASSO });
+
+function desenharDiag(l, exemplo) {
+  ctx.fillStyle = COR_FUNDO;
+  ctx.fillRect(0, 0, LARGURA, ALTURA);
+  ctx.textBaseline = "middle";
+
+  ctx.textAlign = "left";
+  ctx.font = "bold 18px Arial";
+  ctx.fillStyle = COR_BARRA;
+  ctx.fillText(`DIAGNÓSTICO SPEEDUINO ${l === "esq" ? 1 : 2}/2`, 10, 20);
+  ctx.textAlign = "right";
+  ctx.font = "13px Arial";
+  ctx.fillStyle = "#777";
+  ctx.fillText("dados brutos do pacote em tempo real", 790, 20);
+  linha(8, 38, 792, 38, "#444", 2);
+
+  const ini = l === "esq" ? 0 : DIAG_POR_TELA;
+  const fim = l === "esq" ? DIAG_POR_TELA : DIAG.length;
+
+  for (let i = ini; i < fim; i++) {
+    const q = diagXY(i - ini), f = DIAG[i];
+    ctx.textAlign = "left";
+    ctx.font = "bold 13px monospace";
+    ctx.fillStyle = "#bbb";
+    ctx.fillText(f.n, q.x, q.y);
+    ctx.fillStyle = "#1d1d1d";
+    ctx.fillRect(q.x + 156, q.y - 11, 96, 22);
+    if (exemplo) {
+      ctx.textAlign = "right";
+      ctx.font = "bold 14px monospace";
+      ctx.fillStyle = "#fff";
+      ctx.fillText(String((f.o * 37 + 11) % (f.b > 1 ? 9000 : 250)), q.x + 248, q.y);
+    }
+  }
+}
+
+// Gera as duas telas e o mapa de campos (posição das variáveis no DGUS)
+async function gerarDiag(zip) {
+  let csv = "tela;nome;offset;bytes;obs;x_rotulo;x_valor;y_topo;largura;altura;vp\n";
+  DIAG.forEach((f, i) => {
+    const t = i < DIAG_POR_TELA ? 0 : 1;
+    const q = diagXY(i - t * DIAG_POR_TELA);
+    csv += [t ? "direita" : "esquerda", f.n, f.o, f.b, f.obs, q.x, q.x + 156, q.y - 11, 96, 22,
+      "0x" + (DIAG_VP_BASE + f.o).toString(16).toUpperCase()].join(";") + "\n";
+  });
+  for (const l of ["esq", "dir"]) {
+    desenharDiag(l, false);
+    await salvar(zip, `diagnostico/diag_${l}.jpg`);
+  }
+  zip.file("diagnostico/mapa_campos.csv", "\ufeff" + csv);
+}
+
+// ===== PRÉVIA =====
+const $ = id => document.getElementById(id);
+const sMarcha = $("marcha");
+MARCHAS.forEach((m, i) => sMarcha.add(new Option(m, i)));
+
+function previa() {
+  $("vRpm").textContent = $("rpm").value;
+  $("vComb").textContent = $("comb").value + "%";
+  $("vVel").textContent = $("vel").value + " km/h";
+  $("vTemp").textContent = $("temp").value + " °C";
+  if (diag) { desenharDiag(lado, $("exemplo").checked); return; }
+  const e = lado === "esq";
+  cena({
+    b: Number(e ? $("rpm").value : $("vel").value),
+    m: Number(e ? $("comb").value : $("temp").value),
+    g: e ? Number(sMarcha.value) : -1,
+    ind: Array(IND[lado].length).fill($("indAtivos").checked),
+    ex: $("exemplo").checked
+  });
+}
+
+["rpm", "comb", "vel", "temp", "marcha", "exemplo", "indAtivos"].forEach(id => $(id).oninput = previa);
+inputInicio.oninput = atualizarGeometria;
+inputTamanho.oninput = atualizarGeometria;
+
+$("lado").onchange = function () {
+  diag = this.value.startsWith("diag");
+  lado = this.value.endsWith("esq") ? "esq" : "dir";
+  $("gEsq").style.display = !diag && lado === "esq" ? "" : "none";
+  $("gDir").style.display = !diag && lado === "dir" ? "" : "none";
+  previa();
+};
+
+// ===== EXPORTAÇÃO =====
+const paraJPG = c => new Promise(ok => c.toBlob(ok, "image/jpeg", QUALIDADE));
+const nome = n => String(n).padStart(3, "0") + ".jpg";
+
+async function salvar(zip, arquivo, r) {
+  let origem = tela;
+  if (r) {
+    origem = document.createElement("canvas");
+    origem.width = r.w;
+    origem.height = r.h;
+    origem.getContext("2d").drawImage(tela, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+  }
+  zip.file(arquivo, await paraJPG(origem));
+}
+
+async function indicadores(zip, desligados) {
+  for (let i = 0; i < IND[lado].length; i++) {
+    for (const ligado of [0, 1]) {
+      const ind = desligados.slice();
+      ind[i] = !!ligado;
+      cena({ ind });
+      await salvar(zip, `indicadores/${IND[lado][i][0]}_${ligado}.jpg`, indRect(i));
+    }
+  }
+}
+
+$("gerar").onclick = async function () {
+  const status = $("status");
+  const recortar = $("recortar").checked;
+  const desligados = Array(IND[lado].length).fill(false);
+  const c = CFG[lado];
+  const n = c.max / c.passo;
+  this.disabled = true;
+
+  try {
+    const zip = new JSZip();
+
+    if (diag) {
+      status.textContent = " Diagnóstico...";
+      await gerarDiag(zip);
+    } else if (lado === "esq") {
+      for (let i = 0; i <= n; i++) {
+        cena({ b: i * c.passo, ind: desligados });
+        await salvar(zip, "rpm/" + nome(i));
+        status.textContent = ` RPM ${i}/${n}`;
+      }
+      for (let v = 0; v <= 100; v++) {
+        cena({ m: v, ind: desligados });
+        await salvar(zip, "combustivel/" + nome(v), recortar ? RC.comb : null);
+        status.textContent = ` Combustível ${v}/100`;
+      }
+      for (let i = 0; i < 8; i++) {
+        cena({ g: i, ind: desligados });
+        await salvar(zip, "marchas/" + nome(i), RC.marcha);
+      }
+      await indicadores(zip, desligados);
+    } else {
+      for (let i = 0; i <= n; i++) {
+        cena({ b: i * c.passo });
+        await salvar(zip, "velocidade/" + nome(i * c.passo));
+        status.textContent = ` Velocidade ${i}/${n}`;
+      }
+      for (let t = 60; t <= 120; t++) {
+        cena({ m: t });
+        await salvar(zip, "temperatura/" + nome(t), recortar ? RC.temp : null);
+        status.textContent = ` Temperatura ${t}/120`;
+      }
+      await indicadores(zip, desligados);
+    }
+
+    status.textContent = " Compactando...";
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(await zip.generateAsync({ type: "blob" }));
+    link.download = diag ? "imagens_dwin_diagnostico.zip" : `imagens_dwin_${lado === "esq" ? "esquerdo" : "direito"}.zip`;
+    link.click();
+    status.textContent = " Pronto!";
+  } catch (erro) {
+    status.textContent = " Erro: " + erro.message;
+  }
+
+  this.disabled = false;
+  previa();
+};
+
+atualizarGeometria();
+</script>
+
+</body>
+</html>

@@ -30,6 +30,7 @@ There are 2 top level functions that call more detailed corrections for Fuel and
 #include "maths.h"
 #include "sensors.h"
 #include "src/PID_v1/PID_v1.h"
+#include "safe_time.h"
 
 long PID_O2, PID_output, PID_AFRTarget;
 /** Instance of the PID object in case that algorithm is used (Always instantiated).
@@ -924,10 +925,14 @@ uint8_t _calculateKnockRecovery(uint8_t curKnockRetard)
 {
   uint8_t tmpKnockRetard = curKnockRetard;
   //Check whether we are in knock recovery
-  if((micros() - knockStartTime) > (configPage10.knock_duration * 100000UL)) //knock_duration is in seconds*10
+  uint32_t nowUs = micros();
+  uint32_t elapsedUs = microsDiff(nowUs, knockStartTime);
+  uint32_t knockDurationUs = configPage10.knock_duration * 100000UL;
+  
+  if(elapsedUs > knockDurationUs) //knock_duration is in seconds*10
   {
     //Calculate how many recovery steps have occurred since the 
-    uint32_t timeInRecovery = (micros() - knockStartTime) - (configPage10.knock_duration * 100000UL);
+    uint32_t timeInRecovery = elapsedUs - knockDurationUs;
     uint8_t recoverySteps = timeInRecovery / (configPage10.knock_recoveryStepTime * 100000UL);
     int16_t recoveryTimingAdj = 0;
     if(recoverySteps > knockLastRecoveryStep) 
@@ -974,12 +979,13 @@ int8_t correctionKnockTiming(int8_t advance)
         if(BIT_CHECK(currentStatus.status5, BIT_STATUS5_KNOCK_PULSE))
         {
           //Check if the latest event was far enough after the initial knock event to pull further timing
-          if((micros() - knockStartTime) > (configPage10.knock_stepTime * 1000UL))
+          uint32_t nowUs = micros();
+          if(microsDiff(nowUs, knockStartTime) > (configPage10.knock_stepTime * 1000UL))
           {
             //Recalculate the amount timing being pulled
             currentStatus.knockCount++;
             tmpKnockRetard = configPage10.knock_firstStep + ((currentStatus.knockCount - configPage10.knock_count) * configPage10.knock_stepSize);
-            knockStartTime = micros();
+            knockStartTime = nowUs;
             knockLastRecoveryStep = 0;
           }
         }

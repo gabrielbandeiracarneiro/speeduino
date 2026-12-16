@@ -174,6 +174,29 @@ byte getTSLogEntry(uint16_t byteNum)
     case 127: statusValue = currentStatus.status5; break;
     case 128: statusValue = currentStatus.knockCount; break;
     case 129: statusValue = currentStatus.knockRetard; break;
+    // Engine Watchdog Status (bytes 130-135)
+    case 130: statusValue = currentStatus.watchdogState; break;           // 0=Normal, 1=Fault, 3=ResetPending
+    case 131: statusValue = currentStatus.watchdogLastReason; break;     // 1=Injector, 2=Coil, 3=LoopHang, 4=Manual
+    case 132: statusValue = lowByte(currentStatus.watchdogResetCount); break;
+    case 133: statusValue = highByte(currentStatus.watchdogResetCount); break;
+    case 134: statusValue = lowByte(currentStatus.watchdogTimeSinceKick); break;
+    case 135: statusValue = highByte(currentStatus.watchdogTimeSinceKick); break;
+    // Trigger Filter Live Status (bytes 136-138)
+    case 136: statusValue = configPage4.triggerFilter; break;            // Current filter mode
+    case 137: statusValue = lowByte(triggerFilterTime); break;           // Current filter time (µs) low
+    case 138: statusValue = highByte(triggerFilterTime); break;          // Current filter time (µs) high
+    case 139: statusValue = 0; break;                                    // Reserved
+
+    // Trip & Fuel Consumption (bytes 140-147) - Added for TunerStudio live data
+    case 140: statusValue = lowByte(currentStatus.tripOdometerCm / 1000UL); break;        // Trip odometer (dam) low byte  (1 dam = 10m = 1000cm)
+    case 141: statusValue = highByte(currentStatus.tripOdometerCm / 1000UL); break;       // Trip odometer (dam) high byte
+    case 142: statusValue = lowByte(currentStatus.totalFuelConsumedMl); break;            // Total fuel (ml) low byte
+    case 143: statusValue = highByte(currentStatus.totalFuelConsumedMl); break;           // Total fuel (ml) high byte
+    case 144: statusValue = lowByte(currentStatus.avgConsumptionKmL); break;              // Avg consumption (km/L * 100) low byte
+    case 145: statusValue = highByte(currentStatus.avgConsumptionKmL); break;             // Avg consumption (km/L * 100) high byte
+    case 146: statusValue = lowByte(currentStatus.instantConsumptionKmL); break;          // Instant consumption (km/L * 100) low byte
+    case 147: statusValue = highByte(currentStatus.instantConsumptionKmL); break;         // Instant consumption (km/L * 100) high byte
+
     default: statusValue = 0; // MISRA check
   }
 
@@ -301,6 +324,20 @@ int16_t getReadableLogEntry(uint16_t logIndex)
     case 91: statusValue = currentStatus.status5; break;
     case 92: statusValue = currentStatus.knockCount; break;
     case 93: statusValue = currentStatus.knockRetard; break;
+    // Engine Watchdog Status
+    case 94: statusValue = currentStatus.watchdogState; break;           // 0=Normal, 1=Fault, 3=ResetPending
+    case 95: statusValue = currentStatus.watchdogLastReason; break;     // 1=Injector, 2=Coil, 3=LoopHang, 4=Manual
+    case 96: statusValue = currentStatus.watchdogResetCount; break;
+    case 97: statusValue = currentStatus.watchdogTimeSinceKick / 1000; break; // seconds
+    // Trigger Filter Live Status
+    case 98: statusValue = configPage4.triggerFilter; break;            // Current filter mode
+    case 99: statusValue = triggerFilterTime; break;                    // Current filter time (µs)
+    // Trip & Fuel Consumption
+    case 100: statusValue = (int16_t)(currentStatus.tripOdometerCm / 10000L); break; // km
+    case 101: statusValue = (int16_t)(currentStatus.totalFuelConsumedMl / 1000L); break; // L
+    case 102: statusValue = (int16_t)(currentStatus.totalInjOpenTimeUs / 1000000L); break; // seconds
+    case 103: statusValue = currentStatus.avgConsumptionKmL; break; // km/L * 100
+    case 104: statusValue = currentStatus.instantConsumptionKmL; break; // km/L * 100
     default: statusValue = 0; // MISRA check
   }
 

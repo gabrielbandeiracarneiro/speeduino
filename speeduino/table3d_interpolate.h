@@ -57,3 +57,72 @@ table3d_value_t get3DTableValue(struct table3DGetValueCache *pValueCache,
                     const table3d_axis_t *pXAxis,
                     const table3d_axis_t *pYAxis,
                     table3d_axis_t y, table3d_axis_t x);
+
+/**
+ * @brief Get interpolated 3D table value at arbitrary X,Y coordinates
+ * Uses bilinear interpolation between 4 surrounding cells
+ * @param pValueCache Cache for acceleration
+ * @param axisSize Table dimension
+ * @param pValues Table values array
+ * @param pXAxis X axis bins (load)
+ * @param pYAxis Y axis bins (RPM)
+ * @param y Y coordinate (RPM)
+ * @param x X coordinate (Load)
+ * @return Interpolated value
+ */
+table3d_value_t get3DTableValueInterp(struct table3DGetValueCache *pValueCache, 
+                       table3d_dim_t axisSize,
+                       const table3d_value_t *pValues,
+                       const table3d_axis_t *pXAxis,
+                       const table3d_axis_t *pYAxis,
+                       table3d_axis_t y, table3d_axis_t x);
+
+/**
+ * @brief Set 3D table value at exact cell coordinates (no interpolation)
+ * @param pValues Table values array
+ * @param pXAxis X axis bins
+ * @param pYAxis Y axis bins
+ * @param axisSize Table dimension
+ * @param y Y coordinate (RPM)
+ * @param x X coordinate (Load)
+ * @param value Value to set
+ * @return true if successful, false if out of bounds
+ */
+bool set3DTableValue(table3d_value_t *pValues,
+                    const table3d_axis_t *pXAxis,
+                    const table3d_axis_t *pYAxis,
+                    table3d_dim_t axisSize,
+                    table3d_axis_t y, table3d_axis_t x,
+                    table3d_value_t value);
+
+/**
+ * @brief Set 3D table value with bilinear interpolation
+ * Distributes the value across 4 surrounding cells using inverse bilinear interpolation
+ * @param pValues Table values array
+ * @param pXAxis X axis bins
+ * @param pYAxis Y axis bins
+ * @param axisSize Table dimension
+ * @param y Y coordinate (RPM)
+ * @param x X coordinate (Load)
+ * @param value Target interpolated value
+ * @return true if successful
+ */
+bool set3DTableValueInterp(table3d_value_t *pValues,
+                          const table3d_axis_t *pXAxis,
+                          const table3d_axis_t *pYAxis,
+                          table3d_dim_t axisSize,
+                          table3d_axis_t y, table3d_axis_t x,
+                          table3d_value_t value);
+
+// Forward declarations for table3D struct (defined in table3d.h)
+struct table3D;
+table3d_value_t get3DTableValueInterp(const struct table3D *pTable, table3d_axis_t y, table3d_axis_t x);
+bool set3DTableValue(struct table3D *pTable, table3d_axis_t y, table3d_axis_t x, table3d_value_t value);
+bool set3DTableValueInterp(struct table3D *pTable, table3d_axis_t y, table3d_axis_t x, table3d_value_t value);
+
+// Wrappers for table3d16RpmLoad (used by CAN tuning)
+struct table3d16RpmLoad;
+table3d_value_t get3DTableValueInterp_16RpmLoad(const struct table3d16RpmLoad *pTable, table3d_axis_t y, table3d_axis_t x);
+table3d_value_t get3DTableValue_16RpmLoad(const struct table3d16RpmLoad *pTable, table3d_axis_t y, table3d_axis_t x);
+bool set3DTableValue_16RpmLoad(struct table3d16RpmLoad *pTable, table3d_axis_t y, table3d_axis_t x, table3d_value_t value);
+bool set3DTableValueInterp_16RpmLoad(struct table3d16RpmLoad *pTable, table3d_axis_t y, table3d_axis_t x, table3d_value_t value);

@@ -1,0 +1,22 @@
+python test_live_serial.py
+=== Speeduino Serial Test ===
+Porta: COM3 @ 115200 baud
+
+Aguardando estabilização (2s)...
+
+=== TESTE 1: Comando Q (versão) ===
+Bytes recebidos: 16
+Hex: 737065656475696e6f20323032353031
+Texto: speeduino 202501
+
+=== TESTE 2: r 0x30 offset=140 len=8 (Trip/Fuel) ===
+Enviando: 72308c000800
+Bytes recebidos: 0
+Hex:
+✗ FALHA - Resposta inválida ou timeout
+
+=== TESTE 3: p page=0 offset=140 len=8 ===
+Enviando: 7000008c000800
+Bytes recebidos: 7
+Hex: 000182d1b40d81
+✗ Resposta curta: 7 bytes

@@ -1,5 +1,6 @@
 #if HAL_CAN_MODULE_ENABLED
 #include "STM32_CAN.h"
+#include <SimplyAtomic.h>
 
 STM32_CAN::STM32_CAN( CAN_TypeDef* canPort, CAN_PINS pins, RXQUEUE_TABLE rxSize, TXQUEUE_TABLE txSize ) {
 
@@ -433,37 +434,41 @@ void STM32_CAN::initRingBuffer(RingbufferTypeDef &ring, volatile CAN_message_t *
 
 bool STM32_CAN::addToRingBuffer(RingbufferTypeDef &ring, const CAN_message_t &msg)
 {
-    uint16_t nextEntry;
-    nextEntry =(ring.head + 1) % ring.size;
+    ATOMIC() {
+        uint16_t nextEntry;
+        nextEntry =(ring.head + 1) % ring.size;
 
-    // check if the ring buffer is full
-    if(nextEntry == ring.tail)
-	{
-        return(false);
+        // check if the ring buffer is full
+        if(nextEntry == ring.tail)
+        {
+            return(false);
+        }
+
+        // add the element to the ring */
+        memcpy((void *)&ring.buffer[ring.head],(void *)&msg, sizeof(CAN_message_t));
+
+        // bump the head to point to the next free entry
+        ring.head = nextEntry;
+
+        return(true);
     }
-
-    // add the element to the ring */
-    memcpy((void *)&ring.buffer[ring.head],(void *)&msg, sizeof(CAN_message_t));
-
-    // bump the head to point to the next free entry
-    ring.head = nextEntry;
-
-    return(true);
 }
 bool STM32_CAN::removeFromRingBuffer(RingbufferTypeDef &ring, CAN_message_t &msg)
 {
-    // check if the ring buffer has data available
-    if(isRingBufferEmpty(ring) == true)
-    {
-        return(false);
+    ATOMIC() {
+        // check if the ring buffer has data available
+        if(isRingBufferEmpty(ring) == true)
+        {
+            return(false);
+        }
+
+        // copy the message
+        memcpy((void *)&msg,(void *)&ring.buffer[ring.tail], sizeof(CAN_message_t));
+
+        // bump the tail pointer
+        ring.tail =(ring.tail + 1) % ring.size;
+        return(true);
     }
-
-    // copy the message
-    memcpy((void *)&msg,(void *)&ring.buffer[ring.tail], sizeof(CAN_message_t));
-
-    // bump the tail pointer
-    ring.tail =(ring.tail + 1) % ring.size;
-    return(true);
 }
 
 bool STM32_CAN::isRingBufferEmpty(RingbufferTypeDef &ring)

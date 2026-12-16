@@ -49,3 +49,8 @@ table_axis_iterator y_rbegin(void *pTable, table_type_t key)
   #define CTA_GET_Y_ITERATOR_DEFAULT ({ return table_axis_iterator(NULL, NULL, axis_domain_Tps); })      
   CONCRETE_TABLE_ACTION(key, CTA_GET_Y_RITERATOR, CTA_GET_Y_ITERATOR_DEFAULT, pTable);
 }
+
+// ==================== CAN Tuning Wrapper Functions ====================
+
+// Note: Template-specific wrappers are in table3d_interpolate.cpp
+// The generic table3D wrappers are not used due to incomplete type issues

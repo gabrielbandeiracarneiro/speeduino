@@ -100,6 +100,12 @@ volatile unsigned long triggerFilterTime; // The shortest time (in uS) that puls
 volatile unsigned long triggerSecFilterTime; // The shortest time (in uS) that pulses will be accepted (Used for debounce filtering) for the secondary input
 volatile unsigned long triggerThirdFilterTime; // The shortest time (in uS) that pulses will be accepted (Used for debounce filtering) for the Third input
 
+// Adaptive Median Filter History Buffer (for TRIGGER_FILTER_ADAPTIVE_MEDIAN)
+#define TRIGGER_HISTORY_SIZE 8
+volatile unsigned long triggerGapHistory[TRIGGER_HISTORY_SIZE];
+volatile uint8_t triggerHistoryIndex = 0;
+volatile bool triggerHistoryFilled = false;
+
 volatile uint8_t decoderState = 0;
 
 unsigned int triggerSecFilterTime_duration; // The shortest valid time (in uS) pulse DURATION
@@ -413,28 +419,44 @@ static __attribute__((noinline)) uint16_t stdGetRPM(bool isCamTeeth)
  */
 static void setFilter(unsigned long curGap)
 {
-  /*
-  if(configPage4.triggerFilter == 0) { triggerFilterTime = 0; } //trigger filter is turned off.
-  else if(configPage4.triggerFilter == 1) { triggerFilterTime = curGap >> 2; } //Lite filter level is 25% of previous gap
-  else if(configPage4.triggerFilter == 2) { triggerFilterTime = curGap >> 1; } //Medium filter level is 50% of previous gap
-  else if (configPage4.triggerFilter == 3) { triggerFilterTime = (curGap * 3) >> 2; } //Aggressive filter level is 75% of previous gap
-  else { triggerFilterTime = 0; } //trigger filter is turned off.
-  */
-
-  switch(configPage4.triggerFilter)
+  // Determine effective filter mode (auto-enable safe filter for 60-2 if Off)
+  bool is60_2 = (configPage4.triggerTeeth == 60 && configPage4.triggerMissingTeeth == 2);
+  uint8_t effectiveFilterMode = configPage4.triggerFilter;
+  if (effectiveFilterMode == TRIGGER_FILTER_OFF && is60_2) {
+    effectiveFilterMode = TRIGGER_FILTER_FIXED_US;
+  }
+  
+  // Get max RPM from rev limiter (HardRevLim is in RPM/100)
+  uint16_t maxRPM = (configPage4.HardRevLim > 0) ? (configPage4.HardRevLim * 100) : 7000;
+  
+  switch(effectiveFilterMode)
   {
     case TRIGGER_FILTER_OFF: 
       triggerFilterTime = 0;
       break;
-    case TRIGGER_FILTER_LITE: 
-      triggerFilterTime = curGap >> 2;
+      
+    case TRIGGER_FILTER_LEGACY_PCT:  // Legacy percentage-based
+      // Default to 50% (Medium) for legacy mode
+      triggerFilterTime = curGap >> 1;  // 50% - safe default
       break;
-    case TRIGGER_FILTER_MEDIUM: 
-      triggerFilterTime = curGap >> 1;
+      
+    case TRIGGER_FILTER_FIXED_US:  // Fixed microseconds from config
+      if (configPage4.triggerFixedFilterUs > 0) {
+        triggerFilterTime = configPage4.triggerFixedFilterUs;
+      } else {
+        // Auto-calculate based on max RPM if not set
+        triggerFilterTime = (1000000UL / maxRPM) * 60 / 100;  // 60% of gap at max RPM
+        if (triggerFilterTime < 50) triggerFilterTime = 50;
+        if (triggerFilterTime > 200) triggerFilterTime = 200;
+      }
       break;
-    case TRIGGER_FILTER_AGGRESSIVE: 
-      triggerFilterTime = (curGap * 3) >> 2;
+      
+    case TRIGGER_FILTER_ADAPTIVE_MEDIAN:  // Adaptive median of last 8 gaps
+      // This will be calculated in triggerPri_missingTooth using history buffer
+      // Here we just set a conservative fallback
+      triggerFilterTime = curGap >> 1;  // 50% fallback
       break;
+      
     default:
       triggerFilterTime = 0;
       break;
@@ -537,7 +559,43 @@ void triggerSetup_missingTooth(void)
     BIT_SET(decoderState, BIT_DECODER_IS_SEQUENTIAL);
   } 
   triggerActualTeeth = configPage4.triggerTeeth - configPage4.triggerMissingTeeth; //The number of physical teeth on the wheel. Doing this here saves us a calculation each time in the interrupt
-  triggerFilterTime = (MICROS_PER_SEC / (MAX_RPM / 60U * configPage4.triggerTeeth)); //Trigger filter time is the shortest possible time (in uS) that there can be between crank teeth (ie at max RPM). Any pulses that occur faster than this time will be discarded as noise
+  
+  // Initialize filter based on mode
+  // For 60-2 wheel: gap normal = 6°, missing = 18° (3x)
+  // SAFE DEFAULT: If triggerFilter is 0 (Off) but wheel is 60-2, auto-enable Fixed µs with safe calculation
+  bool is60_2 = (configPage4.triggerTeeth == 60 && configPage4.triggerMissingTeeth == 2);
+  uint8_t effectiveFilterMode = configPage4.triggerFilter;
+  
+  // Auto-enable safe filter for 60-2 wheels if currently Off
+  if (effectiveFilterMode == TRIGGER_FILTER_OFF && is60_2) {
+    effectiveFilterMode = TRIGGER_FILTER_FIXED_US;
+  }
+  
+  // Get max RPM from rev limiter (HardRevLim is in RPM/100)
+  uint16_t maxRPM = (configPage4.HardRevLim > 0) ? (configPage4.HardRevLim * 100) : 7000;
+  
+  if (effectiveFilterMode == TRIGGER_FILTER_FIXED_US) {
+    if (configPage4.triggerFixedFilterUs > 0) {
+      triggerFilterTime = configPage4.triggerFixedFilterUs;
+    } else {
+      // Auto-calculate: 60% of gap at max RPM (default 7000 RPM = ~86µs, clamped 50-200µs)
+      triggerFilterTime = (1000000UL / maxRPM) * 60 / 100;
+      if (triggerFilterTime < 50) triggerFilterTime = 50;
+      if (triggerFilterTime > 200) triggerFilterTime = 200;
+    }
+  } else if (effectiveFilterMode == TRIGGER_FILTER_ADAPTIVE_MEDIAN) {
+    // Start with conservative 50% of gap at max RPM
+    triggerFilterTime = (1000000UL / maxRPM) / 2;
+    if (triggerFilterTime < 50) triggerFilterTime = 50;
+    if (triggerFilterTime > 200) triggerFilterTime = 200;
+  } else if (effectiveFilterMode == TRIGGER_FILTER_LEGACY_PCT) {
+    // Legacy percentage-based: default to 50% (Medium)
+    triggerFilterTime = (MICROS_PER_SEC / (MAX_RPM / 60U * configPage4.triggerTeeth)) / 2;
+  } else {
+    // TRIGGER_FILTER_OFF (0) - no filter
+    triggerFilterTime = 0;
+  }
+  
   if (configPage4.trigPatternSec == SEC_TRIGGER_4_1)
   {
     triggerSecFilterTime = MICROS_PER_MIN / MAX_RPM / 4U / 2U;
@@ -567,6 +625,34 @@ void triggerPri_missingTooth(void)
 {
    curTime = micros();
    curGap = curTime - toothLastToothTime;
+   
+   // Add to history buffer for adaptive median filter
+   triggerGapHistory[triggerHistoryIndex] = curGap;
+   triggerHistoryIndex = (triggerHistoryIndex + 1) % TRIGGER_HISTORY_SIZE;
+   if (triggerHistoryIndex == 0) triggerHistoryFilled = true;
+   
+   // Calculate adaptive filter if in adaptive median mode
+   if (configPage4.triggerFilter == TRIGGER_FILTER_ADAPTIVE_MEDIAN && triggerHistoryFilled) {
+       // Simple median calculation for 8 elements
+       unsigned long sortedGaps[TRIGGER_HISTORY_SIZE];
+       for (uint8_t i = 0; i < TRIGGER_HISTORY_SIZE; i++) {
+           sortedGaps[i] = triggerGapHistory[i];
+       }
+       // Insertion sort (efficient for small arrays)
+       for (uint8_t i = 1; i < TRIGGER_HISTORY_SIZE; i++) {
+           unsigned long key = sortedGaps[i];
+           int8_t j = i - 1;
+           while (j >= 0 && sortedGaps[j] > key) {
+               sortedGaps[j + 1] = sortedGaps[j];
+               j--;
+           }
+           sortedGaps[j + 1] = key;
+       }
+       unsigned long medianGap = sortedGaps[TRIGGER_HISTORY_SIZE / 2];
+       // Use 50% of median as filter (conservative)
+       triggerFilterTime = medianGap >> 1;
+   }
+   
    if ( curGap >= triggerFilterTime ) //Pulses should never be less than triggerFilterTime, so if they are it means a false trigger. (A 36-1 wheel at 8000pm will have triggers approx. every 200uS)
    {
      toothCurrentCount++; //Increment the tooth counter
@@ -1529,9 +1615,12 @@ void triggerPri_4G63(void)
       }
 
       //Whilst this is an uneven tooth pattern, if the specific angle between the last 2 teeth is specified, 1st deriv prediction can be used
-      if( (configPage4.triggerFilter == 1) || (currentStatus.RPM < 1400) )
+      // Only apply legacy percentage logic when in LEGACY_PCT mode
+      bool isLegacyMode = (configPage4.triggerFilter == TRIGGER_FILTER_LEGACY_PCT);
+      
+      if( (isLegacyMode && configPage4.triggerFilter == TRIGGER_FILTER_LITE) || (currentStatus.RPM < 1400) )
       {
-        //Lite filter
+        //Lite filter (legacy mode only)
         if( (toothCurrentCount == 1) || (toothCurrentCount == 3) || (toothCurrentCount == 5) || (toothCurrentCount == 7) || (toothCurrentCount == 9) || (toothCurrentCount == 11) )
         {
           if(configPage2.nCylinders == 4)
@@ -1559,9 +1648,9 @@ void triggerPri_4G63(void)
           }
         }
       }
-      else if(configPage4.triggerFilter == 2)
+      else if(isLegacyMode && configPage4.triggerFilter == TRIGGER_FILTER_MEDIUM)
       {
-        //Medium filter level
+        //Medium filter level (legacy mode only)
         if( (toothCurrentCount == 1) || (toothCurrentCount == 3) || (toothCurrentCount == 5) || (toothCurrentCount == 7) || (toothCurrentCount == 9) || (toothCurrentCount == 11) )
         { 
           triggerToothAngle = 70; 
@@ -2527,25 +2616,28 @@ void triggerPri_Miata9905(void)
     {
 
       //Whilst this is an uneven tooth pattern, if the specific angle between the last 2 teeth is specified, 1st deriv prediction can be used
-      if( (configPage4.triggerFilter == 1) || (currentStatus.RPM < 1400) )
+      // Only apply legacy percentage logic when in LEGACY_PCT mode
+      bool isLegacyMode = (configPage4.triggerFilter == TRIGGER_FILTER_LEGACY_PCT);
+      
+      if( (isLegacyMode && configPage4.triggerFilter == TRIGGER_FILTER_LITE) || (currentStatus.RPM < 1400) )
       {
-        //Lite filter
+        //Lite filter (legacy mode only)
         if( (toothCurrentCount == 1) || (toothCurrentCount == 3) || (toothCurrentCount == 5) || (toothCurrentCount == 7) ) { triggerToothAngle = 70; triggerFilterTime = curGap; } //Trigger filter is set to whatever time it took to do 70 degrees (Next trigger is 110 degrees away)
         else { triggerToothAngle = 110; triggerFilterTime = rshift<3>(curGap * 3UL); } //Trigger filter is set to (110*3)/8=41.25=41 degrees (Next trigger is 70 degrees away).
       }
-      else if(configPage4.triggerFilter == 2)
+      else if(isLegacyMode && configPage4.triggerFilter == TRIGGER_FILTER_MEDIUM)
       {
-        //Medium filter level
+        //Medium filter level (legacy mode only)
         if( (toothCurrentCount == 1) || (toothCurrentCount == 3) || (toothCurrentCount == 5) || (toothCurrentCount == 7) ) { triggerToothAngle = 70; triggerFilterTime = (curGap * 5) >> 2 ; } //87.5 degrees with a target of 110
         else { triggerToothAngle = 110; triggerFilterTime = (curGap >> 1); } //55 degrees with a target of 70
       }
-      else if (configPage4.triggerFilter == 3)
+      else if (isLegacyMode && configPage4.triggerFilter == TRIGGER_FILTER_AGGRESSIVE)
       {
-        //Aggressive filter level
+        //Aggressive filter level (legacy mode only)
         if( (toothCurrentCount == 1) || (toothCurrentCount == 3) || (toothCurrentCount == 5) || (toothCurrentCount == 7) ) { triggerToothAngle = 70; triggerFilterTime = rshift<3>(curGap * 11UL) ; } //96.26 degrees with a target of 110
         else { triggerToothAngle = 110; triggerFilterTime = rshift<5>(curGap * 9UL); } //61.87 degrees with a target of 70
       }
-      else if (configPage4.triggerFilter == 0)
+      else if (configPage4.triggerFilter == TRIGGER_FILTER_OFF)
       {
         //trigger filter is turned off.
         triggerFilterTime = 0;
@@ -2553,6 +2645,7 @@ void triggerPri_Miata9905(void)
         if( (toothCurrentCount == 1) || (toothCurrentCount == 3) || (toothCurrentCount == 5) || (toothCurrentCount == 7) ) { triggerToothAngle = 70; } //96.26 degrees with a target of 110
         else { triggerToothAngle = 110; }
       }
+      // For FIXED_US and ADAPTIVE_MEDIAN modes, use the global triggerFilterTime set by setFilter()
 
       //EXPERIMENTAL!
       //New ignition mode is ONLY available on 9905 when the trigger angle is set to the stock value of 0.

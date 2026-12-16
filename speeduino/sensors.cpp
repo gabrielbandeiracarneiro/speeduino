@@ -21,6 +21,7 @@ A full copy of the license may be found in the projects root directory
 #include "utilities.h"
 #include "unit_testing.h"
 #include "sensors_map_structs.h"
+#include "safe_time.h"
 
 bool auxIsEnabled;
 
@@ -783,7 +784,7 @@ uint16_t getSpeed(void)
 
     pulseTime = vssTotalTime / ((uint32_t)VSS_SAMPLES - 1UL);
     noInterrupts();
-    uint32_t timeSinceLastPulse = (micros() - vssTimes[vssIndex]);
+    uint32_t timeSinceLastPulse = microsDiff(micros(), vssTimes[vssIndex]);
     interrupts();
     if ( timeSinceLastPulse > MICROS_PER_SEC ) { tempSpeed = 0; } // Check that the car hasn't come to a stop. Is true if last pulse was more than 1 second ago
     else 
@@ -874,7 +875,8 @@ void flexPulse(void)
 {
   if(READ_FLEX() == true)
   {
-    uint16_t tempPW = clamp(micros() - flexStartTime, 0UL, (unsigned long)UINT16_MAX); //Calculate the pulse width
+    uint32_t nowUs = micros();
+    uint16_t tempPW = clamp(microsDiff(nowUs, flexStartTime), 0UL, (unsigned long)UINT16_MAX); //Calculate the pulse width
     flexPulseWidth = LOW_PASS_FILTER(tempPW, configPage4.FILTER_FLEX, flexPulseWidth);
     ++flexCounter;
   }
@@ -908,6 +910,14 @@ void vssPulse(void)
   if(vssIndex == VSS_SAMPLES) { vssIndex = 0U; }
 
   vssTimes[vssIndex] = micros();
+
+  // Increment trip odometer (centimeters per pulse = 100000 / pulsesPerKm)
+  // Using atomic update since this is accessed from ISR and main loop
+  if(configPage2.vssPulsesPerKm > 0U)
+  {
+    uint32_t cmPerPulse = 100000UL / configPage2.vssPulsesPerKm; // cm per pulse
+    currentStatus.tripOdometerCm += cmPerPulse;
+  }
 }
 
 // Read the Aux analog value for pin set by analogPin 

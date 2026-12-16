@@ -47,6 +47,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "auxiliaries.h"
 #include RTC_LIB_H //Defined in each boards .h file
 #include BOARD_H //Note that this is not a real file, it is defined in globals.h. 
+#include "engine_watchdog.h"
 
 
 uint16_t req_fuel_uS = 0; /**< The required fuel variable (As calculated by TunerStudio) in uS */
@@ -59,11 +60,41 @@ uint32_t rollingCutLastRev = 0; /**< Tracks whether we're on the same or a diffe
 
 uint16_t staged_req_fuel_mult_pri = 0;
 uint16_t staged_req_fuel_mult_sec = 0;   
+
+// Integer square root for fixed-point math (returns sqrt(x) * 256 for x in Q16.16 format)
+// Used for fuel pressure correction: sqrt(actual_delta_P / rated_delta_P) * 256
+static inline uint16_t isqrt_fixed(uint32_t x)
+{
+  uint32_t res = 0;
+  uint32_t bit = 1UL << 30;  // Start at highest power of 4 <= 2^32
+  uint8_t iterations = 0;
+  
+  // Find highest power of 4
+  while(bit > x) bit >>= 2;
+  
+  while(bit != 0 && iterations < 32)  // Safety limit: max 32 iterations
+  {
+    if(x >= res + bit)
+    {
+      x -= res + bit;
+      res = (res >> 1) + bit;
+    }
+    else
+    {
+      res >>= 1;
+    }
+    bit >>= 2;
+    iterations++;
+  }
+  return (uint16_t)res;  // Result is sqrt(x) in Q8.8 (multiplied by 256)
+}
+
 #ifndef UNIT_TEST // Scope guard for unit testing
 void setup(void)
 {
   currentStatus.initialisationComplete = false; //Tracks whether the initialiseAll() function has run completely
   initialiseAll();
+  engineWatchdog.begin(5000); // 5 second timeout for main loop watchdog
 }
 
 inline uint16_t applyFuelTrimToPW(trimTable3d *pTrimTable, int16_t fuelLoad, int16_t RPM, uint16_t currentPW)
@@ -101,6 +132,9 @@ void __attribute__((always_inline)) loop(void)
 {
       if(mainLoopCount < UINT16_MAX) { mainLoopCount++; }
       LOOP_TIMER = TIMER_mask;
+      
+      // Kick engine watchdog at start of each main loop iteration
+      engineWatchdog.kick();
 
       //SERIAL Comms
       //Initially check that the last serial send values request is not still outstanding
@@ -392,6 +426,138 @@ void __attribute__((always_inline)) loop(void)
         } 
       }
 
+      // Calculate fuel consumption from injector open time (1Hz update)
+      // Enabled by default when injectorFlowRate is configured; can be disabled via configPage13.fuelConsumptionDebug bit 0
+      // Also respect configPage13.fuelConsumptionDebug bit 2 (0x04) to completely disable
+      if(configPage2.injectorFlowRate > 0U && (configPage13.fuelConsumptionDebug & 0x01) && !(configPage13.fuelConsumptionDebug & 0x04))
+      {
+        // ---- Fuel Pressure Correction for Injector Flow ----
+        // Injector flow varies with sqrt(pressure differential)
+        // Rated flow is at 3 bar (43.5 psi) differential pressure
+        // Actual differential = fuel_pressure_gauge - MAP_gauge
+        // For 1:1 regulator with vacuum reference: fuel_pressure_gauge = base_pressure + MAP_gauge
+        // So differential = base_pressure (constant) if regulator is perfect
+        // But we use actual sensor or estimate for accuracy
+        
+        uint16_t ratedDeltaP_psi = 44;  // 3 bar = 43.5 psi ≈ 44 psi (rated injector delta P)
+        uint16_t actualDeltaP_psi;      // Actual differential pressure in psi
+        
+        if(configPage10.fuelPressureEnable > 0U && currentStatus.fuelPressure > 0U)
+        {
+          // Have fuel pressure sensor (returns PSI gauge)
+          // MAP is in kPa absolute, convert to PSI gauge
+          int16_t mapGauge_psi = (int16_t)((currentStatus.MAP - 101) / 7);  // kPa to PSI gauge (approx)
+          if(mapGauge_psi < 0) mapGauge_psi = 0;
+          actualDeltaP_psi = currentStatus.fuelPressure - (uint16_t)mapGauge_psi;
+        }
+        else
+        {
+          // No fuel pressure sensor - estimate from MAP assuming 1:1 regulator
+          // Base pressure at atmospheric (WOT) - user configurable via TunerStudio
+          // Fuel pressure gauge = base_pressure + MAP_gauge
+          // Differential = base_pressure (constant for perfect 1:1 regulator)
+          actualDeltaP_psi = configPage10.fuelPressureBasePsi;
+          if(actualDeltaP_psi == 0U) actualDeltaP_psi = 51U;  // Default 3.5 bar if not set
+        }
+        
+        // Safety clamp
+        if(actualDeltaP_psi < 10U) actualDeltaP_psi = 10U;
+        if(actualDeltaP_psi > 100U) actualDeltaP_psi = 100U;
+        
+        // Flow correction factor = sqrt(actual_delta_P / rated_delta_P)
+        // Simplified: use integer approximation to avoid sqrt overhead
+        // correction ≈ 256 * sqrt(actual/rated) 
+        // Safety: limit pressureRatio to prevent excessive iterations
+        uint32_t pressureRatio = ((uint32_t)actualDeltaP_psi * 65536UL) / ratedDeltaP_psi;
+        if (pressureRatio > 0x1000000UL) pressureRatio = 0x1000000UL;  // Limit to ~16M (sqrt=4096*256)
+        uint16_t flowCorrectionFactor = isqrt_fixed(pressureRatio);  // sqrt * 256
+        
+        // Corrected flow rate (cc/min) = rated_flow * correction / 256
+        uint16_t correctedFlowRate = (configPage2.injectorFlowRate * flowCorrectionFactor) / 256U;
+        
+        // Apply user calibration factor (0.1% units, 1000 = 100%)
+        uint16_t calFactor = configPage10.fuelConsumptionCal;
+        if(calFactor == 0U) calFactor = 1000U;  // Default 100%
+        correctedFlowRate = (correctedFlowRate * calFactor) / 1000U;
+        
+        // ---- Total Fuel Consumption ----
+        uint32_t nInjectors = configPage2.nInjectors ? configPage2.nInjectors : 1;
+        // Fuel (mL) = totalInjOpenTimeUs(µs) * correctedFlowRate(cc/min) * nInjectors / 60,000,000
+        uint32_t fuelConsumedMl = 0;
+        if(correctedFlowRate > 0U && nInjectors > 0U && currentStatus.totalInjOpenTimeUs > 0U)
+        {
+          fuelConsumedMl = (currentStatus.totalInjOpenTimeUs / 1000UL) * correctedFlowRate * nInjectors / 60000UL;
+        }
+        currentStatus.totalFuelConsumedMl = fuelConsumedMl;
+
+        // Average consumption: km/L * 100 - SAFE DIVISION
+        if(currentStatus.totalFuelConsumedMl > 0U && currentStatus.tripOdometerCm > 0U)
+        {
+          currentStatus.avgConsumptionKmL = (uint16_t)((currentStatus.tripOdometerCm * 10UL) / currentStatus.totalFuelConsumedMl);
+        }
+        else
+        {
+          currentStatus.avgConsumptionKmL = 0;
+        }
+
+        // ---- Instantaneous Consumption ----
+        if(currentStatus.RPM > 0U && currentStatus.vss > 0U)
+        {
+          uint32_t cyclesPerSecond = (configPage2.strokes == 1) ? (currentStatus.RPM / 60) : (currentStatus.RPM / 120);
+          if(cyclesPerSecond > 0U)
+          {
+            // Fuel per cycle (mL) = PW(µs) * nInjectors * correctedFlowRate / 60,000,000
+            uint32_t fuelPerCycleMl = 0;
+            if(correctedFlowRate > 0U && nInjectors > 0U && currentStatus.PW1 > 0U)
+            {
+              fuelPerCycleMl = (currentStatus.PW1 * nInjectors * correctedFlowRate) / 60000000UL;
+            }
+            uint32_t fuelPerSecondMl = fuelPerCycleMl * cyclesPerSecond;
+            if(fuelPerSecondMl > 0U)
+            {
+              // km/L * 100 = (vss km/h) * 1000 / (fuel mL/s * 3.6)
+              currentStatus.instantConsumptionKmL = (uint16_t)((currentStatus.vss * 100000UL) / (fuelPerSecondMl * 36UL));
+            }
+            else
+            {
+              currentStatus.instantConsumptionKmL = 0;
+            }
+          }
+          else
+          {
+            currentStatus.instantConsumptionKmL = 0;
+          }
+        }
+        else
+        {
+          currentStatus.instantConsumptionKmL = 0;
+        }
+        
+        // DEBUG: Print to serial if bit 1 set (disabled by default to avoid serial flooding)
+        if(0 && (configPage13.fuelConsumptionDebug & 0x02))
+        {
+          Serial.print(F("FC: injOpen="));
+          Serial.print(currentStatus.totalInjOpenTimeUs);
+          Serial.print(F(" flowRate="));
+          Serial.print(correctedFlowRate);
+          Serial.print(F(" fuelMl="));
+          Serial.print(fuelConsumedMl);
+          Serial.print(F(" tripCm="));
+          Serial.print(currentStatus.tripOdometerCm);
+          Serial.print(F(" avg="));
+          Serial.print(currentStatus.avgConsumptionKmL);
+          Serial.print(F(" inst="));
+          Serial.println(currentStatus.instantConsumptionKmL);
+        }
+      }
+      else
+      {
+        // Consumption disabled - clear values
+        currentStatus.totalFuelConsumedMl = 0;
+        currentStatus.avgConsumptionKmL = 0;
+        currentStatus.instantConsumptionKmL = 0;
+      }
+
       #ifdef SD_LOGGING
         if(configPage13.onboard_log_file_rate == LOGGER_RATE_1HZ) { writeSDLogEntry(); }
         //SD log sync can take up to 8ms on slow SD cards. To prevent potential issues we only perform this if the RPM is under a safe speed so that there will always be sufficient time for a main loop to run. 
@@ -401,6 +567,9 @@ void __attribute__((always_inline)) loop(void)
           if(syncSDLog()) { msSinceLastSDSync = 0; } //Run SD sync and reset  
         }
       #endif
+
+      // Update engine watchdog (checks for main loop stall)
+      engineWatchdog.update();
 
     } //1Hz timer
 

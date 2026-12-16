@@ -308,6 +308,23 @@ void initialiseAll(void)
     currentStatus.syncLossCounter = 0;
     currentStatus.flatShiftingHard = false;
     currentStatus.launchingHard = false;
+    // Trip & Fuel Consumption (RAM only)
+    currentStatus.tripOdometerCm = 0;
+    currentStatus.totalInjOpenTimeUs = 0;
+    currentStatus.totalFuelConsumedMl = 0;
+    currentStatus.avgConsumptionKmL = 0;
+    currentStatus.instantConsumptionKmL = 0;
+
+    // IAC Stepper RAM positions
+    for(uint8_t i = 0; i < 10; i++) { currentStatus.iacStepperPosRam[i] = 0; }
+    currentStatus.iacStepperRamDirty = false;
+
+    // VE/Ign Table RAM tuning flags
+    currentStatus.fuelTableDirty = false;
+    currentStatus.ignitionTableDirty = false;
+
+    // Flex Fuel Manual
+    currentStatus.flexFuelManualCurrent = 0;
     currentStatus.crankRPM = ((unsigned int)configPage4.crankRPM * 10); //Crank RPM limit (Saves us calculating this over and over again. It's updated once per second in timers.ino)
     currentStatus.fuelPumpOn = false;
     currentStatus.engineProtectStatus = 0;
@@ -2433,113 +2450,200 @@ void setPinMapping(byte boardID)
     
  
     case 60:
+        // Pin definitions for Black STM32F407VET6 V0.1
+        // User specified pinout:
+        // pd7=coil1, pb9=coil2, pd12=inj1, pd13=inj2, pd14=inj3, pd15=inj4
+        // pa8=VSS, pe1=cam/trigger2, pc2=MAP, pb1=baro, pc4=O2, pd4=flex
+        // pc1=TPS, pa2=aircon, pc3=CLT, pc5=Vbat, pc0=IAT, pd0/pd1=CAN, pe0=crank/trigger
+        
         #if defined(STM32F407xx)
-        //Pin definitions for experimental board Tjeerd 
-        //Black F407VE wiki.stm32duino.com/index.php?title=STM32F407
-        //https://github.com/Tjeerdie/SPECTRE/tree/master/SPECTRE_V0.5
         
         //******************************************
         //******** PORTA CONNECTIONS *************** 
         //******************************************
-        // = PA0; //Wakeup ADC123
-        // = PA1; //ADC123
-        // = PA2; //ADC123
-        // = PA3; //ADC123
-        // = PA4; //ADC12
-        // = PA5; //ADC12
-        // = PA6; //ADC12 LED_BUILTIN_1
-        // = PA7; //ADC12 LED_BUILTIN_2
-        pinCoil3 = PA8;
-        // = PA9;  //TXD1=Bluetooth module
-        // = PA10; //RXD1=Bluetooth module
-        // = PA11; //(DO NOT USE FOR SPEEDUINO) USB
-        // = PA12; //(DO NOT USE FOR SPEEDUINO) USB 
-        // = PA13;  //(DO NOT USE FOR SPEEDUINO) NOT ON GPIO - DEBUG ST-LINK
-        // = PA14;  //(DO NOT USE FOR SPEEDUINO) NOT ON GPIO - DEBUG ST-LINK
-        // = PA15;  //(DO NOT USE FOR SPEEDUINO) NOT ON GPIO - DEBUG ST-LINK
+        pinIAT = PA0;       // PC0 in user spec, but PA0 is ADC123_IN0 - using PC0 per user request
+        // = PA1; 
+        // = PA2; // Aircon request input
+        pinAirConRequest = PA2; // Ar condicionado request
+        // = PA3;
+        // = PA4; // Vbat
+        pinBat = PA4;       // Battery voltage
+        // = PA5; 
+        // = PA6; 
+        // = PA7; 
+        pinVSS = PA8;       // Velocidade (VSS)
+        // = PA9;  //TXD1
+        // = PA10; //RXD1
+        // = PA11; //USB DM
+        // = PA12; //USB DP
+        // = PA13; //SWDIO
+        // = PA14; //SWCLK
+        // = PA15; //JTAG
 
         //******************************************
         //******** PORTB CONNECTIONS *************** 
         //******************************************
-        // = PB0;  //(DO NOT USE FOR SPEEDUINO) ADC123 - SPI FLASH CHIP CS pin
-        pinBaro = PB1; //ADC12
-        // = PB2;  //(DO NOT USE FOR SPEEDUINO) BOOT1 
-        // = PB3;  //(DO NOT USE FOR SPEEDUINO) SPI1_SCK FLASH CHIP
-        // = PB4;  //(DO NOT USE FOR SPEEDUINO) SPI1_MISO FLASH CHIP
-        // = PB5;  //(DO NOT USE FOR SPEEDUINO) SPI1_MOSI FLASH CHIP
-        // = PB6;  //NRF_CE
-        pinCoil6 = PB7;  //NRF_CS
-        // = PB8;  //NRF_IRQ
-        pinCoil2 = PB9; //
-        // = PB9;  //
-        // = PB10; //TXD3
-        // = PB11; //RXD3
-        // = PB12; //
-        // = PB13;  //SPI2_SCK
-        // = PB14;  //SPI2_MISO
-        // = PB15;  //SPI2_MOSI
+        // = PB0;  //ADC123_IN8
+        pinBaro = PB1;      // Baro (ADC123_IN9)
+        // = PB2;  //BOOT1
+        // = PB3;  //SPI1_SCK
+        // = PB4;  //SPI1_MISO
+        // = PB5;  //SPI1_MOSI
+        // = PB6;  //I2C1_SCL
+        // = PB7;  //I2C1_SDA
+        // = PB8;  //I2C1_SCL
+        pinCoil2 = PB9;     // Ignição 2
+        // = PB10; //I2C2_SCL
+        // = PB11; //I2C2_SDA
+        // = PB12; //SPI2_NSS
+        // = PB13; //SPI2_SCK
+        // = PB14; //SPI2_MISO
+        // = PB15; //SPI2_MOSI
 
         //******************************************
         //******** PORTC CONNECTIONS *************** 
         //******************************************
-        pinIAT = PC0; //ADC123 
-        pinTPS = PC1; //ADC123
-        pinMAP = PC2; //ADC123 
-        pinCLT = PC3; //ADC123
-        pinO2 = PC4; //ADC12
-        pinBat = PC5;  //ADC12
-        pinBoost = PC6; //
-        pinIdle1 = PC7; //
-        // = PC8;  //(DO NOT USE FOR SPEEDUINO) - SDIO_D0
-        // = PC9;  //(DO NOT USE FOR SPEEDUINO) - SDIO_D1
-        // = PC10;  //(DO NOT USE FOR SPEEDUINO) - SDIO_D2
-        // = PC11;  //(DO NOT USE FOR SPEEDUINO) - SDIO_D3
-        // = PC12;  //(DO NOT USE FOR SPEEDUINO) - SDIO_SCK
-        pinTachOut = PC13; //
-        // = PC14;  //(DO NOT USE FOR SPEEDUINO) - OSC32_IN
-        // = PC15;  //(DO NOT USE FOR SPEEDUINO) - OSC32_OUT
+        pinIAT = PC0;       // IAT (ADC123_IN10) - AIN_1
+        pinTPS = PC1;       // TPS (ADC123_IN11)
+        pinMAP = PC2;       // MAP (ADC123_IN12)
+        pinCLT = PC3;       // CLT (ADC123_IN13)
+        pinO2 = PC4;        // O2 (ADC123_IN14)
+        pinBat = PC5;       // Vbat (ADC123_IN15)
+        pinAirConComp = PC6; // Compressor AC (rele)
+        pinRele1 = PC7;      // Rele 1
+        // = PC8;  //SDIO_D0
+        // = PC9;  //SDIO_D1
+        // = PC10; //SDIO_D2
+        // = PC11; //SDIO_D3
+        // = PC12; //SDIO_CK
+        pinTachOut = PC13;  // RPM / Tach output
+        // = PC14; //OSC32_IN
+        // = PC15; //OSC32_OUT
 
         //******************************************
         //******** PORTD CONNECTIONS *************** 
         //******************************************
-        // = PD0;  //CANRX
-        // = PD1;  //CANTX
-        // = PD2;  //(DO NOT USE FOR SPEEDUINO) - SDIO_CMD
-        pinIdle2 = PD3; //
-        // = PD4;  //
-        pinFlex = PD4;
-        // = PD5; //TXD2
-        // = PD6;  //RXD2
-        pinCoil1 = PD7; //
-        // = PD7;  //
-        // = PD8;  //
-        pinCoil5 = PD9;//
-        pinCoil4 = PD10;//
-        // = PD11;  //
-        pinInjector1 = PD12; //
-        pinInjector2 = PD13; //
-        pinInjector3 = PD14; //
-        pinInjector4 = PD15; //
+        // = PD0;  //CAN_RX
+        // = PD1;  //CAN_TX
+        // = PD2;  //SDIO_CMD
+        pinRele2 = PD3;      // Rele 2
+        pinFlex = PD4;       // Flex fuel (external interrupt)
+        // = PD5;  //USART2_TX
+        // = PD6;  //USART2_RX
+        pinCoil1 = PD7;      // Ignição 1
+        // = PD8;  //USART3_TX
+        // = PD9;  //USART3_RX
+        // = PD10; //USART3_CK
+        // = PD11; //USART3_CTS
+        pinInjector1 = PD12; // Injetor 1
+        pinInjector2 = PD13; // Injetor 2
+        pinInjector3 = PD14; // Injetor 3
+        pinInjector4 = PD15; // Injetor 4
 
         //******************************************
         //******** PORTE CONNECTIONS *************** 
         //******************************************
-        pinTrigger = PE0; //
-        pinTrigger2 = PE1; //
-        pinStepperEnable = PE2; //
-        pinFuelPump = PE3; //ONBOARD KEY1
-        // = PE4;  //ONBOARD KEY2
-        pinStepperStep = PE5; //
-        pinFan = PE6; //
-        pinStepperDir = PE7; //
-        // = PE8;  //
-        pinInjector5 = PE9; //
-        // = PE10;  //
-        pinInjector6 = PE11; //
-        // = PE12; //
-        pinInjector8 = PE13; //
-        pinInjector7 = PE14; //
-        // = PE15;  //
+        pinTrigger = PE0;      // Sensor de rotação virabrequim (crank)
+        pinTrigger2 = PE1;     // Sensor de fase (cam)
+        pinStepperEnable = PE2; // Enable DRV8825
+        // = PE3;  //TRACED0
+        pinFuelPump = PE3;     // Bomba de combustível
+        // = PE4;  //TRACED1
+        pinStepperStep = PE5;  // Stepper step (stp)
+        pinFan = PE6;          // Ventoinha / Fan
+        pinStepperDir = PE7;   // Stepper direction (dir)
+        // = PE8;  //TRACED5
+        pinRele3 = PE9;        // Rele 3
+        // = PE10; //TRACED7
+        // = PE11; //TRACED8
+        // = PE12; //TRACED9
+        // = PE13; //TRACED10
+        // = PE14; //TRACED11
+        // = PE15; //TRACED12
+
+        // Additional defaults for PORTA (analog inputs and serial)
+        pinAirConRequest = PA2;  // Sinal de acionamento do ar condicionado
+        pinBat = PA4;            // Vbat - AIN_2
+        // = PA5;  
+        // = PA6;  
+        // = PA7;  
+        pinVSS = PA8;            // Velocidade (VSS)
+        // = PA9;   //TXD1 (Serial1 TX)
+        // = PA10;  //RXD1 (Serial1 RX)
+        // = PA11;  //USB DM
+        // = PA12;  //USB DP
+        // = PA13;  //SWDIO
+        // = PA14;  //SWCLK
+        // = PA15;  //JTAG
+
+        // Additional defaults for PORTB
+        pinBaro = PB1;           // Baro
+        // = PB2;  //BOOT1
+        pinBoost = PB3;          // Boost control
+        pinStepperEnable = PB4;  // Stepper enable
+        pinStepperStep = PB5;    // Stepper step (stp) - PB5 is available
+        pinStepperDir = PB6;     // Stepper direction
+        pinLaunch = PB7;         // Launch control
+        pinResetControl = PB8;   // Reset control
+        pinCoil2 = PB9;          // Ignição 2
+        pinVVT_1 = PB10;         // VVT 1
+        pinVVT_2 = PB11;         // VVT 2
+        pinDisplayReset = PB12;  // Display reset
+        pinWMIEmpty = PB13;      // WMI empty
+        pinWMIIndicator = PB14;  // WMI indicator
+        pinWMIEnabled = PB15;    // WMI enabled
+
+        // Additional defaults for PORTC (coils and injectors 5-8)
+        pinCoil3 = PC6;          // Coil 3
+        pinCoil4 = PC7;          // Coil 4
+        pinCoil5 = PC8;          // Coil 5
+        pinCoil6 = PC9;          // Coil 6
+        pinCoil7 = PC10;         // Coil 7
+        pinCoil8 = PC11;         // Coil 8
+        pinInjector5 = PC12;     // Injector 5
+        // PC13 = pinTachOut (already set above)
+        // PC14 = OSC32_IN
+        // PC15 = OSC32_OUT
+
+        // Additional defaults for PORTD
+        // PD0 = CAN_RX
+        // PD1 = CAN_TX
+        // PD2 = SDIO_CMD
+        pinRele2 = PD3;          // Rele 2
+        pinFlex = PD4;           // Flex fuel
+        // PD5 = USART2_TX
+        // PD6 = USART2_RX
+        pinCoil1 = PD7;          // Ignição 1
+        // PD8 = USART3_TX
+        // PD9 = USART3_RX
+        // PD10 = USART3_CK
+        // PD11 = USART3_CTS
+        pinInjector1 = PD12;     // Injetor 1
+        pinInjector2 = PD13;     // Injetor 2
+        pinInjector3 = PD14;     // Injetor 3
+        pinInjector4 = PD15;     // Injetor 4
+
+        // Additional defaults for PORTE
+        pinTrigger = PE0;        // Sensor de rotação virabrequim (crank)
+        pinTrigger2 = PE1;       // Sensor de fase (cam)
+        pinStepperEnable = PE2;  // Enable DRV8825
+        pinFuelPump = PE3;       // Bomba de combustível
+        // PE4 = TRACED1
+        pinStepperStep = PE5;    // Stepper step (stp)
+        pinFan = PE6;            // Ventoinha
+        pinStepperDir = PE7;     // Stepper direction (dir)
+        // PE8 = TRACED5
+        pinRele3 = PE9;          // Rele 3
+        // PE10 = TRACED7
+        // PE11 = TRACED8
+        // PE12 = TRACED9
+        // PE13 = TRACED10
+        // PE14 = TRACED11
+        // PE15 = TRACED12
+
+        // Spare
+        pinSpareTemp2 = PD8;     // Spare temp 2
+
      #elif (defined(STM32F411xE) || defined(STM32F401xC))
         //pins PA12, PA11 are used for USB or CAN couldn't be used for GPIO
         //PB2 can't be used as input because is BOOT pin

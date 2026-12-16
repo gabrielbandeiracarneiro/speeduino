@@ -894,3 +894,49 @@ void idleInterrupt(void) //Most ARM chips can simply call a function
     idle_pwm_state = true;
   }
 }
+
+// ==================== CAN Tuning Helper Functions ====================
+
+/**
+ * @brief Get current CLT bin index (0-9) based on coolant temperature
+ * @return Bin index (0-9) for the current coolant temperature
+ */
+uint8_t getCurrentCLTBin(void)
+{
+  int16_t clt = currentStatus.coolant; // Already in degrees C with offset
+  
+  // Find which bin the current coolant temp falls into
+  // iacBins are stored as raw ADC values (offset by 40 degrees in TS)
+  // Convert current coolant to same scale
+  int16_t cltAdc = clt + CALIBRATION_TEMPERATURE_OFFSET; // CALIBRATION_TEMPERATURE_OFFSET = 40
+  
+  for(uint8_t i = 0; i < 10; i++) {
+    int16_t binVal = configPage6.iacBins[i];
+    if(i == 9 || cltAdc <= binVal) {
+      return i;
+    }
+  }
+  return 9; // Default to last bin
+}
+
+/**
+ * @brief Set IAC stepper position immediately (for CAN tuning)
+ * @param position Stepper position (0 to maxSteps*3)
+ */
+void setIACStepperPosition(int16_t position)
+{
+  // Clamp position to valid range
+  int16_t maxPos = configPage9.iacMaxSteps * 3;
+  if(position < 0) position = 0;
+  if(position > maxPos) position = maxPos;
+  
+  // Set target position - the idle control loop will move to it
+  idleStepper.targetIdleStep = position;
+  
+  // If stepper is not currently moving, trigger a step immediately
+  if(idleStepper.stepperStatus == SOFF && isStepperHomed()) {
+    idleStepper.stepperStatus = STEPPING;
+    idleStepper.stepStartTime = micros_safe();
+    // Direction will be determined in idleInterrupt()
+  }
+}

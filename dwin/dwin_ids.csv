@@ -1,0 +1,129 @@
+﻿id;nome;descricao;display;controle;faixa;escala;origem
+0x1000;RPM_ICONE;Barra de RPM (imagens rpm/000 a 240);esquerdo;Ícone variável;0-240;índice = rpm ÷ 25;Speeduino: rpm (14)
+0x1001;COMBUSTIVEL_ICONE;Barra de combustível (combustivel/000 a 100);esquerdo;Ícone variável;0-100;índice = % do tanque;Firmware: sensor de nível
+0x1002;MARCHA_ICONE;Marcha (marchas/000 a 007);esquerdo;Ícone variável;0-7;0=N, 1 a 6=marchas, 7=R;Speeduino: gear (106) ou cálculo do firmware
+0x1003;PRESSAO_OLEO;Pressão do óleo;esquerdo;Variável de dados 16 bits;0-999;bar x10 = oilPressure (PSI) x 0,6895;Speeduino: oilPressure (108, PSI)
+0x1004;PRESSAO_COMBUSTIVEL;Pressão do combustível;esquerdo;Variável de dados 16 bits;0-999;bar x10 = fuelPressure (PSI) x 0,6895;Speeduino: fuelPressure (107, PSI)
+0x1005;LAMBDA;Sonda lambda;esquerdo;Variável de dados 16 bits;0-200;lambda x100 = afr(10) x 10 ÷ stoich;Speeduino: afr (10, escala 0,1); stoich vem da configuração (ex.: 14,7)
+0x1006;BATERIA_V;Tensão da bateria;esquerdo;Variável de dados 16 bits;0-200;valor x10 (1 casa decimal);Speeduino: batteryVoltage (9), já vem x10
+0x1010;IND_PISCA_ESQ;Pisca esquerdo;esquerdo;Ícone variável (0/1);0-1;0=apagado (_0), 1=aceso (_1);Firmware: comando do pisca
+0x1011;IND_OLEO;Luz de óleo;esquerdo;Ícone variável (0/1);0-1;0=apagado, 1=aceso;Speeduino: engineProtectStatus (85) bit 2 (engineProtectOil) ou pressão baixa
+0x1012;IND_FLUIDO_FREIO;Fluido de freio;esquerdo;Ícone variável (0/1);0-1;0=apagado, 1=aceso;Firmware: sensor de nível
+0x1013;IND_ALTERNADOR;Alternador / carga;esquerdo;Ícone variável (0/1);0-1;0=apagado, 1=aceso;Firmware: batteryVoltage (9) abaixo do limite
+0x1014;IND_INJECAO;Injeção (check engine);esquerdo;Ícone variável (0/1);0-1;0=apagado, 1=aceso;Speeduino: errors (75), currentError (bits 2 a 7) diferente de 0
+0x1100;VELOCIDADE_ICONE;Barra de velocidade (velocidade/000 a 160);direito;Ícone variável;0-160;índice = km/h;Speeduino: vss (104) ou sensor do firmware
+0x1101;VELOCIDADE_VALOR;Velocímetro digital (centro);direito;Variável de dados 16 bits;0-160;km/h inteiro;mesma origem da barra
+0x1102;TEMPERATURA_ICONE;Barra de temperatura (temperatura/060 a 120);direito;Ícone variável;0-60;índice = °C - 60;Speeduino: coolantRaw (7), °C = valor - 40
+0x1103;CONSUMO_INST;Consumo instantâneo;direito;Variável de dados 16 bits;0-999;valor x10 (km/l);Firmware: calculado (pulseWidth, rpm e velocidade)
+0x1104;CONSUMO_MEDIO;Consumo médio;direito;Variável de dados 16 bits;0-999;valor x10 (km/l);Firmware: média acumulada
+0x1105;PNEU_DE;Pressão pneu dianteiro esquerdo;direito;Variável de dados 16 bits;0-999;valor x10 (psi);Firmware: sensor TPMS
+0x1106;PNEU_DD;Pressão pneu dianteiro direito;direito;Variável de dados 16 bits;0-999;valor x10 (psi);Firmware: sensor TPMS
+0x1107;PNEU_TE;Pressão pneu traseiro esquerdo;direito;Variável de dados 16 bits;0-999;valor x10 (psi);Firmware: sensor TPMS
+0x1108;PNEU_TD;Pressão pneu traseiro direito;direito;Variável de dados 16 bits;0-999;valor x10 (psi);Firmware: sensor TPMS
+0x1109;ODOMETRO;Hodômetro (usa 0x1109 e 0x110A);direito;Variável de dados 32 bits (2 palavras);0-999999;km inteiro;Firmware: memória não volátil
+0x110B;TRIP;Trip exibido (usa 0x110B e 0x110C);direito;Variável de dados 32 bits (2 palavras);0-99999;km x10 (1 casa decimal);Firmware: trip A ou B conforme a seleção
+0x110D;TRIP_SELECAO;Trip ativo;direito;Variável de dados 16 bits;0-1;0=trip A, 1=trip B;Firmware
+0x1110;IND_LANTERNA;Lanterna;direito;Ícone variável (0/1);0-1;0=apagado, 1=aceso;Firmware: entrada da lanterna
+0x1111;IND_FAROL_ALTO;Luz alta;direito;Ícone variável (0/1);0-1;0=apagado, 1=aceso;Firmware: entrada do farol alto
+0x1112;IND_FREIO;Freio (sistema / freio de mão);direito;Ícone variável (0/1);0-1;0=apagado, 1=aceso;Firmware: entrada do freio
+0x1113;IND_PISCA_DIR;Pisca direito;direito;Ícone variável (0/1);0-1;0=apagado, 1=aceso;Firmware: comando do pisca
+0x1120;TECLA_TRIP;Botão que alterna o trip (entrada);direito;Tecla (retorno de valor);-;valor configurado no DGUS;DWIN para firmware (ou botão físico lido pelo firmware); alterna TRIP_SELECAO
+0x3010;DIAG_ACCELENRICH;accelEnrich (offset 16, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;%; escala 2.000;Speeduino
+0x3018;DIAG_ADVANCE;advance (offset 24, 1 byte(s), S08);esquerdo (diagnóstico);Variável de dados 16 bits;;deg; com sinal;Speeduino
+0x3076;DIAG_ADVANCE1;advance1 (offset 118, 1 byte(s), S08);esquerdo (diagnóstico);Variável de dados 16 bits;;deg; com sinal;Speeduino
+0x3077;DIAG_ADVANCE2;advance2 (offset 119, 1 byte(s), S08);esquerdo (diagnóstico);Variável de dados 16 bits;;deg; com sinal;Speeduino
+0x300A;DIAG_AFR;afr (offset 10, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;O2; escala 0.100;Speeduino
+0x3028;DIAG_AFR2;afr2 (offset 40, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;O2; escala 0.100;Speeduino
+0x3015;DIAG_AFRTARGET;afrTarget (offset 21, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;O2; escala 0.100;Speeduino
+0x307C;DIAG_AIRCONSTATUS;airConStatus (offset 124, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;bits;Speeduino
+0x300C;DIAG_AIRCORRECTION;airCorrection (offset 12, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x3067;DIAG_ASECURR;ASECurr (offset 103, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x302A;DIAG_AUXIN_GAUGE0;auxin_gauge0 (offset 42, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x302C;DIAG_AUXIN_GAUGE1;auxin_gauge1 (offset 44, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x302E;DIAG_AUXIN_GAUGE2;auxin_gauge2 (offset 46, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3030;DIAG_AUXIN_GAUGE3;auxin_gauge3 (offset 48, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3032;DIAG_AUXIN_GAUGE4;auxin_gauge4 (offset 50, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3034;DIAG_AUXIN_GAUGE5;auxin_gauge5 (offset 52, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3036;DIAG_AUXIN_GAUGE6;auxin_gauge6 (offset 54, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3038;DIAG_AUXIN_GAUGE7;auxin_gauge7 (offset 56, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x303A;DIAG_AUXIN_GAUGE8;auxin_gauge8 (offset 58, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x303C;DIAG_AUXIN_GAUGE9;auxin_gauge9 (offset 60, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x303E;DIAG_AUXIN_GAUGE10;auxin_gauge10 (offset 62, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3040;DIAG_AUXIN_GAUGE11;auxin_gauge11 (offset 64, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3042;DIAG_AUXIN_GAUGE12;auxin_gauge12 (offset 66, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3044;DIAG_AUXIN_GAUGE13;auxin_gauge13 (offset 68, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3046;DIAG_AUXIN_GAUGE14;auxin_gauge14 (offset 70, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3048;DIAG_AUXIN_GAUGE15;auxin_gauge15 (offset 72, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3029;DIAG_BARO;baro (offset 41, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;kpa;Speeduino
+0x3065;DIAG_BAROCORRECTION;baroCorrection (offset 101, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x3008;DIAG_BATCORRECTION;batCorrection (offset 8, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x3009;DIAG_BATTERYVOLTAGE;batteryVoltage (offset 9, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;V; escala 0.100;Speeduino
+0x301F;DIAG_BOOSTDUTY;boostDuty (offset 31, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x301E;DIAG_BOOSTTARGET;boostTarget (offset 30, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;kPa; escala 2.000;Speeduino
+0x305C;DIAG_CLIDLETARGET;CLIdleTarget (offset 92, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;RPM; escala 10.00;Speeduino
+0x3007;DIAG_COOLANTRAW;coolantRaw (offset 7, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;°C; valor-40;Speeduino
+0x305A;DIAG_DWELL;dwell (offset 90, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;ms; escala 0.001;Speeduino
+0x307D;DIAG_DWELLACTUAL;dwellActual (offset 125, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;ms; escala 0.001;Speeduino
+0x300B;DIAG_EGOCORRECTION;egoCorrection (offset 11, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x3079;DIAG_EMAP;emap (offset 121, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;kpa;Speeduino
+0x3002;DIAG_ENGINE;engine (offset 2, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;bits;Speeduino
+0x3055;DIAG_ENGINEPROTECTSTATUS;engineProtectStatus (offset 85, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;bits;Speeduino
+0x304B;DIAG_ERRORS;errors (offset 75, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;bits;Speeduino
+0x307B;DIAG_FANDUTY;fanDuty (offset 123, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;%; escala 0.5;Speeduino
+0x3023;DIAG_FLEX;flex (offset 35, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x3063;DIAG_FLEXBOOSTCOR;flexBoostCor (offset 99, 2 byte(s), S16);esquerdo (diagnóstico);Variável de dados 16 bits;;kPa; com sinal;Speeduino
+0x3024;DIAG_FLEXFUELCOR;flexFuelCor (offset 36, 1 byte(s), U08);esquerdo (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x3025;DIAG_FLEXIGNCOR;flexIgnCor (offset 37, 1 byte(s), S08);esquerdo (diagnóstico);Variável de dados 16 bits;;deg; com sinal;Speeduino
+0x301C;DIAG_FREERAM;freeRAM (offset 28, 2 byte(s), U16);esquerdo (diagnóstico);Variável de dados 16 bits;;bytes;Speeduino
+0x3056;DIAG_FUELLOAD;fuelLoad (offset 86, 2 byte(s), S16);direito (diagnóstico);Variável de dados 16 bits;;conforme a configuração; com sinal;Speeduino
+0x306B;DIAG_FUELPRESSURE;fuelPressure (offset 107, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;PSI;Speeduino
+0x3075;DIAG_FUELTEMPCOR;fuelTempCor (offset 117, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x3074;DIAG_FUELTEMPRAW;fuelTempRaw (offset 116, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;°C; valor-40;Speeduino
+0x3011;DIAG_GAMMAENRICH;gammaEnrich (offset 17, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x306A;DIAG_GEAR;gear (offset 106, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3006;DIAG_IATRAW;iatRaw (offset 6, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;°C; valor-40;Speeduino
+0x3026;DIAG_IDLELOAD;idleLoad (offset 38, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;conforme a configuração;Speeduino
+0x3058;DIAG_IGNLOAD;ignLoad (offset 88, 2 byte(s), S16);direito (diagnóstico);Variável de dados 16 bits;;conforme a configuração; com sinal;Speeduino
+0x3081;DIAG_KNOCKCOR;knockCor (offset 129, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;deg;Speeduino
+0x3080;DIAG_KNOCKEVENTCOUNT;knockEventCount (offset 128, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x301A;DIAG_LOOPSPERSECOND;loopsPerSecond (offset 26, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;loops;Speeduino
+0x3004;DIAG_MAP;map (offset 4, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;kpa;Speeduino
+0x305D;DIAG_MAPDOT;MAPdot (offset 93, 2 byte(s), S16);direito (diagnóstico);Variável de dados 16 bits;;kPa/s; com sinal;Speeduino
+0x306C;DIAG_OILPRESSURE;oilPressure (offset 108, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;PSI;Speeduino
+0x3073;DIAG_OUTPUTSSTATUS;outputsStatus (offset 115, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;bits;Speeduino
+0x304C;DIAG_PULSEWIDTH;pulseWidth (offset 76, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;ms; escala 0.001;Speeduino
+0x304E;DIAG_PULSEWIDTH2;pulseWidth2 (offset 78, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;ms; escala 0.001;Speeduino
+0x3050;DIAG_PULSEWIDTH3;pulseWidth3 (offset 80, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;ms; escala 0.001;Speeduino
+0x3052;DIAG_PULSEWIDTH4;pulseWidth4 (offset 82, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;ms; escala 0.001;Speeduino
+0x300E;DIAG_RPM;rpm (offset 14, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;rpm;Speeduino
+0x3021;DIAG_RPMDOT;rpmDOT (offset 33, 2 byte(s), S16);direito (diagnóstico);Variável de dados 16 bits;;rpm/s; com sinal;Speeduino
+0x3078;DIAG_SD_STATUS;sd_status (offset 120, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3000;DIAG_SECL;secl (offset 0, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;sec;Speeduino
+0x3001;DIAG_STATUS1;status1 (offset 1, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;bits;Speeduino
+0x3020;DIAG_STATUS2;status2 (offset 32, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;bits;Speeduino
+0x3054;DIAG_STATUS3;status3 (offset 84, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;bits;Speeduino
+0x306E;DIAG_STATUS4;status4 (offset 110, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;bits;Speeduino
+0x307F;DIAG_STATUS5;status5 (offset 127, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;bits;Speeduino
+0x3003;DIAG_SYNCLOSSCOUNTER;syncLossCounter (offset 3, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;;Speeduino
+0x3027;DIAG_TESTOUTPUTS;testoutputs (offset 39, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;bits;Speeduino
+0x3019;DIAG_TPS;tps (offset 25, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;%; escala 0.500;Speeduino
+0x304A;DIAG_TPSADC;tpsADC (offset 74, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;ADC;Speeduino
+0x3016;DIAG_TPSDOT;TPSdot (offset 22, 2 byte(s), S16);direito (diagnóstico);Variável de dados 16 bits;;%/s; com sinal;Speeduino
+0x3013;DIAG_VE1;VE1 (offset 19, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x3014;DIAG_VE2;VE2 (offset 20, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x3066;DIAG_VECURR;veCurr (offset 102, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x3068;DIAG_VSS;vss (offset 104, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;km/h;Speeduino
+0x305F;DIAG_VVT1ANGLE;vvt1Angle (offset 95, 2 byte(s), S16);direito (diagnóstico);Variável de dados 16 bits;;deg; escala 0.50; com sinal;Speeduino
+0x3062;DIAG_VVT1DUTY;vvt1Duty (offset 98, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;%; escala 0.50;Speeduino
+0x3061;DIAG_VVT1TARGET;vvt1Target (offset 97, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;deg; escala 0.50;Speeduino
+0x306F;DIAG_VVT2ANGLE;vvt2Angle (offset 111, 2 byte(s), S16);direito (diagnóstico);Variável de dados 16 bits;;deg; escala 0.50; com sinal;Speeduino
+0x3072;DIAG_VVT2DUTY;vvt2Duty (offset 114, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;%; escala 0.50;Speeduino
+0x3071;DIAG_VVT2TARGET;vvt2Target (offset 113, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;deg; escala 0.50;Speeduino
+0x300D;DIAG_WARMUPENRICH;warmupEnrich (offset 13, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x306D;DIAG_WMIPW;wmiPW (offset 109, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;%;Speeduino
+0x3082;DIAG_WATCHDOGSTATE;watchdogState (offset 130, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;0=Normal,1=Fault,3=ResetPending;Speeduino
+0x3083;DIAG_WATCHDOGREASON;watchdogReason (offset 131, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;1=Injector,2=Coil,3=LoopHang,4=Manual;Speeduino
+0x3084;DIAG_WATCHDOGRESETCOUNT;watchdogResetCount (offset 132, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;count;Speeduino
+0x3086;DIAG_WATCHDOGTIMESINCEKICK;watchdogTimeSinceKick (offset 134, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;ms;Speeduino
+0x3088;DIAG_TRIGGERFILTERMODE;triggerFilterMode (offset 136, 1 byte(s), U08);direito (diagnóstico);Variável de dados 16 bits;;0=Off,1=Legacy%,2=FixedUs,3=AdaptiveMedian;Speeduino
+0x3089;DIAG_TRIGGERFILTERTIME;triggerFilterTime (offset 137, 2 byte(s), U16);direito (diagnóstico);Variável de dados 16 bits;;µs;Speeduino

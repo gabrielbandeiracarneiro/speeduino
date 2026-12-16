@@ -211,3 +211,231 @@ table3d_value_t __attribute__((noclone)) get3DTableValue(struct table3DGetValueC
 
     return pValueCache->lastOutput;
 }
+
+// ============================= Interpolation Functions for CAN Tuning =========================
+
+/**
+ * @brief Get interpolated 3D table value at arbitrary X,Y coordinates
+ * Uses bilinear interpolation between 4 surrounding cells
+ */
+table3d_value_t get3DTableValueInterp(struct table3DGetValueCache *pValueCache, 
+                       table3d_dim_t axisSize,
+                       const table3d_value_t *pValues,
+                       const table3d_axis_t *pXAxis,
+                       const table3d_axis_t *pYAxis,
+                       table3d_axis_t y, table3d_axis_t x)
+{
+  // Same as get3DTableValue but without cache check for the lookup coords
+  // This allows calling with different coordinates each time
+  
+  // Figure out where on the axes the incoming coord are
+  table3d_dim_t xBinMax = find_xbin(x, pXAxis, axisSize, 0);
+  table3d_dim_t yBinMax = find_ybin(y, pYAxis, axisSize, 0);
+
+  // Clamp to valid range
+  if(xBinMax >= axisSize) xBinMax = axisSize - 1;
+  if(yBinMax >= axisSize) yBinMax = axisSize - 1;
+
+  table3d_dim_t rowMax = yBinMax * axisSize;
+  table3d_dim_t rowMin = rowMax + axisSize;
+  table3d_dim_t colMax = axisSize - xBinMax - 1U;
+  table3d_dim_t colMin = colMax - 1U;
+
+  // Handle edge cases
+  if(colMin >= axisSize) colMin = axisSize - 1;
+  if(colMax >= axisSize) colMax = axisSize - 1;
+  if(rowMin >= axisSize * axisSize) rowMin = axisSize * axisSize - 1;
+  if(rowMax >= axisSize * axisSize) rowMax = axisSize * axisSize - 1;
+
+  table3d_value_t A = pValues[rowMax + colMin];
+  table3d_value_t B = pValues[rowMax + colMax];
+  table3d_value_t C = pValues[rowMin + colMin];
+  table3d_value_t D = pValues[rowMin + colMax];
+
+  // Check if all values are the same
+  if( (A == B) && (A == C) && (A == D) ) { return A; }
+
+  // Create normalized position values
+  const QU1X8_t p = compute_bin_position(x, xBinMax, pXAxis);
+  const QU1X8_t q = compute_bin_position(y, yBinMax, pYAxis);
+
+  const QU1X8_t m = mulQU1X8(QU1X8_ONE-p, q);
+  const QU1X8_t n = mulQU1X8(p, q);
+  const QU1X8_t o = mulQU1X8(QU1X8_ONE-p, QU1X8_ONE-q);
+  const QU1X8_t r = mulQU1X8(p, QU1X8_ONE-q);
+
+  return ( (A * m) + (B * n) + (C * o) + (D * r) ) >> QU1X8_INTEGER_SHIFT;
+}
+
+/**
+ * @brief Set 3D table value at exact cell coordinates (no interpolation)
+ */
+bool set3DTableValue(table3d_value_t *pValues,
+                    const table3d_axis_t *pXAxis,
+                    const table3d_axis_t *pYAxis,
+                    table3d_dim_t axisSize,
+                    table3d_axis_t y, table3d_axis_t x,
+                    table3d_value_t value)
+{
+  // Find the exact cell indices
+  table3d_dim_t xBinMax = find_xbin(x, pXAxis, axisSize, 0);
+  table3d_dim_t yBinMax = find_ybin(y, pYAxis, axisSize, 0);
+
+  // Clamp to valid range
+  if(xBinMax >= axisSize) xBinMax = axisSize - 1;
+  if(yBinMax >= axisSize) yBinMax = axisSize - 1;
+
+  table3d_dim_t colMax = axisSize - xBinMax - 1U;
+  table3d_dim_t colMin = colMax - 1U;
+  table3d_dim_t rowMax = yBinMax * axisSize;
+  table3d_dim_t rowMin = rowMax + axisSize;
+
+  // Use the closest cell (colMin, rowMax)
+  if(colMin >= axisSize) colMin = axisSize - 1;
+  if(rowMax >= axisSize * axisSize) rowMax = axisSize * axisSize - 1;
+
+  pValues[rowMax + colMin] = value;
+  return true;
+}
+
+/**
+ * @brief Set 3D table value with bilinear interpolation
+ * Uses inverse bilinear interpolation to distribute value across 4 cells
+ */
+bool set3DTableValueInterp(table3d_value_t *pValues,
+                          const table3d_axis_t *pXAxis,
+                          const table3d_axis_t *pYAxis,
+                          table3d_dim_t axisSize,
+                          table3d_axis_t y, table3d_axis_t x,
+                          table3d_value_t value)
+{
+  // Find the 4 surrounding cells
+  table3d_dim_t xBinMax = find_xbin(x, pXAxis, axisSize, 0);
+  table3d_dim_t yBinMax = find_ybin(y, pYAxis, axisSize, 0);
+
+  // Clamp
+  if(xBinMax >= axisSize) xBinMax = axisSize - 1;
+  if(yBinMax >= axisSize) yBinMax = axisSize - 1;
+
+  table3d_dim_t rowMax = yBinMax * axisSize;
+  table3d_dim_t rowMin = rowMax + axisSize;
+  table3d_dim_t colMax = axisSize - xBinMax - 1U;
+  table3d_dim_t colMin = colMax - 1U;
+
+  // Handle edge cases - if at edge, fall back to direct set
+  if(colMin >= axisSize || rowMin >= axisSize * axisSize) {
+    return set3DTableValue(pValues, pXAxis, pYAxis, axisSize, y, x, value);
+  }
+
+  // Get current values at 4 corners
+  table3d_value_t A = pValues[rowMax + colMin];
+  table3d_value_t B = pValues[rowMax + colMax];
+  table3d_value_t C = pValues[rowMin + colMin];
+  table3d_value_t D = pValues[rowMin + colMax];
+
+  // Compute interpolation weights
+  const QU1X8_t p = compute_bin_position(x, xBinMax, pXAxis);
+  const QU1X8_t q = compute_bin_position(y, yBinMax, pYAxis);
+
+  const QU1X8_t m = mulQU1X8(QU1X8_ONE-p, q);
+  const QU1X8_t n = mulQU1X8(p, q);
+  const QU1X8_t o = mulQU1X8(QU1X8_ONE-p, QU1X8_ONE-q);
+  const QU1X8_t r = mulQU1X8(p, QU1X8_ONE-q);
+
+  // Inverse bilinear interpolation:
+  // We want to find new values A',B',C',D' such that:
+  // value = A'*m + B'*n + C'*o + D'*r
+  // We distribute the difference proportionally
+  
+  table3d_value_t current = ( (A * m) + (B * n) + (C * o) + (D * r) ) >> QU1X8_INTEGER_SHIFT;
+  int32_t diff = (int32_t)value - (int32_t)current;
+
+  if(diff == 0) return true;
+
+  // Distribute diff proportionally to weights
+  // Weight sum = m + n + o + r = 1.0 (256)
+  int32_t sumWeights = (int32_t)m + n + o + r; // Should be 256
+  
+  if(sumWeights > 0) {
+    int32_t aDiff = (diff * m) / sumWeights;
+    int32_t bDiff = (diff * n) / sumWeights;
+    int32_t cDiff = (diff * o) / sumWeights;
+    int32_t dDiff = diff - aDiff - bDiff - cDiff; // Remainder
+    
+    // Apply changes with saturation
+    int32_t newA = (int32_t)A + aDiff;
+    int32_t newB = (int32_t)B + bDiff;
+    int32_t newC = (int32_t)C + cDiff;
+    int32_t newD = (int32_t)D + dDiff;
+    
+    // Clamp to valid range (assuming table values are unsigned)
+    if(newA < 0) newA = 0;
+    if(newA > 65535) newA = 65535;
+    if(newB < 0) newB = 0;
+    if(newB > 65535) newB = 65535;
+    if(newC < 0) newC = 0;
+    if(newC > 65535) newC = 65535;
+    if(newD < 0) newD = 0;
+    if(newD > 65535) newD = 65535;
+    
+    pValues[rowMax + colMin] = (table3d_value_t)newA;
+    pValues[rowMax + colMax] = (table3d_value_t)newB;
+    pValues[rowMin + colMin] = (table3d_value_t)newC;
+    pValues[rowMin + colMax] = (table3d_value_t)newD;
+  }
+
+  return true;
+}
+
+// ==================== Wrappers for table3d16RpmLoad (used by CAN tuning) ====================
+
+extern struct table3d16RpmLoad fuelTable;
+extern struct table3d16RpmLoad fuelTable2;
+extern struct table3d16RpmLoad ignitionTable;
+extern struct table3d16RpmLoad ignitionTable2;
+
+/**
+ * @brief Get interpolated value from table3d16RpmLoad
+ */
+table3d_value_t get3DTableValueInterp_16RpmLoad(const struct table3d16RpmLoad *pTable, table3d_axis_t y, table3d_axis_t x) {
+  return get3DTableValueInterp(const_cast<struct table3DGetValueCache*>(&pTable->get_value_cache), 
+                               table3d16RpmLoad::value_t::row_size,
+                               pTable->values.values,
+                               pTable->axisX.axis,
+                               pTable->axisY.axis,
+                               y, x);
+}
+
+/**
+ * @brief Get exact value from table3d16RpmLoad
+ */
+table3d_value_t get3DTableValue_16RpmLoad(const struct table3d16RpmLoad *pTable, table3d_axis_t y, table3d_axis_t x) {
+  return get3DTableValue(const_cast<struct table3DGetValueCache*>(&pTable->get_value_cache),
+                         table3d16RpmLoad::value_t::row_size,
+                         pTable->values.values,
+                         pTable->axisX.axis,
+                         pTable->axisY.axis,
+                         y, x);
+}
+
+/**
+ * @brief Set exact value in table3d16RpmLoad
+ */
+bool set3DTableValue_16RpmLoad(struct table3d16RpmLoad *pTable, table3d_axis_t y, table3d_axis_t x, table3d_value_t value) {
+  return set3DTableValue(pTable->values.values,
+                         pTable->axisX.axis,
+                         pTable->axisY.axis,
+                         table3d16RpmLoad::value_t::row_size,
+                         y, x, value);
+}
+
+/**
+ * @brief Set interpolated value in table3d16RpmLoad
+ */
+bool set3DTableValueInterp_16RpmLoad(struct table3d16RpmLoad *pTable, table3d_axis_t y, table3d_axis_t x, table3d_value_t value) {
+  return set3DTableValueInterp(pTable->values.values,
+                               pTable->axisX.axis,
+                               pTable->axisY.axis,
+                               table3d16RpmLoad::value_t::row_size,
+                               y, x, value);
+}

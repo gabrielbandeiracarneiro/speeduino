@@ -1,0 +1,139 @@
+D:\speeduino>test_live_serial_fixed.py
+=== Speeduino Serial Test (FORMATO CORRETO) ===
+Porta: COM3 @ 115200 baud
+
+Aguardando estabilização (2s)...
+
+=== TESTE 1: Comando Q (versão) ===
+Bytes recebidos: 16
+Hex: 737065656475696e6f20323032353031
+Texto: speeduino 202501
+
+=== TESTE 2: r 0x30 offset=140 len=8 (FORMATO CORRETO) ===
+Enviando: 7200308c000800 (r + ignored + 0x30 + offset=140 + len=8)
+Bytes recebidos: 8
+Hex: 0000000000000000
+✗ FALHA - Resposta inválida ou timeout
+  Primeiro byte: 0x00 (esperado 0x00)
+  Len: 8 (esperado >= 9)
+
+=== TESTE 3: p page=0 offset=140 len=8 ===
+Enviando: 7000008c000800
+Bytes recebidos: 8
+Hex: 0000000000000000
+✓ SUCESSO (page 0):
+  Trip: 0 dam = 0.00 km
+  Fuel: 0 ml = 0.000 L
+
+D:\speeduino>test_live_serial_fixed.py
+=== Speeduino Serial Test (FORMATO CORRETO) ===
+Porta: COM3 @ 115200 baud
+
+Aguardando estabilização (2s)...
+
+=== TESTE 1: Comando Q (versão) ===
+Bytes recebidos: 7
+Hex: 0001803fba6cad
+Texto:  ☺?l
+
+=== TESTE 2: r 0x30 offset=140 len=8 (FORMATO CORRETO) ===
+Enviando: 7200308c000800 (r + ignored + 0x30 + offset=140 + len=8)
+Bytes recebidos: 7
+Hex: 00018438d7a8b4
+✗ FALHA - Resposta inválida ou timeout
+  Primeiro byte: 0x00 (esperado 0x00)
+  Len: 7 (esperado >= 9)
+
+=== TESTE 3: p page=0 offset=140 len=8 ===
+Enviando: 7000008c000800
+Bytes recebidos: 7
+Hex: 00018438d7a8b4
+✗ Resposta curta: 7 bytes
+
+D:\speeduino>test_proper_protocol.py
+=== Speeduino Serial Test (PROTOCOLO CORRETO) ===
+Porta: COM3 @ 115200 baud
+
+Aguardando estabilização (2s)...
+
+=== TESTE 1: Comando Q (versão) ===
+  Enviando (7 bytes): 01005110719131
+    Length: 1 (0x0001)
+    Cmd: 0x51 (Q)
+    Payload: 51
+    CRC32: 0x31917110
+  Resposta length: 256 (0x0100)
+  [ERRO] Timeout lendo payload: esperado 256, recebido 5
+
+=== TESTE 2: r 0x30 offset=140 len=8 ===
+  Enviando (13 bytes): 07007200308c0008008eda13d7
+    Length: 7 (0x0007)
+    Cmd: 0x72 (r)
+    Payload: 7200308c000800
+    CRC32: 0xd713da8e
+  Resposta length: 256 (0x0100)
+  [ERRO] Timeout lendo payload: esperado 256, recebido 5
+
+=== TESTE 3: p page=0 offset=140 len=8 ===
+  Enviando (13 bytes): 07007000008c0008002173ade1
+    Length: 7 (0x0007)
+    Cmd: 0x70 (p)
+    Payload: 7000008c000800
+    CRC32: 0xe1ad7321
+  Resposta length: 256 (0x0100)
+  [ERRO] Timeout lendo payload: esperado 256, recebido 5
+
+=== TESTE 4: Comando S (product string) ===
+  Enviando (7 bytes): 0100533c109fdf
+    Length: 1 (0x0001)
+    Cmd: 0x53 (S)
+    Payload: 53
+    CRC32: 0xdf9f103c
+  Resposta length: 256 (0x0100)
+  [ERRO] Timeout lendo payload: esperado 256, recebido 5
+
+=== TESTES CONCLUIDOS ===
+
+D:\speeduino>test_proper_protocol.py
+=== Speeduino Serial Test (PROTOCOLO CORRETO) ===
+Porta: COM3 @ 115200 baud
+
+Aguardando estabilização (2s)...
+
+=== TESTE 1: Comando Q (versão) ===
+  Enviando (7 bytes): 01005110719131
+    Length: 1 (0x0001)
+    Cmd: 0x51 (Q)
+    Payload: 51
+    CRC32: 0x31917110
+  Resposta length: 256 (0x0100)
+  [ERRO] Timeout lendo payload: esperado 256, recebido 5
+
+=== TESTE 2: r 0x30 offset=140 len=8 ===
+  Enviando (13 bytes): 07007200308c0008008eda13d7
+    Length: 7 (0x0007)
+    Cmd: 0x72 (r)
+    Payload: 7200308c000800
+    CRC32: 0xd713da8e
+  Resposta length: 256 (0x0100)
+  [ERRO] Timeout lendo payload: esperado 256, recebido 5
+
+=== TESTE 3: p page=0 offset=140 len=8 ===
+  Enviando (13 bytes): 07007000008c0008002173ade1
+    Length: 7 (0x0007)
+    Cmd: 0x70 (p)
+    Payload: 7000008c000800
+    CRC32: 0xe1ad7321
+  Resposta length: 256 (0x0100)
+  [ERRO] Timeout lendo payload: esperado 256, recebido 5
+
+=== TESTE 4: Comando S (product string) ===
+  Enviando (7 bytes): 0100533c109fdf
+    Length: 1 (0x0001)
+    Cmd: 0x53 (S)
+    Payload: 53
+    CRC32: 0xdf9f103c
+  Resposta length: 256 (0x0100)
+  [ERRO] Timeout lendo payload: esperado 256, recebido 5
+
+=== TESTES CONCLUIDOS ===

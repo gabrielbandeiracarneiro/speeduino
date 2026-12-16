@@ -694,6 +694,30 @@ struct statuses {
   byte outputsStatus;
   byte TS_SD_Status; //TunerStudios SD card status
   byte airConStatus;
+
+  // Trip/Odometer & Fuel Consumption (RAM only, reset on power-up)
+  volatile uint32_t tripOdometerCm;       ///< Trip odometer in centimeters (resets on power-up)
+  volatile uint32_t totalInjOpenTimeUs;   ///< Total injector open time (minus dead time) in microseconds
+  volatile uint32_t totalFuelConsumedMl;  ///< Total fuel consumed in milliliters
+  uint16_t avgConsumptionKmL;             ///< Average consumption in km/L * 100 (e.g., 1250 = 12.50 km/L)
+  uint16_t instantConsumptionKmL;         ///< Instantaneous consumption in km/L * 100
+
+  // IAC Stepper RAM positions (for CAN tuning, not saved until explicit command)
+  int16_t iacStepperPosRam[10];           ///< IAC stepper positions per CLT bin (RAM only)
+  bool iacStepperRamDirty;                ///< Flag indicating RAM positions modified
+
+  // VE/Ign Table RAM tuning (for CAN tuning, not saved until explicit command)
+  bool fuelTableDirty;                    ///< Flag indicating fuelTable/fuelTable2 modified via CAN
+  bool ignitionTableDirty;                ///< Flag indicating ignitionTable/ignitionTable2 modified via CAN
+
+  // Flex Fuel Manual current value (RAM only)
+  byte flexFuelManualCurrent;             ///< Current ethanol % from CAN (0-100, RAM only)
+
+  // Engine Watchdog Status (RAM only)
+  byte watchdogState;                     ///< Engine Watchdog state (0=Normal, 1=Fault, 3=ResetPending)
+  byte watchdogLastReason;                ///< Last watchdog reset reason (1=Injector, 2=Coil, 3=LoopHang, 4=Manual)
+  uint16_t watchdogResetCount;            ///< Total watchdog reset counter
+  uint32_t watchdogTimeSinceKick;         ///< Time since last kick (ms)
 };
 
 /**
@@ -853,6 +877,7 @@ struct config2 {
   byte vssPin : 6; ///< VSS (Vehicle speed sensor) pin number
   
   uint16_t vssPulsesPerKm; ///< VSS (Vehicle speed sensor) pulses per Km
+  uint16_t injectorFlowRate; ///< Injector flow rate in cc/min (per injector)
   byte vssSmoothing;
   uint16_t vssRatio1;
   uint16_t vssRatio2;
@@ -929,13 +954,14 @@ struct config4 {
   byte useDwellLim : 1; //Whether the dwell limiter is off or on
   byte sparkMode : 3; /** Ignition/Spark output mode - 0=Wasted spark (IGN_MODE_WASTED), 1=single channel (IGN_MODE_SINGLE),
       2=Wasted COP (IGN_MODE_WASTEDCOP), 3=Sequential (IGN_MODE_SEQUENTIAL), 4=Rotary (IGN_MODE_ROTARY) */
-  byte triggerFilter : 2; //The mode of trigger filter being used (0=Off, 1=Light (Not currently used), 2=Normal, 3=Aggressive)
+  byte triggerFilter : 2; //Trigger filter mode: 0=Off, 1=Legacy % (25/50/75%), 2=Fixed µs (uses triggerFixedFilterUs), 3=Adaptive Median
   byte ignCranklock : 1; //Whether or not the ignition timing during cranking is locked to a CAS (crank) pulse. Only currently valid for Basic distributor and 4G63.
 
   uint8_t dwellCrank;    ///< Dwell time whilst cranking
   uint8_t dwellRun;      ///< Dwell time whilst running
   byte triggerTeeth;  ///< The full count of teeth on the trigger wheel if there were no gaps
   byte triggerMissingTeeth; ///< The size of the tooth gap (ie number of missing teeth)
+  uint16_t triggerFixedFilterUs; ///< Fixed trigger filter in microseconds (used when triggerFilter=2)
   byte crankRPM;      ///< RPM below which the engine is considered to be cranking
   byte floodClear;    ///< TPS (raw adc count? % ?) value that triggers flood clear mode (No fuel whilst cranking, See @ref correctionFloodClear())
   byte SoftRevLim;    ///< Soft rev limit (RPM/100)
@@ -1081,6 +1107,10 @@ struct config6 {
   byte iacChannels : 1; //How many outputs to use in PWM mode (0 = 1 channel, 1 = 2 channels)
   byte iacPWMdir : 1; //Direction of the PWM valve. 0 = Normal = Higher RPM with more duty. 1 = Reverse = Lower RPM with more duty
 
+  // IAC CAN Tuning
+  byte iacCanTuneEnabled : 1;  // Enable CAN tuning of IAC stepper positions (RAM only)
+  byte iacCanTuneSave : 1;     // Trigger save to EEPROM (self-clearing)
+
   byte iacFastTemp; //Fast idle temp when using a simple on/off valve
 
   byte iacStepHome; //When using a stepper motor, the number of steps to be taken on startup to home the motor
@@ -1182,7 +1212,7 @@ struct config9 {
 #endif
 
 /** Page 10 - No specific purpose. Created initially for the cranking enrich curve.
-192 bytes long.
+200 bytes long.
 See ini file for further info (Config Page 11 in the ini).
 */
 struct config10 {
@@ -1290,6 +1320,11 @@ struct config10 {
 
   byte crankingEnrichTaper; //Byte 134
 
+  // Flex Fuel Manual Configuration
+  byte flexFuelManualEnabled : 1;  // Enable manual flex fuel mode (overrides sensor)
+  byte flexFuelManualDefault : 7;  // Default ethanol % (0-100) when manual mode enabled
+  byte flexFuelManualCurrent;      // Current ethanol % set via CAN (RAM only, 0-100)
+
   byte fuelPressureEnable : 1; ///< Enable fuel pressure sensing from an analog pin (@ref pinFuelPressure)
   byte oilPressureEnable : 1;  ///< Enable oil pressure sensing from an analog pin (@ref pinOilPressure)
   byte oilPressureProtEnbl : 1;
@@ -1300,6 +1335,9 @@ struct config10 {
   
   int8_t fuelPressureMin;
   byte fuelPressureMax;
+  uint16_t fuelPressureBasePsi;  ///< Base fuel pressure at atmospheric (psi) for 1:1 regulator consumption calc
+  uint16_t fuelConsumptionCal;   ///< Fuel consumption calibration factor (0.1% units, 1000 = 100%)
+
   int8_t oilPressureMin;
   byte oilPressureMax;
 
@@ -1419,11 +1457,12 @@ struct config13 {
 
   byte hwTestIgnDuration;
   byte hwTestInjDuration;
+  byte fuelConsumptionDebug;  ///< Debug flags for fuel consumption: bit0=enable, bit1=serial debug output
 
 #if defined(CORE_AVR)
   };
 #else
-  } __attribute__((packed,aligned(__alignof__(uint16_t)))); //The 32 bit systems require all structs to be fully packed, aligned to their largest member type 
+  } __attribute__((packed,aligned(__alignof__(uint16_t)))); //The 32 bit systems require all structs to be fully packed, aligned to their largest member type
 #endif
 
 /**
@@ -1558,6 +1597,14 @@ extern byte pinSDEnable; //Input for manually enabling SD logging
 extern byte pinAirConComp;    // Air conditioning compressor output
 extern byte pinAirConFan;    // Stand-alone air conditioning fan output
 extern byte pinAirConRequest; // Air conditioning request input
+extern byte pinRele1;        // Relay 1 output
+extern byte pinRele2;        // Relay 2 output
+extern byte pinRele3;        // Relay 3 output
+
+// Global variables from speeduino.ino that are needed by engine_watchdog
+extern uint8_t fuelChannelsOn;      /**< The current state of the fuel system (on or off) */
+extern uint8_t ignitionChannelsOn;  /**< The current state of the ignition system (on or off) */
+extern uint8_t ignitionChannelsPending; /**< Any ignition channels that are pending injections before they are resumed */
 
 /* global variables */ // from speeduino.ino
 //#ifndef UNIT_TEST

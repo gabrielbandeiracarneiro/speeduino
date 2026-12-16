@@ -8,6 +8,7 @@ A full copy of the license may be found in the projects root directory
 This is for handling the data broadcasted to various CAN dashes and instrument clusters.
 */
 #include "globals.h"
+#include "storage.h"
 
 #if defined(NATIVE_CAN_AVAILABLE)
 #include "comms_CAN.h"
@@ -119,6 +120,8 @@ void sendCANBroadcast(uint8_t frequency)
         DashMessage(CAN_HALTECH_DATA4);
         Can0.write(outMsg);
         DashMessage(CAN_HALTECH_DATA5);
+        Can0.write(outMsg);
+        DashMessage(CAN_HALTECH_TRIP);
         Can0.write(outMsg);
       }
       break;
@@ -388,6 +391,20 @@ void DashMessage(uint16_t DashMessageID)
       outMsg.buf[7] = 0x00; //Oil Temperature
     break;
 
+    case CAN_HALTECH_TRIP:
+      // Trip odometer (dam), Total fuel (ml), Avg consumption (km/L * 100), Instant consumption (km/L * 100)
+      // Matches serial protocol: bytes 0-1=trip(dam), 2-3=fuel(ml), 4-5=avg(km/L*100), 6-7=inst(km/L*100)
+      outMsg.len = 8;
+      outMsg.buf[0] = highByte(currentStatus.tripOdometerCm / 1000UL);   // dam high byte
+      outMsg.buf[1] = lowByte(currentStatus.tripOdometerCm / 1000UL);    // dam low byte
+      outMsg.buf[2] = highByte(currentStatus.totalFuelConsumedMl);       // ml high byte
+      outMsg.buf[3] = lowByte(currentStatus.totalFuelConsumedMl);        // ml low byte
+      outMsg.buf[4] = highByte(currentStatus.avgConsumptionKmL);         // Avg km/L * 100
+      outMsg.buf[5] = lowByte(currentStatus.avgConsumptionKmL);
+      outMsg.buf[6] = highByte(currentStatus.instantConsumptionKmL);     // Instant km/L * 100
+      outMsg.buf[7] = lowByte(currentStatus.instantConsumptionKmL);
+    break;
+
     default:
     break;
   }
@@ -395,6 +412,44 @@ void DashMessage(uint16_t DashMessageID)
 
 void can_Command(void)
 {
+  // Haltech Tuning Commands (RX from ESP32/Tool)
+  switch (inMsg.id)
+  {
+    case CAN_HALTECH_CMD_VE:
+      handleHaltechCmdVE();
+      return;
+    case CAN_HALTECH_CMD_IGN:
+      handleHaltechCmdIgn();
+      return;
+    case CAN_HALTECH_CMD_INC:
+      handleHaltechCmdInc();
+      return;
+    case CAN_HALTECH_CMD_FLEX:
+      handleHaltechCmdFlex();
+      return;
+    case CAN_HALTECH_CMD_IAC:
+      handleHaltechCmdIAC();
+      return;
+    case CAN_HALTECH_CMD_IAC_SAVE:
+      handleHaltechCmdIACSave();
+      return;
+    case CAN_HALTECH_CMD_TABLE_READ:
+      handleHaltechCmdTableRead();
+      return;
+    case CAN_HALTECH_CMD_VE_SAVE:
+      handleHaltechCmdVESave();
+      return;
+    case CAN_HALTECH_CMD_IGN_SAVE:
+      handleHaltechCmdIgnSave();
+      return;
+    case CAN_HALTECH_CMD_VE_DISCARD:
+      handleHaltechCmdVEDiscard();
+      return;
+    case CAN_HALTECH_CMD_IGN_DISCARD:
+      handleHaltechCmdIgnDiscard();
+      return;
+  }
+
   if ( (inMsg.id == uint16_t(configPage9.obd_address + TS_CAN_OFFSET))  || (inMsg.id == 0x7DF))      
   {
     // The address is the speeduino specific ecu canbus address 
@@ -431,6 +486,402 @@ void can_Command(void)
     }
   }
 } 
+
+// ==================== HALTECH TUNING COMMAND HANDLERS ====================
+
+/**
+ * @brief VE Table Command: Set value at RPM/Load with interpolation
+ * CAN ID: 0x401
+ * Data: [table_select(0=VE1,1=VE2), rpm_high, rpm_low, load_high, load_low, value_high, value_low, flags]
+ * flags: bit0=interpolate (1=interpolate between cells, 0=exact cell)
+ */
+void handleHaltechCmdVE(void)
+{
+  uint8_t tableSel = inMsg.buf[0]; // 0=VE1, 1=VE2
+  uint16_t rpm = word(inMsg.buf[1], inMsg.buf[2]);
+  uint16_t load = word(inMsg.buf[3], inMsg.buf[4]);
+  uint16_t value = word(inMsg.buf[5], inMsg.buf[6]);
+  uint8_t flags = inMsg.buf[7];
+  bool interpolate = (flags & 0x01);
+
+  struct table3d16RpmLoad *table = (tableSel == 0) ? &fuelTable : &fuelTable2;
+  
+  if(interpolate) {
+    // Set with interpolation - finds 4 surrounding cells and interpolates
+    set3DTableValueInterp_16RpmLoad(table, rpm, load, value);
+  } else {
+    // Direct cell set
+    set3DTableValue_16RpmLoad(table, rpm, load, value);
+  }
+
+  // Mark table as dirty (requires explicit save via 0x408)
+  currentStatus.fuelTableDirty = true;
+
+  // Response
+  outMsg.id = CAN_HALTECH_RSP_VE;
+  outMsg.len = 8;
+  outMsg.buf[0] = tableSel;
+  outMsg.buf[1] = highByte(rpm);
+  outMsg.buf[2] = lowByte(rpm);
+  outMsg.buf[3] = highByte(load);
+  outMsg.buf[4] = lowByte(load);
+  outMsg.buf[5] = highByte(value);
+  outMsg.buf[6] = lowByte(value);
+  outMsg.buf[7] = flags;
+  CAN_write();
+}
+
+/**
+ * @brief Ignition Table Command: Set value at RPM/Load with interpolation
+ * CAN ID: 0x402
+ * Data: [table_select(0=Ign1,1=Ign2), rpm_high, rpm_low, load_high, load_low, value_high, value_low, flags]
+ */
+void handleHaltechCmdIgn(void)
+{
+  uint8_t tableSel = inMsg.buf[0]; // 0=Ign1, 1=Ign2
+  uint16_t rpm = word(inMsg.buf[1], inMsg.buf[2]);
+  uint16_t load = word(inMsg.buf[3], inMsg.buf[4]);
+  int16_t value = (int16_t)word(inMsg.buf[5], inMsg.buf[6]); // Signed for ignition
+  uint8_t flags = inMsg.buf[7];
+  bool interpolate = (flags & 0x01);
+
+  struct table3d16RpmLoad *table = (tableSel == 0) ? &ignitionTable : &ignitionTable2;
+  
+  if(interpolate) {
+    set3DTableValueInterp_16RpmLoad(table, rpm, load, value);
+  } else {
+    set3DTableValue_16RpmLoad(table, rpm, load, value);
+  }
+
+  // Mark table as dirty (requires explicit save via 0x409)
+  currentStatus.ignitionTableDirty = true;
+
+  // Response
+  outMsg.id = CAN_HALTECH_RSP_IGN;
+  outMsg.len = 8;
+  outMsg.buf[0] = tableSel;
+  outMsg.buf[1] = highByte(rpm);
+  outMsg.buf[2] = lowByte(rpm);
+  outMsg.buf[3] = highByte(load);
+  outMsg.buf[4] = lowByte(load);
+  outMsg.buf[5] = highByte((uint16_t)value);
+  outMsg.buf[6] = lowByte((uint16_t)value);
+  outMsg.buf[7] = flags;
+  CAN_write();
+}
+
+/**
+ * @brief Increment/Decrement Command: Adjust table cell by amount
+ * CAN ID: 0x403
+ * Data: [table_type(0=VE1,1=VE2,2=Ign1,3=Ign2), rpm_high, rpm_low, load_high, load_low, amount_high, amount_low, flags]
+ * amount: signed 16-bit (-10, -5, -2, -1, 1, 2, 5, 10, etc.)
+ */
+void handleHaltechCmdInc(void)
+{
+  uint8_t tableType = inMsg.buf[0]; // 0=VE1, 1=VE2, 2=Ign1, 3=Ign2
+  uint16_t rpm = word(inMsg.buf[1], inMsg.buf[2]);
+  uint16_t load = word(inMsg.buf[3], inMsg.buf[4]);
+  int16_t amount = (int16_t)word(inMsg.buf[5], inMsg.buf[6]);
+  uint8_t flags = inMsg.buf[7];
+  bool interpolate = (flags & 0x01);
+
+  struct table3d16RpmLoad *table;
+  switch(tableType) {
+    case 0: table = &fuelTable; break;
+    case 1: table = &fuelTable2; break;
+    case 2: table = &ignitionTable; break;
+    case 3: table = &ignitionTable2; break;
+    default: return;
+  }
+
+  int16_t newValue;
+  if(interpolate) {
+    // Get interpolated value, add amount, set back with interpolation
+    int16_t current = get3DTableValueInterp_16RpmLoad(table, rpm, load);
+    newValue = current + amount;
+    set3DTableValueInterp_16RpmLoad(table, rpm, load, newValue);
+  } else {
+    // Direct cell
+    int16_t current = get3DTableValue_16RpmLoad(table, rpm, load);
+    newValue = current + amount;
+    set3DTableValue_16RpmLoad(table, rpm, load, newValue);
+  }
+
+  // Mark appropriate table as dirty
+  if(tableType <= 1) {
+    currentStatus.fuelTableDirty = true;      // VE1 or VE2
+  } else {
+    currentStatus.ignitionTableDirty = true;  // Ign1 or Ign2
+  }
+
+  // Response
+  outMsg.id = CAN_HALTECH_RSP_INC;
+  outMsg.len = 8;
+  outMsg.buf[0] = tableType;
+  outMsg.buf[1] = highByte(rpm);
+  outMsg.buf[2] = lowByte(rpm);
+  outMsg.buf[3] = highByte(load);
+  outMsg.buf[4] = lowByte(load);
+  outMsg.buf[5] = highByte(amount);
+  outMsg.buf[6] = lowByte(amount);
+  outMsg.buf[7] = (uint8_t)newValue; // Low byte of new value
+  CAN_write();
+}
+
+/**
+ * @brief Flex Fuel Manual Command: Set ethanol percentage
+ * CAN ID: 0x404
+ * Data: [mode(0=auto,1=manual), ethanol_pct(0-100), reserved, reserved, reserved, reserved, reserved, flags]
+ * When manual mode: overrides sensor reading with manual value (RAM only)
+ */
+void handleHaltechCmdFlex(void)
+{
+  uint8_t mode = inMsg.buf[0]; // 0=auto (sensor), 1=manual
+  uint8_t ethanolPct = inMsg.buf[1]; // 0-100
+  
+  configPage10.flexFuelManualEnabled = mode;
+  if(mode == 1) {
+    currentStatus.flexFuelManualCurrent = ethanolPct;
+    // Override the sensor reading
+    currentStatus.ethanolPct = ethanolPct;
+  } else {
+    currentStatus.flexFuelManualCurrent = 0;
+    // Will use sensor reading (handled elsewhere)
+  }
+
+  // Response
+  outMsg.id = CAN_HALTECH_RSP_FLEX;
+  outMsg.len = 8;
+  outMsg.buf[0] = mode;
+  outMsg.buf[1] = currentStatus.ethanolPct; // Actual current value
+  outMsg.buf[2] = configPage10.flexFuelManualDefault; // Default
+  outMsg.buf[3] = 0;
+  outMsg.buf[4] = 0;
+  outMsg.buf[5] = 0;
+  outMsg.buf[6] = 0;
+  outMsg.buf[7] = 0;
+  CAN_write();
+}
+
+/**
+ * @brief IAC Stepper Command: Set position for current CLT bin (RAM only)
+ * CAN ID: 0x405
+ * Data: [clt_bin(0-9), position_high, position_low, direction(0=abs,1=rel), reserved, reserved, reserved, flags]
+ * Stores in RAM only, not saved to EEPROM until SAVE command
+ */
+void handleHaltechCmdIAC(void)
+{
+  uint8_t bin = inMsg.buf[0]; // 0-9 for CLT bins
+  if(bin >= 10) return;
+  
+  int16_t position = (int16_t)word(inMsg.buf[1], inMsg.buf[2]);
+  uint8_t mode = inMsg.buf[3]; // 0=absolute, 1=relative
+  
+  if(mode == 0) {
+    currentStatus.iacStepperPosRam[bin] = position;
+  } else {
+    currentStatus.iacStepperPosRam[bin] += position;
+  }
+  currentStatus.iacStepperRamDirty = true;
+
+  // Also apply immediately if current CLT matches this bin
+  uint8_t currentBin = getCurrentCLTBin();
+  if(currentBin == bin) {
+    setIACStepperPosition(position);
+  }
+
+  // Response
+  outMsg.id = CAN_HALTECH_RSP_IAC;
+  outMsg.len = 8;
+  outMsg.buf[0] = bin;
+  outMsg.buf[1] = highByte(currentStatus.iacStepperPosRam[bin]);
+  outMsg.buf[2] = lowByte(currentStatus.iacStepperPosRam[bin]);
+  outMsg.buf[3] = currentBin;
+  outMsg.buf[4] = highByte(configPage6.iacCLValues[bin]); // Target RPM for this bin
+  outMsg.buf[5] = lowByte(configPage6.iacCLValues[bin]);
+  outMsg.buf[6] = 0;
+  outMsg.buf[7] = 0;
+  CAN_write();
+}
+
+/**
+ * @brief IAC Stepper Save Command: Save RAM positions to EEPROM
+ * CAN ID: 0x406
+ * Data: [confirm(0xAA), reserved...]
+ */
+void handleHaltechCmdIACSave(void)
+{
+  if(inMsg.buf[0] != 0xAA) return; // Safety confirm
+  
+  // Copy RAM positions to config (EEPROM)
+  for(uint8_t i = 0; i < 10; i++) {
+    configPage6.iacOLStepVal[i] = (uint16_t)currentStatus.iacStepperPosRam[i];
+  }
+  currentStatus.iacStepperRamDirty = false;
+  writeAllConfig(); // Save to EEPROM
+
+  // Response
+  outMsg.id = CAN_HALTECH_RSP_IAC;
+  outMsg.len = 8;
+  outMsg.buf[0] = 0xFF; // Success
+  outMsg.buf[1] = 0xFF;
+  outMsg.buf[2] = 0;
+  outMsg.buf[3] = 0;
+  outMsg.buf[4] = 0;
+  outMsg.buf[5] = 0;
+  outMsg.buf[6] = 0;
+  outMsg.buf[7] = 0;
+  CAN_write();
+}
+
+/**
+ * @brief Table Read Command: Get interpolated value at RPM/Load
+ * CAN ID: 0x407
+ * Data: [table_type(0=VE1,1=VE2,2=Ign1,3=Ign2), rpm_high, rpm_low, load_high, load_low, interpolate(1/0), reserved, reserved]
+ * Response: CAN_HALTECH_RSP_TABLE with value
+ */
+void handleHaltechCmdTableRead(void)
+{
+  uint8_t tableType = inMsg.buf[0];
+  uint16_t rpm = word(inMsg.buf[1], inMsg.buf[2]);
+  uint16_t load = word(inMsg.buf[3], inMsg.buf[4]);
+  uint8_t interpolate = inMsg.buf[5];
+
+  struct table3d16RpmLoad *table;
+  switch(tableType) {
+    case 0: table = &fuelTable; break;
+    case 1: table = &fuelTable2; break;
+    case 2: table = &ignitionTable; break;
+    case 3: table = &ignitionTable2; break;
+    default: return;
+  }
+
+  int16_t value;
+  if(interpolate) {
+    value = get3DTableValueInterp_16RpmLoad(table, rpm, load);
+  } else {
+    value = get3DTableValue_16RpmLoad(table, rpm, load);
+  }
+
+  // Response
+  outMsg.id = CAN_HALTECH_RSP_TABLE;
+  outMsg.len = 8;
+  outMsg.buf[0] = tableType;
+  outMsg.buf[1] = highByte(rpm);
+  outMsg.buf[2] = lowByte(rpm);
+  outMsg.buf[3] = highByte(load);
+  outMsg.buf[4] = lowByte(load);
+  outMsg.buf[5] = highByte((uint16_t)value);
+  outMsg.buf[6] = lowByte((uint16_t)value);
+  outMsg.buf[7] = interpolate;
+  CAN_write();
+}
+
+/**
+ * @brief VE Tables Save Command: Write fuelTable/fuelTable2 to EEPROM
+ * CAN ID: 0x408
+ * Data: [confirm(0xAA), reserved...]
+ */
+void handleHaltechCmdVESave(void)
+{
+  if(inMsg.buf[0] != 0xAA) return; // Safety confirm
+  
+  writeAllConfig(); // Save to EEPROM
+  currentStatus.fuelTableDirty = false;
+
+  // Response
+  outMsg.id = CAN_HALTECH_RSP_VE_SAVE;
+  outMsg.len = 8;
+  outMsg.buf[0] = 0xFF; // Success
+  outMsg.buf[1] = 0xFF;
+  outMsg.buf[2] = 0;
+  outMsg.buf[3] = 0;
+  outMsg.buf[4] = 0;
+  outMsg.buf[5] = 0;
+  outMsg.buf[6] = 0;
+  outMsg.buf[7] = 0;
+  CAN_write();
+}
+
+/**
+ * @brief Ign Tables Save Command: Write ignitionTable/ignitionTable2 to EEPROM
+ * CAN ID: 0x409
+ * Data: [confirm(0xAA), reserved...]
+ */
+void handleHaltechCmdIgnSave(void)
+{
+  if(inMsg.buf[0] != 0xAA) return; // Safety confirm
+  
+  writeAllConfig(); // Save to EEPROM
+  currentStatus.ignitionTableDirty = false;
+
+  // Response
+  outMsg.id = CAN_HALTECH_RSP_IGN_SAVE;
+  outMsg.len = 8;
+  outMsg.buf[0] = 0xFF; // Success
+  outMsg.buf[1] = 0xFF;
+  outMsg.buf[2] = 0;
+  outMsg.buf[3] = 0;
+  outMsg.buf[4] = 0;
+  outMsg.buf[5] = 0;
+  outMsg.buf[6] = 0;
+  outMsg.buf[7] = 0;
+  CAN_write();
+}
+
+/**
+ * @brief VE Tables Discard Command: Reload fuelTable/fuelTable2 from EEPROM
+ * CAN ID: 0x40A
+ * Data: [confirm(0xAA), reserved...]
+ */
+void handleHaltechCmdVEDiscard(void)
+{
+  if(inMsg.buf[0] != 0xAA) return; // Safety confirm
+  
+  // Reload from EEPROM (reloads all config including fuel tables)
+  loadConfig();
+  currentStatus.fuelTableDirty = false;
+
+  // Response
+  outMsg.id = CAN_HALTECH_RSP_VE_DISCARD;
+  outMsg.len = 8;
+  outMsg.buf[0] = 0xFF; // Success
+  outMsg.buf[1] = 0xFF;
+  outMsg.buf[2] = 0;
+  outMsg.buf[3] = 0;
+  outMsg.buf[4] = 0;
+  outMsg.buf[5] = 0;
+  outMsg.buf[6] = 0;
+  outMsg.buf[7] = 0;
+  CAN_write();
+}
+
+/**
+ * @brief Ign Tables Discard Command: Reload ignitionTable/ignitionTable2 from EEPROM
+ * CAN ID: 0x40B
+ * Data: [confirm(0xAA), reserved...]
+ */
+void handleHaltechCmdIgnDiscard(void)
+{
+  if(inMsg.buf[0] != 0xAA) return; // Safety confirm
+  
+  // Reload from EEPROM (reloads all config including ignition tables)
+  loadConfig();
+  currentStatus.ignitionTableDirty = false;
+
+  // Response
+  outMsg.id = CAN_HALTECH_RSP_IGN_DISCARD;
+  outMsg.len = 8;
+  outMsg.buf[0] = 0xFF; // Success
+  outMsg.buf[1] = 0xFF;
+  outMsg.buf[2] = 0;
+  outMsg.buf[3] = 0;
+  outMsg.buf[4] = 0;
+  outMsg.buf[5] = 0;
+  outMsg.buf[6] = 0;
+  outMsg.buf[7] = 0;
+  CAN_write();
+}
 
 // This routine builds the realtime data into packets that the obd requesting device can understand. This is only used by teensy and stm32 with onboard canbus
 void obd_response(uint8_t PIDmode, uint8_t requestedPIDlow, uint8_t requestedPIDhigh)

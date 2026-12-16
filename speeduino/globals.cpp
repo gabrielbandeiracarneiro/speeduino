@@ -232,6 +232,9 @@ byte pinSDEnable;
 byte pinAirConComp;     // Air conditioning compressor output (See: auxiliaries.ino)
 byte pinAirConFan;    // Stand-alone air conditioning fan output (See: auxiliaries.ino)
 byte pinAirConRequest;  // Air conditioning request input (See: auxiliaries.ino)
+byte pinRele1;        // Relay 1 output
+byte pinRele2;        // Relay 2 output
+byte pinRele3;        // Relay 3 output
 
 struct statuses currentStatus; /**< The master global "live" status struct. Contains all values that are updated frequently and used across modules */
 struct config2 configPage2;

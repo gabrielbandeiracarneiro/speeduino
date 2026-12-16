@@ -1,0 +1,51 @@
+python test_live_serial_fixed.py
+=== Speeduino Serial Test (FORMATO CORRETO) ===
+Porta: COM3 @ 115200 baud
+
+Aguardando estabilização (2s)...
+
+=== TESTE 1: Comando Q (versão) ===
+Bytes recebidos: 16
+Hex: 737065656475696e6f20323032353031
+Texto: speeduino 202501
+
+=== TESTE 2: r 0x30 offset=140 len=8 (FORMATO CORRETO) ===
+Enviando: 7200308c000800 (r + ignored + 0x30 + offset=140 + len=8)
+Bytes recebidos: 8
+Hex: 0200000000000000
+✗ FALHA - Resposta inválida ou timeout
+  Primeiro byte: 0x02 (esperado 0x00)
+  Len: 8 (esperado >= 9)
+
+=== TESTE 3: p page=0 offset=140 len=8 ===
+Enviando: 7000008c000800
+Bytes recebidos: 8
+Hex: 0000000000000000
+✓ SUCESSO (page 0):
+  Trip: 0 dam = 0.00 km
+  Fuel: 0 ml = 0.000 L
+
+D:\speeduino>python test_live_serial_fixed.py
+=== Speeduino Serial Test (FORMATO CORRETO) ===
+Porta: COM3 @ 115200 baud
+
+Aguardando estabilização (2s)...
+
+=== TESTE 1: Comando Q (versão) ===
+Bytes recebidos: 7
+Hex: 0001803fba6cad
+Texto:  ☺?l
+
+=== TESTE 2: r 0x30 offset=140 len=8 (FORMATO CORRETO) ===
+Enviando: 7200308c000800 (r + ignored + 0x30 + offset=140 + len=8)
+Bytes recebidos: 7
+Hex: 00018438d7a8b4
+✗ FALHA - Resposta inválida ou timeout
+  Primeiro byte: 0x00 (esperado 0x00)
+  Len: 7 (esperado >= 9)
+
+=== TESTE 3: p page=0 offset=140 len=8 ===
+Enviando: 7000008c000800
+Bytes recebidos: 7
+Hex: 00018438d7a8b4
+✗ Resposta curta: 7 bytes

@@ -9,22 +9,26 @@
  * Functions here are typically assigned (at initialisation) to callback function variables (e.g. inj1StartFunction or inj1EndFunction) 
  * form where they are called (by scheduler.ino).
  */
-void openInjector1(void)   { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector1_DIRECT(); }   else { openInjector1_MC33810(); } }
-void closeInjector1(void)  { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector1_DIRECT(); }  else { closeInjector1_MC33810(); } }
-void openInjector2(void)   { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector2_DIRECT(); }   else { openInjector2_MC33810(); } }
-void closeInjector2(void)  { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector2_DIRECT(); }  else { closeInjector2_MC33810(); } }
-void openInjector3(void)   { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector3_DIRECT(); }   else { openInjector3_MC33810(); } }
-void closeInjector3(void)  { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector3_DIRECT(); }  else { closeInjector3_MC33810(); } }
-void openInjector4(void)   { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector4_DIRECT(); }   else { openInjector4_MC33810(); } }
-void closeInjector4(void)  { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector4_DIRECT(); }  else { closeInjector4_MC33810(); } }
-void openInjector5(void)   { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector5_DIRECT(); }   else { openInjector5_MC33810(); } }
-void closeInjector5(void)  { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector5_DIRECT(); }  else { closeInjector5_MC33810(); } }
-void openInjector6(void)   { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector6_DIRECT(); }   else { openInjector6_MC33810(); } }
-void closeInjector6(void)  { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector6_DIRECT(); }  else { closeInjector6_MC33810(); } }
-void openInjector7(void)   { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector7_DIRECT(); }   else { openInjector7_MC33810(); } }
-void closeInjector7(void)  { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector7_DIRECT(); }  else { closeInjector7_MC33810(); } }
-void openInjector8(void)   { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector8_DIRECT(); }   else { openInjector8_MC33810(); } }
-void closeInjector8(void)  { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector8_DIRECT(); }  else { closeInjector8_MC33810(); } }
+
+// Static arrays to track injector open times for fuel consumption calculation
+static uint32_t injectorOpenTimeUs[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+
+void openInjector1(void)   { injectorOpenTimeUs[0] = micros(); if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector1_DIRECT(); }   else { openInjector1_MC33810(); } }
+void closeInjector1(void)  { uint32_t duration = micros() - injectorOpenTimeUs[0]; if(duration > (configPage2.injOpen * 100UL)) { currentStatus.totalInjOpenTimeUs += duration - (configPage2.injOpen * 100UL); } if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector1_DIRECT(); }  else { closeInjector1_MC33810(); } }
+void openInjector2(void)   { injectorOpenTimeUs[1] = micros(); if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector2_DIRECT(); }   else { openInjector2_MC33810(); } }
+void closeInjector2(void)  { uint32_t duration = micros() - injectorOpenTimeUs[1]; if(duration > (configPage2.injOpen * 100UL)) { currentStatus.totalInjOpenTimeUs += duration - (configPage2.injOpen * 100UL); } if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector2_DIRECT(); }  else { closeInjector2_MC33810(); } }
+void openInjector3(void)   { injectorOpenTimeUs[2] = micros(); if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector3_DIRECT(); }   else { openInjector3_MC33810(); } }
+void closeInjector3(void)  { uint32_t duration = micros() - injectorOpenTimeUs[2]; if(duration > (configPage2.injOpen * 100UL)) { currentStatus.totalInjOpenTimeUs += duration - (configPage2.injOpen * 100UL); } if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector3_DIRECT(); }  else { closeInjector3_MC33810(); } }
+void openInjector4(void)   { injectorOpenTimeUs[3] = micros(); if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector4_DIRECT(); }   else { openInjector4_MC33810(); } }
+void closeInjector4(void)  { uint32_t duration = micros() - injectorOpenTimeUs[3]; if(duration > (configPage2.injOpen * 100UL)) { currentStatus.totalInjOpenTimeUs += duration - (configPage2.injOpen * 100UL); } if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector4_DIRECT(); }  else { closeInjector4_MC33810(); } }
+void openInjector5(void)   { injectorOpenTimeUs[4] = micros(); if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector5_DIRECT(); }   else { openInjector5_MC33810(); } }
+void closeInjector5(void)  { uint32_t duration = micros() - injectorOpenTimeUs[4]; if(duration > (configPage2.injOpen * 100UL)) { currentStatus.totalInjOpenTimeUs += duration - (configPage2.injOpen * 100UL); } if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector5_DIRECT(); }  else { closeInjector5_MC33810(); } }
+void openInjector6(void)   { injectorOpenTimeUs[5] = micros(); if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector6_DIRECT(); }   else { openInjector6_MC33810(); } }
+void closeInjector6(void)  { uint32_t duration = micros() - injectorOpenTimeUs[5]; if(duration > (configPage2.injOpen * 100UL)) { currentStatus.totalInjOpenTimeUs += duration - (configPage2.injOpen * 100UL); } if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector6_DIRECT(); }  else { closeInjector6_MC33810(); } }
+void openInjector7(void)   { injectorOpenTimeUs[6] = micros(); if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector7_DIRECT(); }   else { openInjector7_MC33810(); } }
+void closeInjector7(void)  { uint32_t duration = micros() - injectorOpenTimeUs[6]; if(duration > (configPage2.injOpen * 100UL)) { currentStatus.totalInjOpenTimeUs += duration - (configPage2.injOpen * 100UL); } if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector7_DIRECT(); }  else { closeInjector7_MC33810(); } }
+void openInjector8(void)   { injectorOpenTimeUs[7] = micros(); if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { openInjector8_DIRECT(); }   else { openInjector8_MC33810(); } }
+void closeInjector8(void)  { uint32_t duration = micros() - injectorOpenTimeUs[7]; if(duration > (configPage2.injOpen * 100UL)) { currentStatus.totalInjOpenTimeUs += duration - (configPage2.injOpen * 100UL); } if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { closeInjector8_DIRECT(); }  else { closeInjector8_MC33810(); } }
 
 void injector1Toggle(void) { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { injector1Toggle_DIRECT(); } else { injector1Toggle_MC33810(); } }
 void injector2Toggle(void) { if(injectorOutputControl != OUTPUT_CONTROL_MC33810) { injector2Toggle_DIRECT(); } else { injector2Toggle_MC33810(); } }
