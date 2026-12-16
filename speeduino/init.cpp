@@ -2463,22 +2463,25 @@ void setPinMapping(byte boardID)
         //******************************************
         //******** PORTA CONNECTIONS *************** 
         //******************************************
-        pinIAT = PA0;       // AIN_1 / IAT (analog input)
-        pinTPS_an = PA1;    // AIN_3 (spare analog - e.g. fuel pressure)
+        // PA0 = Fuel Pressure Sensor (ain_1 = pressão combustível)
+        // PA1 = Spare Analog (ain_3)
+        // PA2 = A/C Request (request a/c)
+        // PA3 = Spare
+        // PA4 = Oil Pressure Sensor (ain_2 = pressão de óleo)
+        // PA5 = Spare
+        // PA6 = Spare
+        // PA7 = Spare
+        // PA8 = VSS (vss)
+        // PA9 = Serial1 TX (tx serial)
+        // PA10 = Serial1 RX (rx serial)
+        // PA11 = USB DM
+        // PA12 = USB DP
+        // PA13 = SWDIO
+        // PA14 = SWCLK
+        // PA15 = JTAG
+        
         pinAirConRequest = PA2;  // Ar condicionado request
-        // = PA3; 
-        pinBat = PA4;       // AIN_2 / Vbat (battery voltage)
-        // = PA5; 
-        // = PA6; 
-        // = PA7; 
-        pinVSS = PA8;       // Velocidade (VSS)
-        // = PA9;  //TXD1 (Serial1 TX)
-        // = PA10; //RXD1 (Serial1 RX)
-        // = PA11; //USB DM
-        // = PA12; //USB DP
-        // = PA13; //SWDIO
-        // = PA14; //SWCLK
-        // = PA15; //JTAG
+        pinVSS = PA8;            // Velocidade (VSS)
         
         //******************************************
         //******** PORTB CONNECTIONS *************** 
