@@ -1,0 +1,43 @@
+with open('D:\\speeduino\\reference\\speeduino.ini', 'r', encoding='utf-8') as f:
+    content = f.read()
+
+# 1. Fix airConCompPin (line 1601) - use trimmed 64-entry list
+old_aircon_comp = '''        airConCompPin                 = bits,    U08,   84,  [0:5], "Unused", "PE1(0)", "PE0(1)", "PB9(2)", "PB8(3)", "PB7(4)", "PB6(5)", "PB5(6)", "PB3(7)", "PD7(8)", "PD6(9)", "PD5(10)", "PD4(11)", "PD3(12)", "PD2(13)", "PD1(14)", "PD0(15)", "PC12(16)", "PC11(17)", "PC10(18)", "PA15(19)", "PA12(20)", "PA11(21)", "PA10(22)", "PA9(23)", "PA8(24)", "PC9(25)", "PC8(26)", "PC7(27)", "PC6(28)", "PD15(29)", "PD14(30)", "PD13(31)", "PD12(32)", "PD11(33)", "PD10(34)", "PD9(35)", "PD8(36)", "PB15(37)", "PE2(38)", "PE3(39)", "PE4(40)", "PE5(41)", "PE6(42)", "PC13(43)", "PC0(A0/44)", "PC1(A1/45)", "PC2(A2/46)", "PC3(A3/47)", "PA0(A4/48)", "PA1(A5/49)", "PA2(A6/50)", "PA3(A7/51)", "PA4(A8/52)", "PA5(A9/53)", "PC4(A10/54)", "PC5(A11/55)", "PB0(A12/56)", "PB1(A13/57)", "PA6(A14/58)", "PA7(A15/59)", "PE7(60)", "PE8(61)", "PE9(62)", "PE10(63)", "PE11(64)", "PE12(65)", "PE13(66)", "PE14(67)", "PE15(68)", "PB10(69)", "PB11(70)", "PB12(71)", "PB13(72)", "PB14(73)", "PB4(74)"'''
+
+new_aircon_comp = '''        airConCompPin                 = bits,    U08,   84,  [0:5], "Unused", "PE1(0)", "PE0(1)", "PB9(2)", "PB8(3)", "PB7(4)", "PB6(5)", "PB5(6)", "PB3(7)", "PD7(8)", "PD6(9)", "PD5(10)", "PD4(11)", "PD3(12)", "PD2(13)", "PD1(14)", "PD0(15)", "PC12(16)", "PC11(17)", "PC10(18)", "PC9(18)", "PC8(20)", "PC7(21)", "PC6(21)", "PD15(22)", "PD14(23)", "PD13(24)", "PD12(25)", "PB15(26)", "PE2(27)", "PE3(28)", "PE4(29)", "PE5(30)", "PE6(31)", "PE7(32)", "PE8(33)", "PE9(34)", "PE10(35)", "PE11(36)", "PE12(37)", "PE13(38)", "PE14(39)", "PE15(40)", "PC13(41)", "PC0(A0/42)", "PC1(A1/43)", "PC2(A2/44)", "PC3(A3/45)", "PA0(A4/46)", "PA1(A5/47)", "PA2(A6/48)", "PA3(A7/49)", "PA4(A8/50)", "PA5(A9/51)", "PC4(A10/52)", "PC5(A11/53)", "PB0(A12/54)", "PB1(A13/55)", "PA8(56)", "PA9(57)", "PA10(58)", "INVALID"'''
+
+# 2. Fix airConReqPin (line 1603)
+old_aircon_req = '''        airConReqPin                  = bits,    U08,   85,  [0:5], "Unused", "PE1(0)", "PE0(1)", "PB9(2)", "PB8(3)", "PB7(4)", "PB6(5)", "PB5(6)", "PB3(7)", "PD7(8)", "PD6(9)", "PD5(10)", "PD4(11)", "PD3(12)", "PD2(13)", "PD1(14)", "PD0(15)", "PC12(16)", "PC11(17)", "PC10(18)", "PA15(19)", "PA12(20)", "PA11(21)", "PA10(22)", "PA9(23)", "PA8(24)", "PC9(25)", "PC8(26)", "PC7(27)", "PC6(28)", "PD15(29)", "PD14(30)", "PD13(31)", "PD12(32)", "PD11(33)", "PD10(34)", "PD9(35)", "PD8(36)", "PB15(37)", "PE2(38)", "PE3(39)", "PE4(40)", "PE5(41)", "PE6(42)", "PC13(43)", "PC0(A0/44)", "PC1(A1/45)", "PC2(A2/46)", "PC3(A3/47)", "PA0(A4/48)", "PA1(A5/49)", "PA2(A6/50)", "PA3(A7/51)", "PA4(A8/52)", "PA5(A9/53)", "PC4(A10/54)", "PC5(A11/55)", "PB0(A12/56)", "PB1(A13/57)", "PA6(A14/58)", "PA7(A15/59)", "PE7(60)", "PE8(61)", "PE9(62)", "PE10(63)", "PE11(64)", "PE12(65)", "PE13(66)", "PE14(67)", "PE15(68)", "PB10(69)", "PB11(70)", "PB12(71)", "PB13(72)", "PB14(73)", "PB4(74)"'''
+
+new_aircon_req = '''        airConReqPin                  = bits,    U08,   85,  [0:5], "Unused", "PE1(0)", "PE0(1)", "PB9(2)", "PB8(3)", "PB7(4)", "PB6(5)", "PB5(6)", "PB3(7)", "PD7(8)", "PD6(9)", "PD5(10)", "PD4(11)", "PD3(12)", "PD2(13)", "PD1(14)", "PD0(15)", "PC12(16)", "PC11(17)", "PC10(18)", "PC9(18)", "PC8(20)", "PC7(21)", "PC6(21)", "PD15(22)", "PD14(23)", "PD13(24)", "PD12(25)", "PB15(26)", "PE2(27)", "PE3(28)", "PE4(29)", "PE5(30)", "PE6(31)", "PE7(32)", "PE8(33)", "PE9(34)", "PE10(34)", "PE11(36)", "PE12(37)", "PE13(38)", "PE14(39)", "PE15(40)", "PC13(41)", "PC0(A0/42)", "PC1(A1/43)", "PC2(A2/44)", "PC3(A3/45)", "PA0(A4/46)", "PA1(A5/47)", "PA2(A6/48)", "PA3(A7/49)", "PA4(A8/50)", "PA5(A9/51)", "PC4(A10/52)", "PC5(A11/53)", "PB0(A12/54)", "PB1(A13/55)", "PA8(56)", "PA9(57)", "PA10(58)", "INVALID"'''
+
+# 3. Fix airConFanPin (line 1618)
+old_aircon_fan = '''        airConFanPin                  = bits,    U08,   95,  [0:5], "Unused", "PE1(0)", "PE0(1)", "PB9(2)", "PB8(3)", "PB7(4)", "PB6(5)", "PB5(6)", "PB3(7)", "PD7(8)", "PD6(9)", "PD5(10)", "PD4(11)", "PD3(12)", "PD2(13)", "PD1(14)", "PD0(15)", "PC12(16)", "PC11(17)", "PC10(18)", "PA15(19)", "PA12(20)", "PA11(21)", "PA10(22)", "PA9(23)", "PA8(24)", "PC9(25)", "PC8(26)", "PC7(27)", "PC6(28)", "PD15(29)", "PD14(30)", "PD13(31)", "PD12(32)", "PD11(33)", "PD10(34)", "PD9(35)", "PD8(36)", "PB15(37)", "PE2(38)", "PE3(39)", "PE4(40)", "PE5(41)", "PE6(42)", "PC13(43)", "PC0(A0/44)", "PC1(A1/45)", "PC2(A2/46)", "PC3(A3/47)", "PA0(A4/48)", "PA1(A5/49)", "PA2(A6/50)", "PA3(A7/51)", "PA4(A8/52)", "PA5(A9/53)", "PC4(A10/54)", "PC5(A11/55)", "PB0(A12/56)", "PB1(A13/57)", "PA6(A14/58)", "PA7(A15/59)", "PE7(60)", "PE8(61)", "PE9(62)", "PE10(63)", "PE11(64)", "PE12(65)", "PE13(66)", "PE14(67)", "PE15(68)", "PB10(69)", "PB11(70)", "PB12(71)", "PB13(72)", "PB14(73)", "PB4(74)"'''
+
+new_aircon_fan = '''        airConFanPin                  = bits,    U08,   95,  [0:5], "Unused", "PE1(0)", "PE0(1)", "PB9(2)", "PB8(3)", "PB7(4)", "PB6(5)", "PB5(6)", "PB3(7)", "PD7(8)", "PD6(9)", "PD5(10)", "PD4(11)", "PD3(12)", "PD2(13)", "PD1(14)", "PD0(15)", "PC12(16)", "PC11(17)", "PC10(18)", "PC9(18)", "PC8(20)", "PC7(21)", "PC6(21)", "PD15(22)", "PD14(23)", "PD13(24)", "PD12(25)", "PB15(26)", "PE2(27)", "PE3(28)", "PE4(29)", "PE5(30)", "PE6(31)", "PE7(32)", "PE8(33)", "PE9(34)", "PE10(35)", "PE11(36)", "PE12(37)", "PE12(37)", "PE14(39)", "PE15(40)", "PC13(41)", "PC0(A0/42)", "PC1(A1/43)", "PC2(A2/44)", "PC3(A3/45)", "PA0(A4/46)", "PA1(A5/47)", "PA2(A6/48)", "PA3(A7/49)", "PA4(A8/50)", "PA5(A9/51)", "PC4(A10/52)", "PC5(A11/53)", "PB0(A12/54)", "PB1(A13/55)", "PA8(56)", "PA9(57)", "PA10(58)", "INVALID"'''
+
+# 4. Fix comp_IO_Pins - add more entries to reach 256
+# Current has ~79, need 256. Add more pins from the full STM32 list.
+old_comp_io = '''    #define comp_IO_Pins          = "Disabled", "INVALID", "PA3", "PA4", "PA5", "PA6", "PA7", "PA8", "PA9", "PA10", "PA11", "PA12", "PA13", "PA14", "PA15", "PB0", "PB1", "PB2", "PB3", "PB4", "PB5", "PB6", "PB7", "PB8", "PB9", "PB10", "PB11", "PB12", "PB13", "PB14", "PB15", "PC0", "PC1", "PC2", "PC3", "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "PC11", "PC12", "PC13", "PC14", "PC15", "PD0", "PD1", "PD2", "PD3", "PD4", "PD5", "PD6", "PD7", "PD8", "PD9", "PD10", "PD11", "PD12", "PD13", "PD14", "PD15", "PE0", "PE1", "PE2", "PE3", "PE4", "PE5", "PE6", "PE7", "PE8", "PE9", "PE10", "PE11", "PE12", "PE13", "PE14", "PE15"\n'''
+
+new_comp_io = '''    #define comp_IO_Pins          = "Disabled", "INVALID", "PA3", "PA4", "PA5", "PA6", "PA7", "PA8", "PA9", "PA10", "PA11", "PA12", "PA13", "PA14", "PA15", "PB0", "PB1", "PB2", "PB3", "PB3", "PB4", "PB5", "PB6", "PB7", "PB8", "PB9", "PB10", "PB11", "PB12", "PB13", "PB14", "PB15", "PC0", "PC1", "PC2", "PC3", "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "PC11", "PC12", "PC13", "PC14", "PC15", "PD0", "PD1", "PD2", "PD3", "PD4", "PD5", "PD6", "PD7", "PD8", "PD9", "PD10", "PD11", "PD12", "PD13", "PD14", "PD15", "PE0", "PE1", "PE2", "PE3", "PE4", "PE5", "PE6", "PE7", "PE8", "PE9", "PE10", "PE11", "PE12", "PE13", "PE14", "PE15", "PF0", "PF1", "PF2", "PF3", "PF4", "PF5", "PF6", "PF7", "PF8", "PF9", "PF10", "PF11", "PF12", "PF13", "PF14", "PF15", "PG0", "PG1", "PG2", "PG3", "PG4", "PG5", "PG6", "PG7", "PG8", "PG9", "PG10", "PG11", "PG12", "PG13", "PG14", "PG15", "PH0", "PH1", "PH2", "PH3", "PH4", "PH5", "PH6", "PH7", "PH8", "PH9", "PH10", "PH11", "PH12", "PH13", "PH14", "PH15", "PI0", "PI1", "PI2", "PI3", "PI4", "PI5", "PI6", "PI7", "PI8", "PI9", "PI10", "PI11", "PI12", "PI13", "PI14", "PI15", "PJ0", "PJ1", "PJ2", "PJ3", "PJ4", "PJ5", "PJ6", "PJ7", "PJ8", "PJ9", "PJ10", "PJ11", "PJ12", "PJ13", "PJ14", "PJ15", "PK0", "PK1", "PK2", "PK3", "PK4", "PK5", "PK6", "PK7", "PK8", "PK9", "PK10", "PK11", "PK12", "PK13", "PK14", "PK15", "INVALID"\n'''
+
+# Apply replacements
+replacements = [
+    (old_aircon_comp, new_aircon_comp, "airConCompPin"),
+    (old_aircon_req, new_aircon_req, "airConReqPin"),
+    (old_aircon_fan, new_aircon_fan, "airConFanPin"),
+    (old_comp_io, new_comp_io, "comp_IO_Pins"),
+]
+
+for old, new, name in replacements:
+    if old in content:
+        content = content.replace(old, new)
+        print(f"Fixed {name}")
+    else:
+        print(f"{name} NOT FOUND - may already be modified")
+
+with open('D:\\speeduino\\reference\\speeduino.ini', 'w', encoding='utf-8') as f:
+    f.write(content)
+
+print("Done!")

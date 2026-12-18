@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project version="6.13.0">
+  <projectName>Speeduino_STM32F407</projectName>
+  <deviceId>STM32F407VETx</deviceId>
+  <devicePackage>LQFP100</devicePackage>
+  <firmwarePackage>STM32Cube FW_F4 V1.28.0</firmwarePackage>
+  <targetToolchain>STM32CubeIDE</targetToolchain>
+  <configuration>
+    <setting id="ProjectManager.ProjectName" value="Speeduino_STM32F407"/>
+    <setting id="ProjectManager.ProjectDir" value="D:/speeduino/stm32f407"/>
+    <setting id="ProjectManager.TargetToolchain" value="STM32CubeIDE"/>
+    <setting id="ProjectManager.UseExternalFiles" value="false"/>
+    <setting id="ProjectManager.DeletePreviousFiles" value="true"/>
+    <setting id="ProjectManager.BackupPreviousFiles" value="false"/>
+    <setting id="ProjectManager.GenerateUnderRoot" value="true"/>
+    <setting id="ProjectManager.HALSettingsFile" value="Core/Inc/stm32f4xx_hal_conf.h"/>
+    <setting id="ProjectManager.LinkerFile" value="STM32F407VETx_FLASH.ld"/>
+    <setting id="ProjectManager.ToolchainFolderLocation" value=""/>
+    <setting id="ProjectManager.UseCustomTemplate" value="false"/>
+    <setting id="ProjectManager.TemplateLocation" value=""/>
+    <setting id="ProjectManager.GeneratePeripheralDrivers" value="true"/>
+  </configuration>
+  <content>
+    <setting id="ADC" value="ADC"/>
+    <setting id="CAN" value="CAN"/>
+    <setting id="CRC" value="CRC"/>
+    <setting id="DMA" value="DMA"/>
+    <setting id="GPIO" value="GPIO"/>
+    <setting id="I2C" value="I2C"/>
+    <setting id="NVIC" value="NVIC"/>
+    <setting id="RCC" value="RCC"/>
+    <setting id="RTC" value="RTC"/>
+    <setting id="SPI" value="SPI"/>
+    <setting id="Sys" value="Sys"/>
+    <setting id="TIM" value="TIM"/>
+    <setting id="USART" value="USART"/>
+    <setting id="USB_OTG_FS" value="USB_OTG_FS"/>
+    <setting id="WW DG" value="WW DG"/>
+  </content>
+  <peripherals>
+    <peripheral id="ADC1" name="ADC1" mode="ADC">
+      <parameter id="ClockPrescaler" value="ADC_CLOCK_SYNC_PCLK_DIV4"/>
+      <parameter id="Resolution" value="ADC_RESOLUTION_12B"/>
+      <parameter id="ScanConvMode" value="ENABLE"/>
+      <parameter id="ContinuousConvMode" value="DISABLE"/>
+      <parameter id="DiscontinuousConvMode" value="DISABLE"/>
+      <parameter id="ExternalTrigConvEdge" value="ADC_EXTERNALTRIGCONVEDGE_NONE"/>
+      <parameter id="ExternalTrigConv" value="ADC_SOFTWARE_START"/>
+      <parameter id="DataAlign" value="ADC_DATAALIGN_RIGHT"/>
+      <parameter id="NbrOfConversion" value="10"/>
+      <parameter id="DMAContinuousRequests" value="DISABLE"/>
+      <parameter id="EOCSelection" value="ADC_EOC_SINGLE_CONV"/>
+      <parameter id="Rank_1" value="1"/>
+      <parameter id="Channel_1" value="ADC_CHANNEL_0"/>   <!-- PA0 - Fuel Pressure -->
+      <parameter id="Rank_2" value="2"/>
+      <parameter id="Channel_2" value="ADC_CHANNEL_1"/>   <!-- PA1 - AIN_3 -->
+      <parameter id="Rank_3" value="3"/>
+      <parameter id="Channel_3" value="ADC_CHANNEL_4"/>   <!-- PA4 - Oil Pressure -->
+      <parameter id="Rank_4" value="4"/>
+      <parameter id="Channel_4" value="ADC_CHANNEL_10"/>  <!-- PC0 - IAT -->
+      <parameter id="Rank_5" value="5"/>
+      <parameter id="Channel_5" value="ADC_CHANNEL_11"/>  <!-- PC1 - TPS -->
+      <parameter id="Rank_6" value="6"/>
+      <parameter id="Channel_6" value="ADC_CHANNEL_12"/>  <!-- PC2 - MAP -->
+      <parameter id="Rank_7" value="7"/>
+      <parameter id="Channel_7" value="ADC_CHANNEL_13"/>  <!-- PC3 - CLT -->
+      <parameter id="Rank_8" value="8"/>
+      <parameter id="Channel_8" value="ADC_CHANNEL_14"/>  <!-- PC4 - O2 -->
+      <parameter id="Rank_9" value="9"/>
+      <parameter id="Channel_9" value="ADC_CHANNEL_15"/>  <!-- PC5 - Vbat -->
+      <parameter id="Rank_10" value="10"/>
+      <parameter id="Channel_10" value="ADC_CHANNEL_7"/>  <!-- PA7 - Built-in LED (optional) -->
+    </peripheral>
+    <peripheral id="ADC2" name="ADC2" mode="ADC">
+      <parameter id="ClockPrescaler" value="ADC_CLOCK_SYNC_PCLK_DIV4"/>
+      <parameter id="Resolution" value="ADC_RESOLUTION_12B"/>
+      <parameter id="ScanConvMode" value="ENABLE"/>
+      <parameter id="ContinuousConvMode" value="DISABLE"/>
+      <parameter id="DiscontinuousConvMode" value="DISABLE"/>
+      <parameter id="ExternalTrigConvEdge" value="ADC_EXTERNALTRIGCONVEDGE_NONE"/>
+      <parameter id="ExternalTrigConv" value="ADC_SOFTWARE_START"/>
+      <parameter id="DataAlign" value="ADC_DATAALIGN_RIGHT"/>
+      <parameter id="NbrOfConversion" value="2"/>
+      <parameter id="DMAContinuousRequests" value="DISABLE"/>
+      <parameter id="EOCSelection" value="ADC_EOC_SINGLE_CONV"/>
+      <parameter id="Rank_1" value="1"/>
+      <parameter id="Channel_1" value="ADC_CHANNEL_9"/>   <!-- PB1 - Baro -->
+      <parameter id="Rank_2" value="2"/>
+      <parameter id="Channel_2" value="ADC_CHANNEL_?"/>   <!-- PD4 - Flex (need to check) -->
+    </peripheral>
+    <peripheral id="CAN1" name="CAN1" mode="CAN">
+      <parameter id="Prescaler" value="6"/>
+      <parameter id="SyncJumpWidth" value="CAN_SJW_1TQ"/>
+      <parameter id="TimeSeg1" value="CAN_BS1_13TQ"/>
+      <parameter id="TimeSeg2" value="CAN_BS2_2TQ"/>
+      <parameter id="TimeTriggeredMode" value="DISABLE"/>
+      <parameter id="AutoBusOff" value="DISABLE"/>
+      <parameter id="AutoWakeUp" value="DISABLE"/>
+      <parameter id="AutoRetransmission" value="DISABLE"/>
+      <parameter id="ReceiveFifoLocked" value="DISABLE"/>
+      <parameter id="TransmitFifoPriority" value="DISABLE"/>
+    </peripheral>
+    <peripheral id="CRC" name="CRC" mode="CRC"/>
+    <peripheral id="DMA1" name="DMA1" mode="Default"/>
+    <peripheral id="DMA2" name="DMA2" mode="Default"/>
+    <peripheral id="GPIO" name="GPIO" mode="Default">
+      <!-- Analogue Inputs -->
+      <pin id="PA0" signal="ADC1_IN0" label="FUEL_PRESSURE"/>
+      <pin id="PA1" signal="ADC1_IN1" label="AIN_3"/>
+      <pin id="PA4" signal="ADC1_IN4" label="OIL_PRESSURE"/>
+      <pin id="PC0" signal="ADC1_IN10" label="IAT"/>
+      <pin id="PC1" signal="ADC1_IN11" label="TPS"/>
+      <pin id="PC2" signal="ADC1_IN12" label="MAP"/>
+      <pin id="PC3" signal="ADC1_IN13" label="CLT"/>
+      <pin id="PC4" signal="ADC1_IN14" label="O2"/>
+      <pin id="PC5" signal="ADC1_IN15" label="VBAT"/>
+      <pin id="PB1" signal="ADC2_IN9" label="BARO"/>
+      <pin id="PD4" signal="GPIO_Input" label="FLEX_FUEL"/>
+      <!-- Digital Inputs / Triggers -->
+      <pin id="PA2" signal="GPIO_Input" label="AC_REQUEST"/>
+      <pin id="PA8" signal="GPIO_EXTI8" label="VSS"/>
+      <pin id="PC13" signal="GPIO_EXTI13" label="RPM_PRIMARY"/>
+      <pin id="PE0" signal="GPIO_EXTI0" label="CRANK_POS"/>
+      <pin id="PE1" signal="GPIO_EXTI1" label="CAM_POS"/>
+      <!-- Injection Outputs (TIM4) -->
+      <pin id="PD12" signal="TIM4_CH1" label="INJ1"/>
+      <pin id="PD13" signal="TIM4_CH2" label="INJ2"/>
+      <pin id="PD14" signal="TIM4_CH3" label="INJ3"/>
+      <pin id="PD15" signal="TIM4_CH4" label="INJ4"/>
+      <!-- Ignition Outputs -->
+      <pin id="PD7" signal="GPIO_Output" label="IGN1"/>
+      <pin id="PB9" signal="TIM4_CH4" label="IGN2"/>
+      <!-- Idle Stepper -->
+      <pin id="PE2" signal="GPIO_Output" label="IDLE_ENABLE"/>
+      <pin id="PE5" signal="TIM9_CH1" label="IDLE_STEP"/>
+      <pin id="PE7" signal="GPIO_Output" label="IDLE_DIR"/>
+      <!-- Serial (USART1) -->
+      <pin id="PA9" signal="USART1_TX" label="SERIAL_TX"/>
+      <pin id="PA10" signal="USART1_RX" label="SERIAL_RX"/>
+      <!-- CAN (ALT_2 on PD0/PD1) -->
+      <pin id="PD0" signal="CAN1_RX" label="CAN_RX"/>
+      <pin id="PD1" signal="CAN1_TX" label="CAN_TX"/>
+      <!-- Auxiliary Outputs -->
+      <pin id="PE3" signal="GPIO_Output" label="FUEL_PUMP"/>
+      <pin id="PE6" signal="GPIO_Output" label="FAN"/>
+      <pin id="PC6" signal="GPIO_Output" label="AC_COMPRESSOR"/>
+      <pin id="PC7" signal="GPIO_Output" label="RELAY1"/>
+      <pin id="PD3" signal="GPIO_Output" label="RELAY2"/>
+      <pin id="PE9" signal="GPIO_Output" label="RELAY3"/>
+      <!-- LED -->
+      <pin id="PA7" signal="GPIO_Output" label="LED_BUILTIN"/>
+      <!-- SWD -->
+      <pin id="PA13" signal="SYS_JTMS_SWDIO" label="SWDIO"/>
+      <pin id="PA14" signal="SYS_JTCK_SWCLK" label="SWCLK"/>
+      <!-- RTC -->
+      <pin id="PC14" signal="RCC_OSC32_IN" label="OSC32_IN"/>
+      <pin id="PC15" signal="RCC_OSC32_OUT" label="OSC32_OUT"/>
+      <!-- HSE -->
+      <pin id="PH0" signal="RCC_OSC_IN" label="OSC_IN"/>
+      <pin id="PH1" signal="RCC_OSC_OUT" label="OSC_OUT"/>
+    </peripheral>
+    <peripheral id="I2C1" name="I2C1" mode="I2C">
+      <parameter id="ClockSpeed" value="400000"/>
+      <parameter id="DutyCycle" value="I2C_DUTYCYCLE_2"/>
+      <parameter id="OwnAddress1" value="0"/>
+      <parameter id="AddressingMode" value="I2C_ADDRESSINGMODE_7BIT"/>
+      <parameter id="DualAddressMode" value="DISABLE"/>
+      <parameter id="OwnAddress2" value="0"/>
+      <parameter id="GeneralCallMode" value="DISABLE"/>
+      <parameter id="NoStretchMode" value="DISABLE"/>
+    </peripheral>
+    <peripheral id="I2C2" name="I2C2" mode="I2C">
+      <parameter id="ClockSpeed" value="400000"/>
+      <parameter id="DutyCycle" value="I2C_DUTYCYCLE_2"/>
+      <parameter id="OwnAddress1" value="0"/>
+      <parameter id="AddressingMode" value="I2C_ADDRESSINGMODE_7BIT"/>
+      <parameter id="DualAddressMode" value="DISABLE"/>
+      <parameter id="OwnAddress2" value="0"/>
+      <parameter id="GeneralCallMode" value="DISABLE"/>
+      <parameter id="NoStretchMode" value="DISABLE"/>
+    </peripheral>
+    <peripheral id="NVIC" name="NVIC" mode="Default">
+      <parameter id="IRQ_PRIORITY" value="0"/>
+    </peripheral>
+    <peripheral id="RCC" name="RCC" mode="Default">
+      <parameter id="HSE_VALUE" value="8000000"/>
+      <parameter id="HSE_STARTUP_TIMEOUT" value="100"/>
+      <parameter id="HSI_VALUE" value="16000000"/>
+      <parameter id="LSI_VALUE" value="32000"/>
+      <parameter id="LSE_VALUE" value="32768"/>
+      <parameter id="VDD_VALUE" value="3300"/>
+      <parameter id="PLL_M" value="8"/>
+      <parameter id="PLL_N" value="336"/>
+      <parameter id="PLL_P" value="2"/>
+      <parameter id="PLL_Q" value="7"/>
+      <parameter id="SYSCLK_FREQUENCY" value="168000000"/>
+      <parameter id="HCLK_FREQUENCY" value="168000000"/>
+      <parameter id="PCLK1_FREQUENCY" value="42000000"/>
+      <parameter id="PCLK2_FREQUENCY" value="84000000"/>
+    </peripheral>
+    <peripheral id="RTC" name="RTC" mode="RTC">
+      <parameter id="HourFormat" value="RTC_HOURFORMAT_24"/>
+      <parameter id="AsynchPrediv" value="127"/>
+      <parameter id="SynchPrediv" value="255"/>
+      <parameter id="OutPut" value="RTC_OUTPUT_DISABLE"/>
+      <parameter id="OutPutPolarity" value="RTC_OUTPUT_POLARITY_HIGH"/>
+      <parameter id="OutPutType" value="RTC_OUTPUT_TYPE_OPENDRAIN"/>
+    </peripheral>
+    <peripheral id="SPI1" name="SPI1" mode="Full Duplex Master">
+      <parameter id="Mode" value="SPI_MODE_MASTER"/>
+      <parameter id="Direction" value="SPI_DIRECTION_2LINES"/>
+      <parameter id="DataSize" value="SPI_DATASIZE_8BIT"/>
+      <parameter id="CLKPolarity" value="SPI_POLARITY_LOW"/>
+      <parameter id="CLKPhase" value="SPI_PHASE_1EDGE"/>
+      <parameter id="NSS" value="SPI_NSS_SOFT"/>
+      <parameter id="BaudRatePrescaler" value="SPI_BAUDRATEPRESCALER_16"/>
+      <parameter id="FirstBit" value="SPI_FIRSTBIT_MSB"/>
+      <parameter id="TIMode" value="SPI_TIMODE_DISABLE"/>
+      <parameter id="CRCCalculation" value="SPI_CRCCALCULATION_DISABLE"/>
+      <parameter id="CRCPolynomial" value="10"/>
+    </peripheral>
+    <peripheral id="SPI3" name="SPI3" mode="Full Duplex Master">
+      <parameter id="Mode" value="SPI_MODE_MASTER"/>
+      <parameter id="Direction" value="SPI_DIRECTION_2LINES"/>
+      <parameter id="DataSize" value="SPI_DATASIZE_8BIT"/>
+      <parameter id="CLKPolarity" value="SPI_POLARITY_LOW"/>
+      <parameter id="CLKPhase" value="SPI_PHASE_1EDGE"/>
+      <parameter id="NSS" value="SPI_NSS_SOFT"/>
+      <parameter id="BaudRatePrescaler" value="SPI_BAUDRATEPRESCALER_16"/>
+      <parameter id="FirstBit" value="SPI_FIRSTBIT_MSB"/>
+      <parameter id="TIMode" value="SPI_TIMODE_DISABLE"/>
+      <parameter id="CRCCalculation" value="SPI_CRCCALCULATION_DISABLE"/>
+      <parameter id="CRCPolynomial" value="10"/>
+    </peripheral>
+    <peripheral id="Sys" name="Sys" mode="SYS">
+      <parameter id="Timebase" value="Systick"/>
+      <parameter id="Debug" value="Serial Wire"/>
+    </peripheral>
+    <peripheral id="TIM1" name="TIM1" mode="PWM Generation">
+      <parameter id="Prescaler" value="83"/>
+      <parameter id="CounterMode" value="TIM_COUNTERMODE_UP"/>
+      <parameter id="Period" value="65535"/>
+      <parameter id="ClockDivision" value="TIM_CLOCKDIVISION_DIV1"/>
+      <parameter id="RepetitionCounter" value="0"/>
+      <parameter id="AutoReloadPreload" value="TIM_AUTORELOAD_PRELOAD_ENABLE"/>
+      <parameter id="Channel_1" value="PWM Generation CH1"/>  <!-- Fan -->
+      <parameter id="Channel_2" value="PWM Generation CH2"/>  <!-- Boost -->
+      <parameter id="Channel_3" value="PWM Generation CH3"/>  <!-- VVT -->
+      <parameter id="Channel_4" value="PWM Generation CH4"/>  <!-- Idle PWM -->
+    </peripheral>
+    <peripheral id="TIM2" name="TIM2" mode="PWM Generation">
+      <parameter id="Prescaler" value="83"/>
+      <parameter id="CounterMode" value="TIM_COUNTERMODE_UP"/>
+      <parameter id="Period" value="65535"/>
+      <parameter id="ClockDivision" value="TIM_CLOCKDIVISION_DIV1"/>
+      <parameter id="AutoReloadPreload" value="TIM_AUTORELOAD_PRELOAD_ENABLE"/>
+      <parameter id="Channel_1" value="PWM Generation CH1"/>  <!-- Ignition 1 -->
+      <parameter id="Channel_2" value="PWM Generation CH2"/>  <!-- Ignition 2 -->
+      <parameter id="Channel_3" value="PWM Generation CH3"/>  <!-- Ignition 3 -->
+      <parameter id="Channel_4" value="PWM Generation CH4"/>  <!-- Ignition 4 -->
+    </peripheral>
+    <peripheral id="TIM3" name="TIM3" mode="PWM Generation">
+      <parameter id="Prescaler" value="83"/>
+      <parameter id="CounterMode" value="TIM_COUNTERMODE_UP"/>
+      <parameter id="Period" value="65535"/>
+      <parameter id="ClockDivision" value="TIM_CLOCKDIVISION_DIV1"/>
+      <parameter id="AutoReloadPreload" value="TIM_AUTORELOAD_PRELOAD_ENABLE"/>
+      <parameter id="Channel_1" value="PWM Generation CH1"/>  <!-- Ignition 5 -->
+      <parameter id="Channel_2" value="PWM Generation CH2"/>  <!-- Ignition 6 -->
+      <parameter id="Channel_3" value="PWM Generation CH3"/>  <!-- Ignition 7 -->
+      <parameter id="Channel_4" value="PWM Generation CH4"/>  <!-- Ignition 8 -->
+    </peripheral>
+    <peripheral id="TIM4" name="TIM4" mode="PWM Generation">
+      <parameter id="Prescaler" value="83"/>
+      <parameter id="CounterMode" value="TIM_COUNTERMODE_UP"/>
+      <parameter id="Period" value="65535"/>
+      <parameter id="ClockDivision" value="TIM_CLOCKDIVISION_DIV1"/>
+      <parameter id="AutoReloadPreload" value="TIM_AUTORELOAD_PRELOAD_ENABLE"/>
+      <parameter id="Channel_1" value="PWM Generation CH1"/>  <!-- Injection 1 -->
+      <parameter id="Channel_2" value="PWM Generation CH2"/>  <!-- Injection 2 -->
+      <parameter id="Channel_3" value="PWM Generation CH3"/>  <!-- Injection 3 -->
+      <parameter id="Channel_4" value="PWM Generation CH4"/>  <!-- Injection 4 / Ign2 -->
+    </peripheral>
+    <peripheral id="TIM5" name="TIM5" mode="PWM Generation">
+      <parameter id="Prescaler" value="83"/>
+      <parameter id="CounterMode" value="TIM_COUNTERMODE_UP"/>
+      <parameter id="Period" value="65535"/>
+      <parameter id="ClockDivision" value="TIM_CLOCKDIVISION_DIV1"/>
+      <parameter id="AutoReloadPreload" value="TIM_AUTORELOAD_PRELOAD_ENABLE"/>
+      <parameter id="Channel_1" value="PWM Generation CH1"/>  <!-- Injection 5 -->
+      <parameter id="Channel_2" value="PWM Generation CH2"/>  <!-- Injection 6 -->
+      <parameter id="Channel_3" value="PWM Generation CH3"/>  <!-- Injection 7 -->
+      <parameter id="Channel_4" value="PWM Generation CH4"/>  <!-- Injection 8 -->
+    </peripheral>
+    <peripheral id="TIM6" name="TIM6" mode="Basic Timer">
+      <parameter id="Prescaler" value="83999"/>
+      <parameter id="CounterMode" value="TIM_COUNTERMODE_UP"/>
+      <parameter id="Period" value="999"/>
+      <parameter id="ClockDivision" value="TIM_CLOCKDIVISION_DIV1"/>
+      <parameter id="AutoReloadPreload" value="TIM_AUTORELOAD_PRELOAD_DISABLE"/>
+    </peripheral>
+    <peripheral id="TIM7" name="TIM7" mode="Basic Timer">
+      <parameter id="Prescaler" value="83999"/>
+      <parameter id="CounterMode" value="TIM_COUNTERMODE_UP"/>
+      <parameter id="Period" value="999"/>
+      <parameter id="ClockDivision" value="TIM_CLOCKDIVISION_DIV1"/>
+      <parameter id="AutoReloadPreload" value="TIM_AUTORELOAD_PRELOAD_DISABLE"/>
+    </peripheral>
+    <peripheral id="TIM9" name="TIM9" mode="PWM Generation">
+      <parameter id="Prescaler" value="83"/>
+      <parameter id="CounterMode" value="TIM_COUNTERMODE_UP"/>
+      <parameter id="Period" value="65535"/>
+      <parameter id="ClockDivision" value="TIM_CLOCKDIVISION_DIV1"/>
+      <parameter id="AutoReloadPreload" value="TIM_AUTORELOAD_PRELOAD_ENABLE"/>
+      <parameter id="Channel_1" value="PWM Generation CH1"/>  <!-- Idle Step -->
+    </peripheral>
+    <peripheral id="TIM11" name="TIM11" mode="PWM Generation">
+      <parameter id="Prescaler" value="83"/>
+      <parameter id="CounterMode" value="TIM_COUNTERMODE_UP"/>
+      <parameter id="Period" value="65535"/>
+      <parameter id="ClockDivision" value="TIM_CLOCKDIVISION_DIV1"/>
+      <parameter id="AutoReloadPreload" value="TIM_AUTORELOAD_PRELOAD_ENABLE"/>
+      <parameter id="Channel_1" value="PWM Generation CH1"/>  <!-- 1ms interval -->
+    </peripheral>
+    <peripheral id="USART1" name="USART1" mode="Asynchronous">
+      <parameter id="BaudRate" value="115200"/>
+      <parameter id="WordLength" value="UART_WORDLENGTH_8B"/>
+      <parameter id="StopBits" value="UART_STOPBITS_1"/>
+      <parameter id="Parity" value="UART_PARITY_NONE"/>
+      <parameter id="Mode" value="UART_MODE_TX_RX"/>
+      <parameter id="HwFlowCtl" value="UART_HWCONTROL_NONE"/>
+      <parameter id="OverSampling" value="UART_OVERSAMPLING_16"/>
+    </peripheral>
+    <peripheral id="USART2" name="USART2" mode="Asynchronous">
+      <parameter id="BaudRate" value="115200"/>
+      <parameter id="WordLength" value="UART_WORDLENGTH_8B"/>
+      <parameter id="StopBits" value="UART_STOPBITS_1"/>
+      <parameter id="Parity" value="UART_PARITY_NONE"/>
+      <parameter id="Mode" value="UART_MODE_TX_RX"/>
+      <parameter id="HwFlowCtl" value="UART_HWCONTROL_NONE"/>
+      <parameter id="OverSampling" value="UART_OVERSAMPLING_16"/>
+    </peripheral>
+    <peripheral id="USART3" name="USART3" mode="Asynchronous">
+      <parameter id="BaudRate" value="115200"/>
+      <parameter id="WordLength" value="UART_WORDLENGTH_8B"/>
+      <parameter id="StopBits" value="UART_STOPBITS_1"/>
+      <parameter id="Parity" value="UART_PARITY_NONE"/>
+      <parameter id="Mode" value="UART_MODE_TX_RX"/>
+      <parameter id="HwFlowCtl" value="UART_HWCONTROL_NONE"/>
+      <parameter id="OverSampling" value="UART_OVERSAMPLING_16"/>
+    </peripheral>
+    <peripheral id="USB_OTG_FS" name="USB_OTG_FS" mode="Device">
+      <parameter id="VbusSensing" value="DISABLE"/>
+      <parameter id="SOF" value="DISABLE"/>
+      <parameter id="ClockSource" value="PLLCLK"/>
+    </peripheral>
+    <peripheral id="WW DG" name="WW DG" mode="Default"/>
+  </peripherals>
+  <middleware>
+    <middleware id="FATFS" name="FATFS" mode="Default">
+      <parameter id="LongFileName" value="ENABLE"/>
+      <parameter id="CodePage" value="437"/>
+    </middleware>
+    <middleware id="FREERTOS" name="FREERTOS" mode="CMSIS_V2">
+      <parameter id="TICK_RATE_HZ" value="1000"/>
+      <parameter id="MINIMAL_STACK_SIZE" value="128"/>
+      <parameter id="TOTAL_HEAP_SIZE" value="32768"/>
+      <parameter id="MAX_TASK_NAME_LEN" value="16"/>
+      <parameter id="USE_TRACE_FACILITY" value="1"/>
+      <parameter id="USE_STATS_FORMATTING_FUNCTIONS" value="1"/>
+      <parameter id="USE_CO_ROUTINES" value="0"/>
+      <parameter id="USE_MUTEXES" value="1"/>
+      <parameter id="USE_RECURSIVE_MUTEXES" value="1"/>
+      <parameter id="USE_COUNTING_SEMAPHORES" value="1"/>
+      <parameter id="USE_QUEUE_SETS" value="1"/>
+      <parameter id="USE_TIMERS" value="1"/>
+      <parameter id="CHECK_FOR_STACK_OVERFLOW" value="2"/>
+      <parameter id="USE_IDLE_HOOK" value="0"/>
+      <parameter id="USE_TICK_HOOK" value="0"/>
+    </middleware>
+    <middleware id="USB_DEVICE" name="USB_DEVICE" mode="Device">
+      <parameter id="ClassForFS" value="CDC"/>
+    </middleware>
+  </middleware>
+  <pinConfiguration>
+    <pin id="PA0" signal="ADC1_IN0" label="FUEL_PRESSURE"/>
+    <pin id="PA1" signal="ADC1_IN1" label="AIN_3"/>
+    <pin id="PA2" signal="GPIO_Input" label="AC_REQUEST"/>
+    <pin id="PA4" signal="ADC1_IN4" label="OIL_PRESSURE"/>
+    <pin id="PA7" signal="GPIO_Output" label="LED_BUILTIN"/>
+    <pin id="PA8" signal="GPIO_EXTI8" label="VSS"/>
+    <pin id="PA9" signal="USART1_TX" label="SERIAL_TX"/>
+    <pin id="PA10" signal="USART1_RX" label="SERIAL_RX"/>
+    <pin id="PA13" signal="SYS_JTMS_SWDIO" label="SWDIO"/>
+    <pin id="PA14" signal="SYS_JTCK_SWCLK" label="SWCLK"/>
+    <pin id="PB1" signal="ADC2_IN9" label="BARO"/>
+    <pin id="PB9" signal="TIM4_CH4" label="IGN2"/>
+    <pin id="PC0" signal="ADC1_IN10" label="IAT"/>
+    <pin id="PC1" signal="ADC1_IN11" label="TPS"/>
+    <pin id="PC2" signal="ADC1_IN12" label="MAP"/>
+    <pin id="PC3" signal="ADC1_IN13" label="CLT"/>
+    <pin id="PC4" signal="ADC1_IN14" label="O2"/>
+    <pin id="PC5" signal="ADC1_IN15" label="VBAT"/>
+    <pin id="PC6" signal="GPIO_Output" label="AC_COMPRESSOR"/>
+    <pin id="PC7" signal="GPIO_Output" label="RELAY1"/>
+    <pin id="PC13" signal="GPIO_EXTI13" label="RPM_PRIMARY"/>
+    <pin id="PC14" signal="RCC_OSC32_IN" label="OSC32_IN"/>
+    <pin id="PC15" signal="RCC_OSC32_OUT" label="OSC32_OUT"/>
+    <pin id="PD0" signal="CAN1_RX" label="CAN_RX"/>
+    <pin id="PD1" signal="CAN1_TX" label="CAN_TX"/>
+    <pin id="PD3" signal="GPIO_Output" label="RELAY2"/>
+    <pin id="PD4" signal="GPIO_Input" label="FLEX_FUEL"/>
+    <pin id="PD7" signal="GPIO_Output" label="IGN1"/>
+    <pin id="PD12" signal="TIM4_CH1" label="INJ1"/>
+    <pin id="PD13" signal="TIM4_CH2" label="INJ2"/>
+    <pin id="PD14" signal="TIM4_CH3" label="INJ3"/>
+    <pin id="PD15" signal="TIM4_CH4" label="INJ4"/>
+    <pin id="PE0" signal="GPIO_EXTI0" label="CRANK_POS"/>
+    <pin id="PE1" signal="GPIO_EXTI1" label="CAM_POS"/>
+    <pin id="PE2" signal="GPIO_Output" label="IDLE_ENABLE"/>
+    <pin id="PE3" signal="GPIO_Output" label="FUEL_PUMP"/>
+    <pin id="PE5" signal="TIM9_CH1" label="IDLE_STEP"/>
+    <pin id="PE6" signal="GPIO_Output" label="FAN"/>
+    <pin id="PE7" signal="GPIO_Output" label="IDLE_DIR"/>
+    <pin id="PE9" signal="GPIO_Output" label="RELAY3"/>
+    <pin id="PH0" signal="RCC_OSC_IN" label="OSC_IN"/>
+    <pin id="PH1" signal="RCC_OSC_OUT" label="OSC_OUT"/>
+  </pinConfiguration>
+  <clockConfiguration>
+    <parameter id="SYSCLK_FREQUENCY" value="168000000"/>
+    <parameter id="HCLK_FREQUENCY" value="168000000"/>
+    <parameter id="PCLK1_FREQUENCY" value="42000000"/>
+    <parameter id="PCLK2_FREQUENCY" value="84000000"/>
+    <parameter id="PLL_M" value="8"/>
+    <parameter id="PLL_N" value="336"/>
+    <parameter id="PLL_P" value="2"/>
+    <parameter id="PLL_Q" value="7"/>
+    <parameter id="PLL_SOURCE" value="HSE"/>
+    <parameter id="HSE_VALUE" value="8000000"/>
+    <parameter id="VOLTAGE_SCALE" value="SCALE1"/>
+  </clockConfiguration>
+  <projectOptions>
+    <option id="GenerateUnderRoot" value="true"/>
+    <option id="GeneratePeripheralDrivers" value="true"/>
+    <option id="BackupPreviousFiles" value="false"/>
+    <option id="DeletePreviousFiles" value="true"/>
+    <option id="UseExternalFiles" value="false"/>
+    <option id="HALSettingsFile" value="Core/Inc/stm32f4xx_hal_conf.h"/>
+    <option id="LinkerFile" value="STM32F407VETx_FLASH.ld"/>
+    <option id="ToolchainFolderLocation" value=""/>
+    <option id="UseCustomTemplate" value="false"/>
+    <option id="TemplateLocation" value=""/>
+  </projectOptions>
+</project>
