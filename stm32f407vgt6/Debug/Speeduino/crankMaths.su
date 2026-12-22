@@ -1,0 +1,10 @@
+../Speeduino/maths.h:165:24:uint32_t div360(uint32_t)	16	static
+../Speeduino/crankMaths.cpp:30:6:void setAngleConverterRevolutionTime(uint32_t)	16	static
+../Speeduino/crankMaths.cpp:35:10:uint32_t angleToTimeMicroSecPerDegree(uint16_t)	24	static
+../Speeduino/crankMaths.cpp:40:10:uint16_t timeToAngleDegPerMicroSec(uint32_t)	24	static
+../Speeduino/bit_shifts.h:44:24:uint32_t lshift(uint32_t) [with unsigned char b = 8]	16	static
+../Speeduino/bit_shifts.h:44:24:uint32_t lshift(uint32_t) [with unsigned char b = 15]	16	static
+../Speeduino/bit_shifts.h:683:24:uint32_t rshift_round(uint32_t) [with unsigned char b = 8]	16	static
+../Speeduino/bit_shifts.h:683:24:uint32_t rshift_round(uint32_t) [with unsigned char b = 15]	16	static
+../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 8]	16	static
+../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 15]	16	static

@@ -1,0 +1,14 @@
+../Drivers/CMSIS/Include/core_cm4.h:1684:22:void __NVIC_EnableIRQ(IRQn_Type)	2
+../Drivers/CMSIS/Include/core_cm4.h:1722:22:void __NVIC_DisableIRQ(IRQn_Type)	2
+../Drivers/CMSIS/Include/core_cm4.h:1775:22:void __NVIC_ClearPendingIRQ(IRQn_Type)	2
+../Drivers/CMSIS/Include/core_cm4.h:1814:22:void __NVIC_SetPriority(IRQn_Type, uint32_t)	2
+../Drivers/CMSIS/Include/core_cm4.h:1938:34:void __NVIC_SystemReset()	1
+../Speeduino/compat/stm32_core.h:299:3:SPIClass::SPIClass(uint32_t, uint32_t, uint32_t)	1
+../Speeduino/board_f407_speeduino.cpp:40:6:void initBoard()	1
+../Speeduino/board_f407_speeduino.cpp:83:6:void doSystemReset()	0
+../Speeduino/board_f407_speeduino.cpp:89:6:void jumpToBootloader()	2
+../Speeduino/board_f407_speeduino.cpp:115:6:void board_on_fuel_compare(uint8_t)	5
+../Speeduino/board_f407_speeduino.cpp:125:6:void board_on_ign_compare(uint8_t)	3
+../Speeduino/board_f407_speeduino.cpp:133:6:void board_on_idle_compare()	1
+../Speeduino/board_f407_speeduino.cpp:137:1:void __static_initialization_and_destruction_0()	1
+../Speeduino/board_f407_speeduino.cpp:137:1:cpp)	1

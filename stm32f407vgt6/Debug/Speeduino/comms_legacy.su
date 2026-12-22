@@ -1,0 +1,47 @@
+../Speeduino/compat/stm32_core.h:214:8:void Stream::print(const char*)	16	static
+../Speeduino/compat/stm32_core.h:215:8:void Stream::print(char)	16	static
+../Speeduino/compat/stm32_core.h:216:8:void Stream::print(int, int)	24	static
+../Speeduino/compat/stm32_core.h:221:8:void Stream::println()	16	static
+../Speeduino/compat/stm32_core.h:222:8:void Stream::println(const char*)	16	static
+../Speeduino/compat/stm32_core.h:224:8:void Stream::println(int, int)	24	static
+../Speeduino/table3d_axes.h:40:17:axis_domain table_axis_iterator::get_domain() const	16	static
+../Speeduino/table3d_axes.h:45:26:table_axis_iterator& table_axis_iterator::advance(int8_t)	16	static
+../Speeduino/table3d_axes.h:52:26:table_axis_iterator& table_axis_iterator::operator++()	16	static
+../Speeduino/table3d_axes.h:58:10:bool table_axis_iterator::at_end() const	16	static
+../Speeduino/table3d_axes.h:64:21:table3d_axis_t& table_axis_iterator::operator*()	16	static
+../Speeduino/table3d_axes.h:69:27:const table3d_axis_t& table_axis_iterator::operator*() const	16	static
+../Speeduino/table3d_values.h:28:5:table_row_iterator::table_row_iterator(const table3d_value_t*, table3d_dim_t)	24	static
+../Speeduino/table3d_values.h:41:25:table_row_iterator& table_row_iterator::advance(table3d_dim_t)	16	static
+../Speeduino/table3d_values.h:48:25:table_row_iterator& table_row_iterator::operator++()	16	static
+../Speeduino/table3d_values.h:54:10:bool table_row_iterator::at_end() const	16	static
+../Speeduino/table3d_values.h:65:22:table3d_value_t& table_row_iterator::operator*()	16	static
+../Speeduino/table3d_values.h:71:19:table3d_dim_t table_row_iterator::size() const	16	static
+../Speeduino/table3d_values.h:111:27:table_value_iterator& table_value_iterator::advance(table3d_dim_t)	16	static
+../Speeduino/table3d_values.h:118:27:table_value_iterator& table_value_iterator::operator++()	16	static
+../Speeduino/table3d_values.h:129:24:table_row_iterator table_value_iterator::operator*()	16	static
+../Speeduino/table3d_values.h:135:10:bool table_value_iterator::at_end() const	16	static
+../Speeduino/comms_legacy.cpp:39:13:bool isMap()	4	static
+../Speeduino/comms_legacy.cpp:57:6:void legacySerialCommand()	88	static
+../Speeduino/comms_legacy.cpp:527:6:void legacySerialHandler(byte, Stream&, SerialStatus&)	72	static
+../Speeduino/comms_legacy.cpp:694:6:void sendValues(uint16_t, uint16_t, byte, Stream&, SerialStatus&)	32	static
+../Speeduino/comms_legacy.cpp:695:6:void sendValues(uint16_t, uint16_t, byte, Stream&, SerialStatus&, uint8_t (*)(uint16_t))	40	static
+../Speeduino/comms_legacy.cpp:765:6:void sendValuesLegacy()	24	static
+../Speeduino/comms_legacy.cpp:892:8:void {anonymous}::send_raw_entity(const page_iterator_t&)	16	static
+../Speeduino/comms_legacy.cpp:897:15:void {anonymous}::send_table_values(table_value_iterator)	48	static
+../Speeduino/comms_legacy.cpp:907:15:void {anonymous}::send_table_axis(table_axis_iterator)	48	static
+../Speeduino/comms_legacy.cpp:917:8:void {anonymous}::send_table_entity(const page_iterator_t&)	64	static
+../Speeduino/comms_legacy.cpp:924:8:void {anonymous}::send_entity(const page_iterator_t&)	16	static
+../Speeduino/comms_legacy.cpp:954:6:void sendPage()	40	static
+../Speeduino/comms_legacy.cpp:968:8:void {anonymous}::serial_println_range(const byte*, const byte*)	16	static
+../Speeduino/comms_legacy.cpp:976:8:void {anonymous}::serial_println_range(const uint16_t*, const uint16_t*)	16	static
+../Speeduino/comms_legacy.cpp:985:8:void {anonymous}::serial_print_space_delimited(const byte*, const byte*)	16	static
+../Speeduino/comms_legacy.cpp:997:8:void {anonymous}::serial_print_prepadding(byte)	16	static
+../Speeduino/comms_legacy.cpp:1009:8:void {anonymous}::serial_print_prepadded_value(byte)	16	static
+../Speeduino/comms_legacy.cpp:1016:8:void {anonymous}::print_row(const table_axis_iterator&, table_row_iterator)	40	static
+../Speeduino/comms_legacy.cpp:1028:8:void {anonymous}::print_x_axis(void*, table_type_t)	48	static
+../Speeduino/comms_legacy.cpp:1042:8:void {anonymous}::serial_print_3dtable(void*, table_type_t)	56	static
+../Speeduino/comms_legacy.cpp:1064:6:void sendPageASCII()	8	static
+../Speeduino/comms_legacy.cpp:1179:6:void receiveCalibration(byte)	56	static
+../Speeduino/comms_legacy.cpp:1268:6:void sendToothLog_legacy(byte)	24	static
+../Speeduino/comms_legacy.cpp:1296:6:void sendCompositeLog_legacy(byte)	24	static
+../Speeduino/comms_legacy.cpp:1336:6:void testComm()	8	static

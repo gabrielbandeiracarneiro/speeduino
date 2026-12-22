@@ -1,0 +1,203 @@
+../Speeduino/compat/SimplyAtomic.h:15:10:AtomicGuard::AtomicGuard()	1
+../Speeduino/compat/SimplyAtomic.h:16:10:AtomicGuard::~AtomicGuard()	1
+../Speeduino/globals.h:700:20:bool HasAnySyncUnsafe(const statuses&)	3
+../Speeduino/globals.h:704:20:bool HasAnySync(const statuses&)	1
+../Speeduino/maths.h:211:23:int16_t nudge(int16_t, int16_t, int16_t, int16_t)	3
+../Speeduino/maths.h:287:24:uint16_t udiv_32_16_closest(uint32_t, uint16_t)	1
+../Speeduino/maths.h:344:23:int16_t LOW_PASS_FILTER(int16_t, uint8_t, int16_t)	1
+../Speeduino/crankMaths.h:13:23:int16_t ignitionLimits(int16_t)	1
+../Speeduino/schedule_calcs.hpp:94:13:void adjustCrankAngle(IgnitionSchedule&, int, int)	3
+../Speeduino/decoders.cpp:48:6:void nullTriggerHandler()	1
+../Speeduino/decoders.cpp:49:10:uint16_t nullGetRPM()	1
+../Speeduino/decoders.cpp:50:5:int nullGetCrankAngle()	1
+../Speeduino/decoders.cpp:141:20:void addToothLogEntry(long unsigned int, byte)	23
+../Speeduino/decoders.cpp:212:6:void loggerPrimaryISR()	12
+../Speeduino/decoders.cpp:246:6:void loggerSecondaryISR()	10
+../Speeduino/decoders.cpp:271:6:void loggerTertiaryISR()	10
+../Speeduino/decoders.cpp:317:17:uint16_t timeToAngleIntervalTooth(uint32_t)	2
+../Speeduino/decoders.cpp:336:20:bool IsCranking(const statuses&)	3
+../Speeduino/decoders.cpp:340:6:bool engineIsRunning(uint32_t)	3
+../Speeduino/decoders.cpp:350:6:void resetDecoder()	1
+../Speeduino/decoders.cpp:360:39:bool SetRevolutionTime(uint32_t)	2
+../Speeduino/decoders.cpp:371:13:bool UpdateRevolutionTimeFromTeeth(bool)	7
+../Speeduino/decoders.cpp:384:24:uint16_t clampRpm(uint16_t)	2
+../Speeduino/decoders.cpp:388:24:uint16_t RpmFromRevolutionTimeUs(uint32_t)	2
+../Speeduino/decoders.cpp:401:43:uint16_t stdGetRPM(bool)	2
+../Speeduino/decoders.cpp:414:13:void setFilter(long unsigned int)	5
+../Speeduino/decoders.cpp:451:38:int crankingGetRPM(byte, bool)	10
+../Speeduino/decoders.cpp:475:20:void checkPerToothTiming(int16_t, uint16_t)	7
+../Speeduino/decoders.cpp:529:6:void triggerSetup_missingTooth()	7
+../Speeduino/decoders.cpp:566:6:void triggerPri_missingTooth()	43
+../Speeduino/decoders.cpp:685:6:void triggerSec_missingTooth()	11
+../Speeduino/decoders.cpp:750:20:void triggerRecordVVT1Angle()	6
+../Speeduino/decoders.cpp:766:6:void triggerThird_missingTooth()	5
+../Speeduino/decoders.cpp:798:10:uint16_t getRPM_missingTooth()	3
+../Speeduino/decoders.cpp:816:5:int getCrankAngle_missingTooth()	6
+../Speeduino/decoders.cpp:844:24:uint16_t clampToToothCount(int16_t, uint8_t)	1
+../Speeduino/decoders.cpp:849:24:uint16_t clampToActualTeeth(uint16_t, uint8_t)	3
+../Speeduino/decoders.cpp:854:43:uint16_t calcEndTeeth_missingTooth(int, uint8_t)	2
+../Speeduino/decoders.cpp:869:6:void triggerSetEndTeeth_missingTooth()	5
+../Speeduino/decoders.cpp:901:6:void triggerSetup_DualWheel()	2
+../Speeduino/decoders.cpp:921:6:void triggerPri_DualWheel()	13
+../Speeduino/decoders.cpp:966:6:void triggerSec_DualWheel()	9
+../Speeduino/decoders.cpp:1000:10:uint16_t getRPM_DualWheel()	3
+../Speeduino/decoders.cpp:1020:5:int getCrankAngle_DualWheel()	7
+../Speeduino/decoders.cpp:1051:43:uint16_t calcEndTeeth_DualWheel(int, uint8_t)	1
+../Speeduino/decoders.cpp:1064:6:void triggerSetEndTeeth_DualWheel()	3
+../Speeduino/decoders.cpp:1096:6:void triggerSetup_BasicDistributor()	4
+../Speeduino/decoders.cpp:1119:6:void triggerPri_BasicDistributor()	12
+../Speeduino/decoders.cpp:1175:6:void triggerSec_BasicDistributor()	1
+../Speeduino/decoders.cpp:1176:10:uint16_t getRPM_BasicDistributor()	6
+../Speeduino/decoders.cpp:1195:5:int getCrankAngle_BasicDistributor()	4
+../Speeduino/decoders.cpp:1222:6:void triggerSetEndTeeth_BasicDistributor()	16
+../Speeduino/decoders.cpp:1303:6:void triggerSetup_GM7X()	1
+../Speeduino/decoders.cpp:1312:6:void triggerPri_GM7X()	9
+../Speeduino/decoders.cpp:1371:6:void triggerSec_GM7X()	1
+../Speeduino/decoders.cpp:1372:10:uint16_t getRPM_GM7X()	1
+../Speeduino/decoders.cpp:1376:5:int getCrankAngle_GM7X()	5
+../Speeduino/decoders.cpp:1413:6:void triggerSetEndTeeth_GM7X()	2
+../Speeduino/decoders.cpp:1437:6:void triggerSetup_4G63()	3
+../Speeduino/decoders.cpp:1491:6:void triggerPri_4G63()	89
+../Speeduino/decoders.cpp:1679:6:void triggerSec_4G63()	17
+../Speeduino/decoders.cpp:1758:10:uint16_t getRPM_4G63()	7
+../Speeduino/decoders.cpp:1795:5:int getCrankAngle_4G63()	4
+../Speeduino/decoders.cpp:1822:6:void triggerSetEndTeeth_4G63()	5
+../Speeduino/decoders.cpp:1871:6:void triggerSetup_24X()	2
+../Speeduino/decoders.cpp:1907:6:void triggerPri_24X()	3
+../Speeduino/decoders.cpp:1939:6:void triggerSec_24X()	1
+../Speeduino/decoders.cpp:1945:10:uint16_t getRPM_24X()	1
+../Speeduino/decoders.cpp:1949:5:int getCrankAngle_24X()	5
+../Speeduino/decoders.cpp:1979:6:void triggerSetEndTeeth_24X()	1
+../Speeduino/decoders.cpp:1992:6:void triggerSetup_Jeep2000()	2
+../Speeduino/decoders.cpp:2016:6:void triggerPri_Jeep2000()	4
+../Speeduino/decoders.cpp:2049:6:void triggerSec_Jeep2000()	1
+../Speeduino/decoders.cpp:2055:10:uint16_t getRPM_Jeep2000()	1
+../Speeduino/decoders.cpp:2059:5:int getCrankAngle_Jeep2000()	4
+../Speeduino/decoders.cpp:2085:6:void triggerSetEndTeeth_Jeep2000()	1
+../Speeduino/decoders.cpp:2096:6:void triggerSetup_Audi135()	1
+../Speeduino/decoders.cpp:2110:6:void triggerPri_Audi135()	9
+../Speeduino/decoders.cpp:2148:6:void triggerSec_Audi135()	6
+../Speeduino/decoders.cpp:2168:10:uint16_t getRPM_Audi135()	1
+../Speeduino/decoders.cpp:2173:5:int getCrankAngle_Audi135()	6
+../Speeduino/decoders.cpp:2205:6:void triggerSetEndTeeth_Audi135()	1
+../Speeduino/decoders.cpp:2214:6:void triggerSetup_HondaD17()	1
+../Speeduino/decoders.cpp:2223:6:void triggerPri_HondaD17()	8
+../Speeduino/decoders.cpp:2264:6:void triggerSec_HondaD17()	1
+../Speeduino/decoders.cpp:2265:10:uint16_t getRPM_HondaD17()	1
+../Speeduino/decoders.cpp:2269:5:int getCrankAngle_HondaD17()	4
+../Speeduino/decoders.cpp:2302:6:void triggerSetEndTeeth_HondaD17()	1
+../Speeduino/decoders.cpp:2324:6:void triggerSetup_HondaJ32()	1
+../Speeduino/decoders.cpp:2342:6:void triggerPri_HondaJ32()	14
+../Speeduino/decoders.cpp:2401:6:void triggerSec_HondaJ32()	1
+../Speeduino/decoders.cpp:2406:10:uint16_t getRPM_HondaJ32()	1
+../Speeduino/decoders.cpp:2411:5:int getCrankAngle_HondaJ32()	8
+../Speeduino/decoders.cpp:2445:6:void triggerSetEndTeeth_HondaJ32()	1
+../Speeduino/decoders.cpp:2460:6:void triggerSetup_Miata9905()	2
+../Speeduino/decoders.cpp:2498:6:void triggerPri_Miata9905()	49
+../Speeduino/decoders.cpp:2585:6:void triggerSec_Miata9905()	8
+../Speeduino/decoders.cpp:2611:10:uint16_t getRPM_Miata9905()	8
+../Speeduino/decoders.cpp:2643:5:int getCrankAngle_Miata9905()	3
+../Speeduino/decoders.cpp:2671:5:int getCamAngle_Miata9905()	1
+../Speeduino/decoders.cpp:2682:6:void triggerSetEndTeeth_Miata9905()	6
+../Speeduino/decoders.cpp:2729:6:void triggerSetup_MazdaAU()	1
+../Speeduino/decoders.cpp:2749:6:void triggerPri_MazdaAU()	13
+../Speeduino/decoders.cpp:2786:6:void triggerSec_MazdaAU()	4
+../Speeduino/decoders.cpp:2818:10:uint16_t getRPM_MazdaAU()	3
+../Speeduino/decoders.cpp:2840:5:int getCrankAngle_MazdaAU()	4
+../Speeduino/decoders.cpp:2868:6:void triggerSetEndTeeth_MazdaAU()	1
+../Speeduino/decoders.cpp:2878:6:void triggerSetup_non360()	1
+../Speeduino/decoders.cpp:2891:6:void triggerPri_non360()	1
+../Speeduino/decoders.cpp:2896:6:void triggerSec_non360()	1
+../Speeduino/decoders.cpp:2901:10:uint16_t getRPM_non360()	5
+../Speeduino/decoders.cpp:2912:5:int getCrankAngle_non360()	4
+../Speeduino/decoders.cpp:2941:6:void triggerSetEndTeeth_non360()	1
+../Speeduino/decoders.cpp:2951:6:void triggerSetup_Nissan360()	1
+../Speeduino/decoders.cpp:2965:6:void triggerPri_Nissan360()	5
+../Speeduino/decoders.cpp:3006:6:void triggerSec_Nissan360()	25
+../Speeduino/decoders.cpp:3100:10:uint16_t getRPM_Nissan360()	6
+../Speeduino/decoders.cpp:3126:5:int getCrankAngle_Nissan360()	4
+../Speeduino/decoders.cpp:3156:6:void triggerSetEndTeeth_Nissan360()	5
+../Speeduino/decoders.cpp:3176:6:void triggerSetup_Subaru67()	1
+../Speeduino/decoders.cpp:3205:6:void triggerPri_Subaru67()	30
+../Speeduino/decoders.cpp:3324:6:void triggerSec_Subaru67()	7
+../Speeduino/decoders.cpp:3362:10:uint16_t getRPM_Subaru67()	2
+../Speeduino/decoders.cpp:3375:5:int getCrankAngle_Subaru67()	4
+../Speeduino/decoders.cpp:3403:6:void triggerSetEndTeeth_Subaru67()	4
+../Speeduino/decoders.cpp:3450:6:void triggerSetup_Daihatsu()	2
+../Speeduino/decoders.cpp:3480:6:void triggerPri_Daihatsu()	12
+../Speeduino/decoders.cpp:3548:6:void triggerSec_Daihatsu()	1
+../Speeduino/decoders.cpp:3550:10:uint16_t getRPM_Daihatsu()	1
+../Speeduino/decoders.cpp:3576:5:int getCrankAngle_Daihatsu()	4
+../Speeduino/decoders.cpp:3601:6:void triggerSetEndTeeth_Daihatsu()	1
+../Speeduino/decoders.cpp:3612:6:void triggerSetup_Harley()	2
+../Speeduino/decoders.cpp:3623:6:void triggerPri_Harley()	5
+../Speeduino/decoders.cpp:3665:6:void triggerSec_Harley()	1
+../Speeduino/decoders.cpp:3672:10:uint16_t getRPM_Harley()	6
+../Speeduino/decoders.cpp:3706:5:int getCrankAngle_Harley()	5
+../Speeduino/decoders.cpp:3738:6:void triggerSetEndTeeth_Harley()	1
+../Speeduino/decoders.cpp:3755:6:void triggerSetup_ThirtySixMinus222()	1
+../Speeduino/decoders.cpp:3771:6:void triggerPri_ThirtySixMinus222()	15
+../Speeduino/decoders.cpp:3862:6:void triggerSec_ThirtySixMinus222()	1
+../Speeduino/decoders.cpp:3867:10:uint16_t getRPM_ThirtySixMinus222()	14
+../Speeduino/decoders.cpp:3890:5:int getCrankAngle_ThirtySixMinus222()	1
+../Speeduino/decoders.cpp:3896:6:void triggerSetEndTeeth_ThirtySixMinus222()	16
+../Speeduino/decoders.cpp:3935:6:void triggerSetup_ThirtySixMinus21()	1
+../Speeduino/decoders.cpp:3951:6:void triggerPri_ThirtySixMinus21()	11
+../Speeduino/decoders.cpp:4021:6:void triggerSec_ThirtySixMinus21()	1
+../Speeduino/decoders.cpp:4026:10:uint16_t getRPM_ThirtySixMinus21()	5
+../Speeduino/decoders.cpp:4044:5:int getCrankAngle_ThirtySixMinus21()	1
+../Speeduino/decoders.cpp:4050:6:void triggerSetEndTeeth_ThirtySixMinus21()	1
+../Speeduino/decoders.cpp:4066:6:void triggerSetup_420a()	1
+../Speeduino/decoders.cpp:4098:6:void triggerPri_420a()	9
+../Speeduino/decoders.cpp:4137:6:void triggerSec_420a()	6
+../Speeduino/decoders.cpp:4182:10:uint16_t getRPM_420a()	2
+../Speeduino/decoders.cpp:4197:5:int getCrankAngle_420a()	3
+../Speeduino/decoders.cpp:4222:6:void triggerSetEndTeeth_420a()	2
+../Speeduino/decoders.cpp:4246:6:void triggerPri_Webber()	17
+../Speeduino/decoders.cpp:4297:6:void triggerSec_Webber()	14
+../Speeduino/decoders.cpp:4354:6:void triggerSetup_FordST170()	1
+../Speeduino/decoders.cpp:4382:6:void triggerSec_FordST170()	12
+../Speeduino/decoders.cpp:4429:10:uint16_t getRPM_FordST170()	3
+../Speeduino/decoders.cpp:4447:5:int getCrankAngle_FordST170()	6
+../Speeduino/decoders.cpp:4475:43:uint16_t calcSetEndTeeth_FordST170(int, uint8_t)	1
+../Speeduino/decoders.cpp:4486:6:void triggerSetEndTeeth_FordST170()	3
+../Speeduino/decoders.cpp:4501:6:void triggerSetup_DRZ400()	2
+../Speeduino/decoders.cpp:4515:6:void triggerSec_DRZ400()	3
+../Speeduino/decoders.cpp:4552:6:void triggerSetup_NGC()	4
+../Speeduino/decoders.cpp:4609:6:void triggerPri_NGC()	67
+../Speeduino/decoders.cpp:4723:6:void triggerSec_NGC4()	20
+../Speeduino/decoders.cpp:4775:6:void triggerSec_NGC68()	21
+../Speeduino/decoders.cpp:4830:10:uint16_t getRPM_NGC()	3
+../Speeduino/decoders.cpp:4845:24:uint16_t calcSetEndTeeth_NGC_SkipMissing(uint16_t)	8
+../Speeduino/decoders.cpp:4854:43:uint16_t calcSetEndTeeth_NGC(int, uint8_t)	1
+../Speeduino/decoders.cpp:4864:6:void triggerSetEndTeeth_NGC()	3
+../Speeduino/decoders.cpp:4890:6:void triggerSetup_Vmax()	2
+../Speeduino/decoders.cpp:4914:6:void triggerPri_Vmax()	18
+../Speeduino/decoders.cpp:5013:6:void triggerSec_Vmax()	1
+../Speeduino/decoders.cpp:5020:10:uint16_t getRPM_Vmax()	6
+../Speeduino/decoders.cpp:5049:5:int getCrankAngle_Vmax()	3
+../Speeduino/decoders.cpp:5075:6:void triggerSetEndTeeth_Vmax()	1
+../Speeduino/decoders.cpp:5092:6:void triggerSetup_Renix()	3
+../Speeduino/decoders.cpp:5128:6:void triggerPri_Renix()	21
+../Speeduino/decoders.cpp:5202:43:uint16_t calcEndTeeth_Renix(int, uint8_t)	1
+../Speeduino/decoders.cpp:5214:6:void triggerSetEndTeeth_Renix()	3
+../Speeduino/decoders.cpp:5258:6:void triggerSetup_RoverMEMS()	2
+../Speeduino/decoders.cpp:5282:6:void triggerPri_RoverMEMS()	23
+../Speeduino/decoders.cpp:5414:13:void triggerRoverMEMSCommon()	9
+../Speeduino/decoders.cpp:5446:5:int getCrankAngle_RoverMEMS()	6
+../Speeduino/decoders.cpp:5474:6:void triggerSec_RoverMEMS()	19
+../Speeduino/decoders.cpp:5556:10:uint16_t getRPM_RoverMEMS()	7
+../Speeduino/decoders.cpp:5576:6:void triggerSetEndTeeth_RoverMEMS()	28
+../Speeduino/decoders.cpp:5644:6:void triggerSetup_SuzukiK6A()	2
+../Speeduino/decoders.cpp:5691:6:void triggerPri_SuzukiK6A()	42
+../Speeduino/decoders.cpp:5900:6:void triggerSec_SuzukiK6A()	1
+../Speeduino/decoders.cpp:5905:10:uint16_t getRPM_SuzukiK6A()	2
+../Speeduino/decoders.cpp:5917:5:int getCrankAngle_SuzukiK6A()	4
+../Speeduino/decoders.cpp:5942:43:uint16_t calcEndTeeth_SuzukiK6A(int)	5
+../Speeduino/decoders.cpp:5959:6:void triggerSetEndTeeth_SuzukiK6A()	1
+../Speeduino/maths.h:316:17:T LOW_PASS_FILTER_8BIT(T, uint8_t, T) [with T = short int; TPrime = long int]	2
+../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 3]	1
+../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 5]	1
+../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 4]	1
+../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 2]	1
+../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 1]	1

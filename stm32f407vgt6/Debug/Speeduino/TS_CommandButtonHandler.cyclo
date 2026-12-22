@@ -1,0 +1,2 @@
+../Speeduino/TS_CommandButtonHandler.cpp:21:13:bool commandRequiresStoppedEngine(uint16_t)	5
+../Speeduino/TS_CommandButtonHandler.cpp:32:6:bool TS_CommandButtonsHandler(uint16_t)	141

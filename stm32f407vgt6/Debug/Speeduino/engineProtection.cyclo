@@ -1,0 +1,6 @@
+../Speeduino/maths.h:130:24:uint32_t div100(uint32_t)	1
+../Speeduino/engineProtection.cpp:8:6:byte checkEngineProtect()	6
+../Speeduino/engineProtection.cpp:19:6:byte checkRevLimit()	8
+../Speeduino/engineProtection.cpp:54:6:byte checkBoostLimit()	4
+../Speeduino/engineProtection.cpp:95:6:byte checkOilPressureLimit()	9
+../Speeduino/engineProtection.cpp:126:6:byte checkAFRLimit()	15

@@ -1,0 +1,28 @@
+../Speeduino/compat/stm32_core.h:222:8:void Stream::println(const char*)	16	static
+../Speeduino/comms.cpp:115:6:bool isRxTimeout()	8	static
+../Speeduino/comms.cpp:125:6:void flushRXbuffer()	8	static
+../Speeduino/comms.cpp:135:43:uint32_t reverse_bytes(uint32_t)	16	static
+../Speeduino/comms.cpp:145:6:void writeByteReliableBlocking(byte)	16	static
+../Speeduino/comms.cpp:159:13:void readSerialTimeout(char*, size_t)	16	static
+../Speeduino/comms.cpp:192:17:uint32_t serialWrite(uint32_t)	24	static
+../Speeduino/comms.cpp:204:13:void serialWrite(uint16_t)	16	static
+../Speeduino/comms.cpp:215:17:uint16_t writeNonBlocking(const byte*, size_t)	24	static
+../Speeduino/comms.cpp:238:15:size_t writeNonBlocking(size_t, uint32_t)	24	static
+../Speeduino/comms.cpp:256:17:uint16_t sendBufferAndCrcNonBlocking(const byte*, size_t, size_t)	32	static
+../Speeduino/comms.cpp:280:13:void sendSerialPayloadNonBlocking(uint16_t)	16	static
+../Speeduino/comms.cpp:299:13:void sendReturnCodeMsg(byte)	16	static
+../Speeduino/comms.cpp:321:13:bool updatePageValues(uint8_t, uint16_t, const byte*, uint16_t)	40	static
+../Speeduino/comms.cpp:344:13:void loadPageValuesToBuffer(uint8_t, uint16_t, byte*, uint16_t)	40	static
+../Speeduino/comms.cpp:358:13:void generateLiveValues(uint16_t, uint16_t)	32	static
+../Speeduino/comms.cpp:383:13:void loadO2CalibrationChunk(uint16_t, uint16_t)	40	static
+../Speeduino/comms.cpp:422:17:uint16_t toTemperature(byte, byte)	24	static
+../Speeduino/comms.cpp:439:13:void processTemperatureCalibrationTableUpdate(uint16_t, uint8_t, uint16_t*, uint16_t*)	40	static
+../Speeduino/comms.cpp:467:6:void serialReceive()	16	static
+../Speeduino/comms.cpp:551:6:void serialTransmit()	16	static
+../Speeduino/comms.cpp:581:6:void processSerialCommand()	40	static
+../Speeduino/comms.cpp:1078:6:void sendToothLog()	24	static
+../Speeduino/comms.cpp:1130:6:void sendCompositeLog()	24	static
+../Speeduino/comms.cpp:174:44:TIntegral readSerialIntegralTimeout() [with TIntegral = short unsigned int]	16	static
+../Speeduino/comms.cpp:174:44:TIntegral readSerialIntegralTimeout() [with TIntegral = long unsigned int]	16	static
+../Speeduino/comms.cpp:1184:1:void __static_initialization_and_destruction_0()	8	static
+../Speeduino/comms.cpp:1184:1:cpp)	8	static

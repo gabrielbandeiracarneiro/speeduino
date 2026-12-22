@@ -1,0 +1,24 @@
+../Speeduino/table3d_axes.h:32:5:table_axis_iterator::table_axis_iterator(table3d_axis_t*, const table3d_axis_t*, axis_domain)	2
+../Speeduino/table3d_axes.h:45:26:table_axis_iterator& table_axis_iterator::advance(int8_t)	1
+../Speeduino/table3d_axes.h:52:26:table_axis_iterator& table_axis_iterator::operator++()	1
+../Speeduino/table3d_axes.h:58:10:bool table_axis_iterator::at_end() const	1
+../Speeduino/table3d_axes.h:64:21:table3d_axis_t& table_axis_iterator::operator*()	1
+../Speeduino/table3d_axes.h:115:1:table_axis_iterator table3d8Rpm_axis::begin()	1
+../Speeduino/table3d_axes.h:116:1:table_axis_iterator table3d8Load_axis::begin()	1
+../Speeduino/table3d_values.h:28:5:table_row_iterator::table_row_iterator(const table3d_value_t*, table3d_dim_t)	1
+../Speeduino/table3d_values.h:41:25:table_row_iterator& table_row_iterator::advance(table3d_dim_t)	1
+../Speeduino/table3d_values.h:48:25:table_row_iterator& table_row_iterator::operator++()	1
+../Speeduino/table3d_values.h:54:10:bool table_row_iterator::at_end() const	1
+../Speeduino/table3d_values.h:65:22:table3d_value_t& table_row_iterator::operator*()	1
+../Speeduino/table3d_values.h:90:5:table_value_iterator::table_value_iterator(const table3d_value_t*, table3d_dim_t)	1
+../Speeduino/table3d_values.h:111:27:table_value_iterator& table_value_iterator::advance(table3d_dim_t)	1
+../Speeduino/table3d_values.h:118:27:table_value_iterator& table_value_iterator::operator++()	1
+../Speeduino/table3d_values.h:129:24:table_row_iterator table_value_iterator::operator*()	1
+../Speeduino/table3d_values.h:135:10:bool table_value_iterator::at_end() const	1
+../Speeduino/table3d_values.h:200:1:table_value_iterator table3d8RpmLoad_values::begin()	1
+../Speeduino/table3d_values.h:200:1:table_value_iterator table3d16RpmLoad_values::begin()	1
+../Speeduino/updates.cpp:19:6:void doUpdates()	78
+../Speeduino/updates.cpp:815:6:void multiplyTableLoad(void*, table_type_t, uint8_t)	2
+../Speeduino/updates.cpp:825:6:void divideTableLoad(void*, table_type_t, uint8_t)	2
+../Speeduino/updates.cpp:835:6:void multiplyTableValue(uint8_t, uint8_t)	2
+../Speeduino/updates.cpp:844:6:void divideTableValue(uint8_t, uint8_t)	2

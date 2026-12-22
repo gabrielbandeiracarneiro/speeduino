@@ -1,0 +1,23 @@
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:60:10:uint16_t winbondFlashClass::readSR()	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:75:9:uint8_t winbondFlashClass::readManufacturer()	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:87:10:uint64_t winbondFlashClass::readUniqueID()	2
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:107:10:uint16_t winbondFlashClass::readPartID()	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:119:6:bool winbondFlashClass::checkPartNo(partNumber)	10
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:168:6:bool winbondFlashClass::busy()	2
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:180:6:void winbondFlashClass::setWriteEnable(bool)	2
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:187:6:long int winbondFlashClass::bytes()	3
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:199:10:uint16_t winbondFlashClass::pages()	3
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:211:10:uint16_t winbondFlashClass::sectors()	3
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:223:10:uint16_t winbondFlashClass::blocks()	3
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:235:6:bool winbondFlashClass::begin(partNumber)	2
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:246:6:void winbondFlashClass::end()	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:254:10:uint16_t winbondFlashClass::read(uint32_t, uint8_t*, uint16_t)	3
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:273:6:void winbondFlashClass::writePage(uint32_t, uint8_t*, uint16_t)	2
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:296:6:void winbondFlashClass::eraseSector(uint32_t)	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:306:6:void winbondFlashClass::erase32kBlock(uint32_t)	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:316:6:void winbondFlashClass::erase64kBlock(uint32_t)	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:326:6:void winbondFlashClass::eraseAll()	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:333:6:void winbondFlashClass::eraseSuspend()	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:340:6:void winbondFlashClass::eraseResume()	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:347:6:bool winbondFlashSPI::begin(winbondFlashClass::partNumber, SPIClass&, uint8_t)	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.cpp:357:6:void winbondFlashSPI::end()	1

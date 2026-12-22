@@ -1,0 +1,14 @@
+../Speeduino/maths.h:109:24:uint16_t div100(uint16_t)	1
+../Speeduino/logger.cpp:19:6:byte getTSLogEntry(uint16_t)	131
+../Speeduino/logger.cpp:189:9:int16_t getReadableLogEntry(uint16_t)	96
+../Speeduino/logger.cpp:317:7:float getReadableFloatLogEntry(uint16_t)	10
+../Speeduino/logger.cpp:341:9:uint8_t getLegacySecondarySerialLogEntry(uint16_t)	124
+../Speeduino/logger.cpp:488:6:bool is2ByteEntry(uint8_t)	3
+../Speeduino/logger.cpp:510:6:void startToothLogger()	5
+../Speeduino/logger.cpp:529:6:void stopToothLogger()	5
+../Speeduino/logger.cpp:544:6:void startCompositeLogger()	10
+../Speeduino/logger.cpp:562:6:void stopCompositeLogger()	10
+../Speeduino/logger.cpp:577:6:void startCompositeLoggerTertiary()	1
+../Speeduino/logger.cpp:592:6:void stopCompositeLoggerTertiary()	1
+../Speeduino/logger.cpp:605:6:void startCompositeLoggerCams()	10
+../Speeduino/logger.cpp:623:6:void stopCompositeLoggerCams()	10

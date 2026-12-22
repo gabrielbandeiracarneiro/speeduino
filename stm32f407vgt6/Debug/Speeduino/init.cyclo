@@ -1,0 +1,8 @@
+../Speeduino/init.cpp:42:6:void construct2dTables()	1
+../Speeduino/init.cpp:97:6:void initialiseAll()	112
+../Speeduino/init.cpp:1260:6:void setPinMapping(byte)	100
+../Speeduino/init.cpp:3061:6:void initialiseTriggers()	69
+../Speeduino/init.cpp:3630:20:bool isAnyFuelScheduleRunning()	5
+../Speeduino/init.cpp:3650:20:bool isAnyIgnScheduleRunning()	3
+../Speeduino/init.cpp:3679:6:void changeHalfToFullSync()	17
+../Speeduino/init.cpp:3779:6:void changeFullToHalfSync()	12

@@ -1,0 +1,2 @@
+../Speeduino/port_entry.cpp:18:6:void speeduino_setup()	8	static
+../Speeduino/port_entry.cpp:22:6:void speeduino_loop()	8	static

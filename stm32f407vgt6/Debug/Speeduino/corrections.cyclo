@@ -1,0 +1,40 @@
+../Speeduino/table3d.h:104:1:table3d_value_t get3DTableValue(table3d16RpmLoad*, table3d_axis_t, table3d_axis_t)	1
+../Speeduino/maths.h:109:24:uint16_t div100(uint16_t)	1
+../Speeduino/maths.h:130:24:uint32_t div100(uint32_t)	1
+../Speeduino/maths.h:180:24:uint32_t percentage(uint8_t, uint32_t)	1
+../Speeduino/maths.h:240:24:uint16_t udiv_32_16(uint32_t, uint16_t)	1
+../Speeduino/corrections.cpp:58:6:void initialiseCorrections()	1
+../Speeduino/corrections.cpp:85:10:uint16_t correctionsFuel()	21
+../Speeduino/corrections.cpp:150:6:byte correctionWUE()	2
+../Speeduino/corrections.cpp:173:10:uint16_t correctionCranking()	5
+../Speeduino/corrections.cpp:204:6:byte correctionASE()	11
+../Speeduino/corrections.cpp:262:10:uint16_t correctionAccel()	30
+../Speeduino/corrections.cpp:461:6:byte correctionFloodClear()	3
+../Speeduino/corrections.cpp:479:6:byte correctionBatVoltage()	1
+../Speeduino/corrections.cpp:489:6:byte correctionIATDensity()	1
+../Speeduino/corrections.cpp:500:6:byte correctionBaro()	1
+../Speeduino/corrections.cpp:511:6:byte correctionLaunch()	3
+../Speeduino/corrections.cpp:521:6:byte correctionDFCOfuel()	6
+../Speeduino/corrections.cpp:543:6:bool correctionDFCO()	11
+../Speeduino/corrections.cpp:572:6:byte correctionFlex()	2
+../Speeduino/corrections.cpp:586:6:byte correctionFuelTemp()	2
+../Speeduino/corrections.cpp:600:9:uint8_t calculateAfrTarget(table3d16RpmLoad&, const statuses&, const config2&, const config6&)	4
+../Speeduino/corrections.cpp:630:6:byte correctionAFRClosedLoop()	24
+../Speeduino/corrections.cpp:703:8:int8_t correctionsIgn(int8_t)	1
+../Speeduino/corrections.cpp:728:8:int8_t correctionFixedTiming(int8_t)	2
+../Speeduino/corrections.cpp:737:8:int8_t correctionCrankingFixedTiming(int8_t)	3
+../Speeduino/corrections.cpp:748:8:int8_t correctionFlexTiming(int8_t)	2
+../Speeduino/corrections.cpp:760:8:int8_t correctionWMITiming(int8_t)	9
+../Speeduino/corrections.cpp:773:8:int8_t correctionIATretard(int8_t)	1
+../Speeduino/corrections.cpp:781:8:int8_t correctionCLTadvance(int8_t)	1
+../Speeduino/corrections.cpp:792:8:int8_t correctionIdleAdvance(int8_t)	24
+../Speeduino/corrections.cpp:837:8:int8_t correctionSoftRevLimit(int8_t)	9
+../Speeduino/corrections.cpp:862:8:int8_t correctionNitrous(int8_t)	6
+../Speeduino/corrections.cpp:883:8:int8_t correctionSoftLaunch(int8_t)	9
+../Speeduino/corrections.cpp:908:8:int8_t correctionSoftFlatShift(int8_t)	5
+../Speeduino/corrections.cpp:923:9:uint8_t _calculateKnockRecovery(uint8_t)	4
+../Speeduino/corrections.cpp:959:8:int8_t correctionKnockTiming(int8_t)	13
+../Speeduino/corrections.cpp:1051:8:int8_t correctionDFCOignition(int8_t)	5
+../Speeduino/corrections.cpp:1068:10:uint16_t correctionsDwell(uint16_t)	13
+../Speeduino/corrections.cpp:1113:1:void __static_initialization_and_destruction_0()	1
+../Speeduino/corrections.cpp:1113:1:cpp)	1

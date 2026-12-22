@@ -1,0 +1,70 @@
+../Speeduino/compat/SimplyAtomic.h:15:10:AtomicGuard::AtomicGuard()	24	static,ignoring_inline_asm
+../Speeduino/compat/SimplyAtomic.h:16:10:AtomicGuard::~AtomicGuard()	24	static,ignoring_inline_asm
+../Speeduino/globals.h:700:20:bool HasAnySyncUnsafe(const statuses&)	16	static
+../Speeduino/maths.h:240:24:uint16_t udiv_32_16(uint32_t, uint16_t)	16	static
+../Speeduino/maths.h:339:24:uint16_t LOW_PASS_FILTER(uint16_t, uint8_t, uint16_t)	16	static
+../Speeduino/maths.h:344:23:int16_t LOW_PASS_FILTER(int16_t, uint8_t, int16_t)	16	static
+../Speeduino/sensors.cpp:57:32:int16_t fastMap10Bit(uint16_t, int16_t, int16_t)	24	static
+../Speeduino/sensors.cpp:65:24:uint16_t readAnalogPin(uint8_t)	24	static
+../Speeduino/sensors.cpp:123:24:uint16_t readAnalogSensor(uint8_t)	16	static
+../Speeduino/sensors.cpp:126:24:uint16_t readMAPSensor(uint8_t)	16	static
+../Speeduino/sensors.cpp:133:6:void initialiseADC()	16	static
+../Speeduino/sensors.cpp:250:29:bool instanteneousMAPReading()	4	static
+../Speeduino/sensors.cpp:256:20:bool cycleAverageMAPReadingAccumulate(map_cycle_average_t&, const map_adc_readings_t&)	16	static
+../Speeduino/sensors.cpp:265:20:void reset(const statuses&, map_cycle_average_t&, const map_adc_readings_t&)	24	static
+../Speeduino/sensors.cpp:273:20:bool cycleAverageEndCycle(const statuses&, map_cycle_average_t&, map_adc_readings_t&)	32	static
+../Speeduino/sensors.cpp:295:20:bool isCycleCurrent(const statuses&, uint32_t)	32	static
+../Speeduino/sensors.cpp:302:20:bool isCycleCurrent(const statuses&, const map_cycle_average_t&)	16	static
+../Speeduino/sensors.cpp:306:29:bool canUseCycleAverage(const statuses&, const config2&)	32	static
+../Speeduino/sensors.cpp:313:29:bool cycleAverageMAPReading(const statuses&, const config2&, map_cycle_average_t&, map_adc_readings_t&)	24	static
+../Speeduino/sensors.cpp:329:20:bool cycleMinimumAccumulate(map_cycle_min_t&, const map_adc_readings_t&)	16	static
+../Speeduino/sensors.cpp:337:20:void reset(const statuses&, map_cycle_min_t&, const map_adc_readings_t&)	24	static
+../Speeduino/sensors.cpp:342:20:bool cycleMinimumEndCycle(const statuses&, map_cycle_min_t&, map_adc_readings_t&)	32	static
+../Speeduino/sensors.cpp:354:20:bool isCycleCurrent(const statuses&, const map_cycle_min_t&)	16	static
+../Speeduino/sensors.cpp:358:29:bool cycleMinimumMAPReading(const statuses&, const config2&, map_cycle_min_t&, map_adc_readings_t&)	24	static
+../Speeduino/sensors.cpp:373:20:bool eventAverageAccumulate(map_event_average_t&, const map_adc_readings_t&)	16	static
+../Speeduino/sensors.cpp:381:20:bool isIgnitionEventValid(const map_event_average_t&)	32	static
+../Speeduino/sensors.cpp:388:20:void reset(map_event_average_t&, const map_adc_readings_t&)	16	static
+../Speeduino/sensors.cpp:396:20:bool eventAverageEndEvent(map_event_average_t&, map_adc_readings_t&)	24	static
+../Speeduino/sensors.cpp:412:20:bool isIgnitionEventCurrent(const map_event_average_t&)	32	static
+../Speeduino/sensors.cpp:420:29:bool canUseEventAverage(const statuses&, const config2&)	32	static
+../Speeduino/sensors.cpp:427:29:bool eventAverageMAPReading(const statuses&, const config2&, map_event_average_t&, map_adc_readings_t&)	24	static
+../Speeduino/sensors.cpp:443:20:bool isValidMapSensorReading(uint16_t)	16	static
+../Speeduino/sensors.cpp:447:33:uint16_t validateFilterMapSensorReading(uint16_t, uint8_t, uint16_t)	16	static
+../Speeduino/sensors.cpp:455:24:uint16_t readFilteredMapADC(uint8_t, uint8_t, uint16_t)	16	static
+../Speeduino/sensors.cpp:459:34:map_adc_readings_t readMapSensors(const map_adc_readings_t&, const config4&, bool)	32	static
+../Speeduino/sensors.cpp:466:20:void storeLastMAPReadings(map_last_read_t&, uint16_t)	24	static
+../Speeduino/sensors.cpp:476:24:uint16_t mapADCToMAP(uint16_t, int8_t, uint16_t)	24	static
+../Speeduino/sensors.cpp:482:20:void setMAPValuesFromReadings(const map_adc_readings_t&, const config2&, bool, statuses&)	24	static
+../Speeduino/sensors.cpp:495:6:void readMAP()	24	static
+../Speeduino/sensors.cpp:533:9:int16_t getMAPDelta()	4	static
+../Speeduino/sensors.cpp:538:10:uint32_t getMAPDeltaTime()	4	static
+../Speeduino/sensors.cpp:544:6:void readTPS(bool)	24	static
+../Speeduino/sensors.cpp:583:6:void readCLT(bool)	24	static
+../Speeduino/sensors.cpp:593:6:void readIAT()	8	static
+../Speeduino/sensors.cpp:606:20:bool isValidBaro(uint8_t)	16	static
+../Speeduino/sensors.cpp:614:20:void setBaroFromSensorReading(uint16_t)	24	static
+../Speeduino/sensors.cpp:622:20:void setBaroFromMAP()	16	static
+../Speeduino/sensors.cpp:632:6:void readBaro()	8	static
+../Speeduino/sensors.cpp:646:6:void initialiseMAPBaro()	16	static
+../Speeduino/sensors.cpp:668:6:void resetMAPcycleAndEvent()	8	static
+../Speeduino/sensors.cpp:677:6:void readO2()	8	static
+../Speeduino/sensors.cpp:693:6:void readO2_2()	8	static
+../Speeduino/sensors.cpp:701:6:void readBat()	16	static
+../Speeduino/sensors.cpp:739:10:uint32_t vssGetPulseGap(uint8_t)	24	static,ignoring_inline_asm
+../Speeduino/sensors.cpp:754:10:uint16_t getSpeed()	32	static,ignoring_inline_asm
+../Speeduino/sensors.cpp:801:6:byte getGear()	16	static
+../Speeduino/sensors.cpp:825:6:byte getFuelPressure()	16	static
+../Speeduino/sensors.cpp:840:6:byte getOilPressure()	16	static
+../Speeduino/sensors.cpp:857:9:uint8_t getAnalogKnock()	16	static
+../Speeduino/sensors.cpp:873:6:void flexPulse()	24	static
+../Speeduino/sensors.cpp:891:6:void knockPulse()	4	static
+../Speeduino/sensors.cpp:904:6:void vssPulse()	16	static
+../Speeduino/sensors.cpp:914:10:uint16_t readAuxanalog(uint8_t)	16	static
+../Speeduino/sensors.cpp:919:10:uint16_t readAuxdigital(uint8_t)	24	static
+../Speeduino/maths.h:316:17:T LOW_PASS_FILTER_8BIT(T, uint8_t, T) [with T = short unsigned int; TPrime = long unsigned int]	32	static
+../Speeduino/maths.h:316:17:T LOW_PASS_FILTER_8BIT(T, uint8_t, T) [with T = short int; TPrime = long int]	32	static
+../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 10]	16	static
+../Speeduino/maths.h:309:20:constexpr const T& clamp(const T&, const T&, const T&) [with T = unsigned char]	24	static
+../Speeduino/maths.h:309:20:constexpr const T& clamp(const T&, const T&, const T&) [with T = short int]	24	static
+../Speeduino/maths.h:309:20:constexpr const T& clamp(const T&, const T&, const T&) [with T = long unsigned int]	24	static

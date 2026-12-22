@@ -1,0 +1,16 @@
+../Speeduino/board_f407_speeduino.h:195:20:void IDLE_TIMER_ENABLE()	4	static
+../Speeduino/board_f407_speeduino.h:196:20:void IDLE_TIMER_DISABLE()	4	static
+../Speeduino/maths.h:130:24:uint32_t div100(uint32_t)	16	static
+../Speeduino/maths.h:180:24:uint32_t percentage(uint8_t, uint32_t)	16	static
+../Speeduino/maths.h:240:24:uint16_t udiv_32_16(uint32_t, uint16_t)	16	static
+../Speeduino/idle.cpp:60:20:void enableIdle()	8	static
+../Speeduino/idle.cpp:72:6:void initialiseIdle(bool)	32	static
+../Speeduino/idle.cpp:276:6:void initialiseIdleUpOutput()	8	static
+../Speeduino/idle.cpp:294:20:byte checkForStepping()	16	static
+../Speeduino/idle.cpp:349:20:void doStep()	16	static
+../Speeduino/idle.cpp:386:20:byte isStepperHomed()	16	static
+../Speeduino/idle.cpp:403:6:void idleControl()	40	static
+../Speeduino/idle.cpp:793:6:void disableIdle()	8	static
+../Speeduino/idle.cpp:838:6:void idleInterrupt()	4	static
+../Speeduino/idle.cpp:896:1:void __static_initialization_and_destruction_0()	24	static
+../Speeduino/idle.cpp:896:1:cpp)	8	static

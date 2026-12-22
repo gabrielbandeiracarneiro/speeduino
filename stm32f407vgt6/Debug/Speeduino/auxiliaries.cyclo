@@ -1,0 +1,23 @@
+../Speeduino/compat/SimplyAtomic.h:15:10:AtomicGuard::AtomicGuard()	1
+../Speeduino/compat/SimplyAtomic.h:16:10:AtomicGuard::~AtomicGuard()	1
+../Speeduino/table3d.h:104:1:table3d_value_t get3DTableValue(table3d8RpmLoad*, table3d_axis_t, table3d_axis_t)	1
+../Speeduino/maths.h:193:24:uint16_t halfPercentage(uint8_t, uint16_t)	1
+../Speeduino/auxiliaries.cpp:88:6:void initialiseAirCon()	8
+../Speeduino/auxiliaries.cpp:137:6:void airConControl()	17
+../Speeduino/auxiliaries.cpp:213:6:bool READ_AIRCON_REQUEST()	4
+../Speeduino/auxiliaries.cpp:227:20:void checkAirConCoolantLockout()	3
+../Speeduino/auxiliaries.cpp:250:20:void checkAirConTPSLockout()	5
+../Speeduino/auxiliaries.cpp:280:20:void checkAirConRPMLockout()	6
+../Speeduino/auxiliaries.cpp:315:6:void initialiseFan()	2
+../Speeduino/auxiliaries.cpp:335:6:void fanControl()	27
+../Speeduino/auxiliaries.cpp:448:6:void initialiseAuxPWM()	11
+../Speeduino/auxiliaries.cpp:542:6:void boostByGear()	43
+../Speeduino/auxiliaries.cpp:682:6:void boostControl()	23
+../Speeduino/auxiliaries.cpp:779:6:void vvtControl()	45
+../Speeduino/auxiliaries.cpp:975:6:void nitrousControl()	15
+../Speeduino/auxiliaries.cpp:1032:6:void wmiControl()	17
+../Speeduino/auxiliaries.cpp:1104:6:void boostDisable()	1
+../Speeduino/auxiliaries.cpp:1116:8:void boostInterrupt()	2
+../Speeduino/auxiliaries.cpp:1146:8:void vvtInterrupt()	26
+../Speeduino/auxiliaries.cpp:1259:1:void __static_initialization_and_destruction_0()	1
+../Speeduino/auxiliaries.cpp:1259:1:cpp)	1

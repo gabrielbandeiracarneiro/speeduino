@@ -1,0 +1,5 @@
+../Speeduino/table3d.h:104:1:table3d_value_t get3DTableValue(table3d16RpmLoad*, table3d_axis_t, table3d_axis_t)	40	static
+../Speeduino/secondaryTables.cpp:5:6:void calculateSecondaryFuel()	16	static
+../Speeduino/secondaryTables.cpp:79:6:void calculateSecondarySpark()	16	static
+../Speeduino/secondaryTables.cpp:168:6:byte getVE2()	16	static
+../Speeduino/secondaryTables.cpp:197:6:byte getAdvance2()	16	static

@@ -1,0 +1,27 @@
+../Speeduino/compat/stm32_core.h:285:3:SPISettings::SPISettings(uint32_t, uint8_t, uint8_t)	1
+../Speeduino/compat/stm32_core.h:299:3:SPIClass::SPIClass(uint32_t, uint32_t, uint32_t)	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.h:90:15:virtual void winbondFlashSPI::select()	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.h:94:18:virtual uint8_t winbondFlashSPI::transfer(uint8_t)	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.h:99:15:virtual void winbondFlashSPI::deselect()	1
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:31:1:FLASH_EEPROM_BaseClass::FLASH_EEPROM_BaseClass(EEPROM_Emulation_Config)	1
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:57:8:int8_t FLASH_EEPROM_BaseClass::initialize(bool)	4
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:79:6:byte FLASH_EEPROM_BaseClass::read(uint16_t)	5
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:123:8:int8_t FLASH_EEPROM_BaseClass::write(uint16_t, byte)	6
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:191:8:int8_t FLASH_EEPROM_BaseClass::update(uint16_t, uint8_t)	1
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:195:9:int16_t FLASH_EEPROM_BaseClass::clear()	2
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:204:10:uint16_t FLASH_EEPROM_BaseClass::length()	1
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:207:6:bool FLASH_EEPROM_BaseClass::checkForMagicNumbers()	3
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:216:8:int8_t FLASH_EEPROM_BaseClass::writeMagicNumbers(uint32_t)	1
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:225:10:uint16_t FLASH_EEPROM_BaseClass::count(byte*, uint32_t)	5
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:245:8:virtual int8_t FLASH_EEPROM_BaseClass::readFlashBytes(uint32_t, byte*, uint32_t)	1
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:246:8:virtual int8_t FLASH_EEPROM_BaseClass::writeFlashBytes(uint32_t, byte*, uint32_t)	1
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:247:8:virtual int8_t FLASH_EEPROM_BaseClass::eraseFlashSector(uint32_t, uint32_t)	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.h:28:7:winbondFlashClass::winbondFlashClass()	1
+../Speeduino/src/SPIAsEEPROM/winbondflash.h:86:7:winbondFlashSPI::winbondFlashSPI()	1
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.h:141:3:Flash_SPI_Config::Flash_SPI_Config()	1
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:252:1:SPI_EEPROM_Class::SPI_EEPROM_Class(EEPROM_Emulation_Config, Flash_SPI_Config)	1
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:257:6:byte SPI_EEPROM_Class::read(uint16_t)	2
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:268:8:int8_t SPI_EEPROM_Class::begin(SPIClass&, uint8_t)	1
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:275:8:virtual int8_t SPI_EEPROM_Class::readFlashBytes(uint32_t, byte*, uint32_t)	2
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:280:8:virtual int8_t SPI_EEPROM_Class::writeFlashBytes(uint32_t, byte*, uint32_t)	2
+../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.cpp:287:8:virtual int8_t SPI_EEPROM_Class::eraseFlashSector(uint32_t, uint32_t)	2

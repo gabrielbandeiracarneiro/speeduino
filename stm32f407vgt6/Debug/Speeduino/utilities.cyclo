@@ -1,0 +1,6 @@
+../Speeduino/utilities.cpp:34:6:byte pinTranslate(byte)	2
+../Speeduino/utilities.cpp:44:6:byte pinTranslateAnalog(byte)	17
+../Speeduino/utilities.cpp:96:6:void setResetControlPinState()	5
+../Speeduino/utilities.cpp:126:6:void initialiseProgrammableIO()	7
+../Speeduino/utilities.cpp:157:6:void checkProgrammableIO()	61
+../Speeduino/utilities.cpp:264:9:int16_t ProgrammableIOGetData(uint16_t)	7

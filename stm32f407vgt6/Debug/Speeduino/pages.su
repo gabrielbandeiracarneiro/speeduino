@@ -1,0 +1,101 @@
+../Speeduino/table3d_interpolate.h:36:20:void invalidate_cache(table3DGetValueCache*)	16	static
+../Speeduino/table3d_axes.h:32:5:table_axis_iterator::table_axis_iterator(table3d_axis_t*, const table3d_axis_t*, axis_domain)	24	static
+../Speeduino/table3d_axes.h:45:26:table_axis_iterator& table_axis_iterator::advance(int8_t)	16	static
+../Speeduino/table3d_axes.h:64:21:table3d_axis_t& table_axis_iterator::operator*()	16	static
+../Speeduino/table3d_axes.h:111:1:table_axis_iterator table3d6Rpm_axis::begin()	16	static
+../Speeduino/table3d_axes.h:112:1:table_axis_iterator table3d6Load_axis::begin()	16	static
+../Speeduino/table3d_axes.h:113:1:table_axis_iterator table3d4Rpm_axis::begin()	16	static
+../Speeduino/table3d_axes.h:114:1:table_axis_iterator table3d4Load_axis::begin()	16	static
+../Speeduino/table3d_axes.h:115:1:table_axis_iterator table3d8Rpm_axis::begin()	16	static
+../Speeduino/table3d_axes.h:116:1:table_axis_iterator table3d8Load_axis::begin()	16	static
+../Speeduino/table3d_axes.h:117:1:table_axis_iterator table3d8Tps_axis::begin()	16	static
+../Speeduino/table3d_axes.h:118:1:table_axis_iterator table3d16Rpm_axis::begin()	16	static
+../Speeduino/table3d_axes.h:119:1:table_axis_iterator table3d16Load_axis::begin()	16	static
+../Speeduino/table3d_values.h:200:1:table3d_value_t& table3d6RpmLoad_values::value_at(table3d_dim_t)	24	static
+../Speeduino/table3d_values.h:200:1:table3d_value_t& table3d4RpmLoad_values::value_at(table3d_dim_t)	24	static
+../Speeduino/table3d_values.h:200:1:table3d_value_t& table3d8RpmLoad_values::value_at(table3d_dim_t)	24	static
+../Speeduino/table3d_values.h:200:1:table3d_value_t& table3d8RpmTps_values::value_at(table3d_dim_t)	24	static
+../Speeduino/table3d_values.h:200:1:table3d_value_t& table3d16RpmLoad_values::value_at(table3d_dim_t)	24	static
+../Speeduino/pages.cpp:151:14:byte& get_raw_location(page_iterator_t&, uint16_t)	16	static
+../Speeduino/pages.cpp:156:13:byte get_table_value(page_iterator_t&, uint16_t)	56	static
+../Speeduino/pages.cpp:164:13:byte get_value(page_iterator_t&, uint16_t)	16	static
+../Speeduino/pages.cpp:177:13:void set_table_value(page_iterator_t&, uint16_t, byte)	56	static
+../Speeduino/pages.cpp:185:13:void set_value(page_iterator_t&, byte, uint16_t)	16	static
+../Speeduino/pages.cpp:228:30:const page_iterator_t create_end_iterator(uint8_t, uint16_t)	16	static
+../Speeduino/pages.cpp:247:30:const page_iterator_t create_table_iterator(void*, table_type_t, uint8_t, uint16_t, uint16_t)	24	static
+../Speeduino/pages.cpp:271:30:const page_iterator_t create_raw_iterator(void*, uint8_t, uint16_t, uint16_t)	24	static
+../Speeduino/pages.cpp:34:34:constexpr uint16_t get_table_value_end() [with table_t = table3d16RpmLoad]	4	static
+../Speeduino/pages.cpp:39:34:constexpr uint16_t get_table_axisx_end() [with table_t = table3d16RpmLoad]	8	static
+../Speeduino/pages.cpp:44:34:constexpr uint16_t get_table_axisy_end(const table_t*) [with table_t = table3d16RpmLoad]	16	static
+../Speeduino/pages.cpp:34:34:constexpr uint16_t get_table_value_end() [with table_t = table3d8RpmLoad]	4	static
+../Speeduino/pages.cpp:39:34:constexpr uint16_t get_table_axisx_end() [with table_t = table3d8RpmLoad]	8	static
+../Speeduino/pages.cpp:44:34:constexpr uint16_t get_table_axisy_end(const table_t*) [with table_t = table3d8RpmLoad]	16	static
+../Speeduino/pages.cpp:34:34:constexpr uint16_t get_table_value_end() [with table_t = table3d6RpmLoad]	4	static
+../Speeduino/pages.cpp:39:34:constexpr uint16_t get_table_axisx_end() [with table_t = table3d6RpmLoad]	8	static
+../Speeduino/pages.cpp:44:34:constexpr uint16_t get_table_axisy_end(const table_t*) [with table_t = table3d6RpmLoad]	16	static
+../Speeduino/pages.cpp:34:34:constexpr uint16_t get_table_value_end() [with table_t = table3d4RpmLoad]	4	static
+../Speeduino/pages.cpp:39:34:constexpr uint16_t get_table_axisx_end() [with table_t = table3d4RpmLoad]	8	static
+../Speeduino/pages.cpp:44:34:constexpr uint16_t get_table_axisy_end(const table_t*) [with table_t = table3d4RpmLoad]	16	static
+../Speeduino/pages.cpp:419:9:uint8_t getPageCount()	4	static
+../Speeduino/pages.cpp:424:10:uint16_t getPageSize(byte)	16	static
+../Speeduino/pages.cpp:429:6:void setPageValue(byte, uint16_t, byte)	96	static
+../Speeduino/pages.cpp:436:6:byte getPageValue(byte, uint16_t)	96	static
+../Speeduino/pages.cpp:445:17:page_iterator_t page_begin(byte)	88	static
+../Speeduino/pages.cpp:450:17:page_iterator_t advance(const page_iterator_t&)	88	static
+../Speeduino/pages.cpp:458:22:table_value_iterator rows_begin(const page_iterator_t&)	16	static
+../Speeduino/pages.cpp:466:21:table_axis_iterator x_begin(const page_iterator_t&)	16	static
+../Speeduino/pages.cpp:474:21:table_axis_iterator x_rbegin(const page_iterator_t&)	16	static
+../Speeduino/pages.cpp:482:21:table_axis_iterator y_begin(const page_iterator_t&)	16	static
+../Speeduino/pages.cpp:69:3:offset_to_table<table_t>::offset_to_table(table_t*, uint16_t) [with table_t = table3d6RpmLoad]	24	static
+../Speeduino/pages.cpp:76:15:byte offset_to_table<table_t>::operator*() const [with table_t = table3d6RpmLoad]	40	static
+../Speeduino/pages.cpp:69:3:offset_to_table<table_t>::offset_to_table(table_t*, uint16_t) [with table_t = table3d4RpmLoad]	24	static
+../Speeduino/pages.cpp:76:15:byte offset_to_table<table_t>::operator*() const [with table_t = table3d4RpmLoad]	40	static
+../Speeduino/pages.cpp:69:3:offset_to_table<table_t>::offset_to_table(table_t*, uint16_t) [with table_t = table3d8RpmLoad]	24	static
+../Speeduino/pages.cpp:76:15:byte offset_to_table<table_t>::operator*() const [with table_t = table3d8RpmLoad]	40	static
+../Speeduino/pages.cpp:69:3:offset_to_table<table_t>::offset_to_table(table_t*, uint16_t) [with table_t = table3d8RpmTps]	24	static
+../Speeduino/pages.cpp:76:15:byte offset_to_table<table_t>::operator*() const [with table_t = table3d8RpmTps]	40	static
+../Speeduino/pages.cpp:69:3:offset_to_table<table_t>::offset_to_table(table_t*, uint16_t) [with table_t = table3d16RpmLoad]	24	static
+../Speeduino/pages.cpp:76:15:byte offset_to_table<table_t>::operator*() const [with table_t = table3d16RpmLoad]	40	static
+../Speeduino/pages.cpp:91:27:offset_to_table<table_t>& offset_to_table<table_t>::operator=(byte) [with table_t = table3d6RpmLoad]	40	static
+../Speeduino/pages.cpp:91:27:offset_to_table<table_t>& offset_to_table<table_t>::operator=(byte) [with table_t = table3d4RpmLoad]	40	static
+../Speeduino/pages.cpp:91:27:offset_to_table<table_t>& offset_to_table<table_t>::operator=(byte) [with table_t = table3d8RpmLoad]	40	static
+../Speeduino/pages.cpp:91:27:offset_to_table<table_t>& offset_to_table<table_t>::operator=(byte) [with table_t = table3d8RpmTps]	40	static
+../Speeduino/pages.cpp:91:27:offset_to_table<table_t>& offset_to_table<table_t>::operator=(byte) [with table_t = table3d16RpmLoad]	40	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 0; short unsigned int min = 0]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 2; short unsigned int min = 288]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 3; short unsigned int min = 288]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 5; short unsigned int min = 288]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 7; short unsigned int min = 240]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 8; short unsigned int min = 384]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 11; short unsigned int min = 288]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 12; short unsigned int min = 184]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 14; short unsigned int min = 288]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 1; short unsigned int min = 128]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 4; short unsigned int min = 128]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 6; short unsigned int min = 128]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 9; short unsigned int min = 192]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 10; short unsigned int min = 192]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 13; short unsigned int min = 128]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 15; short unsigned int min = 256]	4	static
+../Speeduino/pages.cpp:132:25:offset_to_table<table_t>::table_location offset_to_table<table_t>::get_table_location() const [with table_t = table3d6RpmLoad]	24	static
+../Speeduino/pages.cpp:113:16:byte& offset_to_table<table_t>::get_value_value() const [with table_t = table3d6RpmLoad]	16	static
+../Speeduino/pages.cpp:118:26:table3d_axis_t& offset_to_table<table_t>::get_xaxis_value() const [with table_t = table3d6RpmLoad]	40	static
+../Speeduino/pages.cpp:123:26:table3d_axis_t& offset_to_table<table_t>::get_yaxis_value() const [with table_t = table3d6RpmLoad]	40	static
+../Speeduino/pages.cpp:132:25:offset_to_table<table_t>::table_location offset_to_table<table_t>::get_table_location() const [with table_t = table3d4RpmLoad]	24	static
+../Speeduino/pages.cpp:113:16:byte& offset_to_table<table_t>::get_value_value() const [with table_t = table3d4RpmLoad]	16	static
+../Speeduino/pages.cpp:118:26:table3d_axis_t& offset_to_table<table_t>::get_xaxis_value() const [with table_t = table3d4RpmLoad]	40	static
+../Speeduino/pages.cpp:123:26:table3d_axis_t& offset_to_table<table_t>::get_yaxis_value() const [with table_t = table3d4RpmLoad]	40	static
+../Speeduino/pages.cpp:132:25:offset_to_table<table_t>::table_location offset_to_table<table_t>::get_table_location() const [with table_t = table3d8RpmLoad]	24	static
+../Speeduino/pages.cpp:113:16:byte& offset_to_table<table_t>::get_value_value() const [with table_t = table3d8RpmLoad]	16	static
+../Speeduino/pages.cpp:118:26:table3d_axis_t& offset_to_table<table_t>::get_xaxis_value() const [with table_t = table3d8RpmLoad]	40	static
+../Speeduino/pages.cpp:123:26:table3d_axis_t& offset_to_table<table_t>::get_yaxis_value() const [with table_t = table3d8RpmLoad]	40	static
+../Speeduino/pages.cpp:132:25:offset_to_table<table_t>::table_location offset_to_table<table_t>::get_table_location() const [with table_t = table3d8RpmTps]	24	static
+../Speeduino/pages.cpp:113:16:byte& offset_to_table<table_t>::get_value_value() const [with table_t = table3d8RpmTps]	16	static
+../Speeduino/pages.cpp:118:26:table3d_axis_t& offset_to_table<table_t>::get_xaxis_value() const [with table_t = table3d8RpmTps]	40	static
+../Speeduino/pages.cpp:123:26:table3d_axis_t& offset_to_table<table_t>::get_yaxis_value() const [with table_t = table3d8RpmTps]	40	static
+../Speeduino/pages.cpp:132:25:offset_to_table<table_t>::table_location offset_to_table<table_t>::get_table_location() const [with table_t = table3d16RpmLoad]	24	static
+../Speeduino/pages.cpp:113:16:byte& offset_to_table<table_t>::get_value_value() const [with table_t = table3d16RpmLoad]	16	static
+../Speeduino/pages.cpp:118:26:table3d_axis_t& offset_to_table<table_t>::get_xaxis_value() const [with table_t = table3d16RpmLoad]	40	static
+../Speeduino/pages.cpp:123:26:table3d_axis_t& offset_to_table<table_t>::get_yaxis_value() const [with table_t = table3d16RpmLoad]	40	static
+../Speeduino/pages.cpp:34:34:constexpr uint16_t get_table_value_end() [with table_t = table3d8RpmTps]	4	static
+../Speeduino/pages.cpp:39:34:constexpr uint16_t get_table_axisx_end() [with table_t = table3d8RpmTps]	8	static

@@ -1,0 +1,34 @@
+../Speeduino/src/PID_v1/PID_v1.cpp:20:1:PID::PID(long int*, long int*, long int*, byte, byte, byte, byte)	24	static
+../Speeduino/src/PID_v1/PID_v1.cpp:47:6:bool PID::Compute()	40	static
+../Speeduino/src/PID_v1/PID_v1.cpp:83:6:void PID::SetTunings(byte, byte, byte)	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:109:6:void PID::SetSampleTime(int)	24	static
+../Speeduino/src/PID_v1/PID_v1.cpp:129:6:void PID::SetOutputLimits(long int, long int)	24	static
+../Speeduino/src/PID_v1/PID_v1.cpp:150:6:void PID::SetMode(int)	24	static
+../Speeduino/src/PID_v1/PID_v1.cpp:164:6:void PID::Initialize()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:178:6:void PID::SetControllerDirection(byte)	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:194:9:int16_t PID::GetKp()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:195:9:int16_t PID::GetKi()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:196:9:int16_t PID::GetKd()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:197:5:int PID::GetMode()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:198:5:int PID::GetDirection()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:212:1:integerPID::integerPID(long int*, long int*, long int*, int16_t, int16_t, int16_t, byte)	32	static
+../Speeduino/src/PID_v1/PID_v1.cpp:238:6:bool integerPID::Compute(bool, long int)	48	static
+../Speeduino/src/PID_v1/PID_v1.cpp:294:6:bool integerPID::ComputeVVT(uint32_t)	48	static
+../Speeduino/src/PID_v1/PID_v1.cpp:329:6:bool integerPID::Compute2(int, int, bool)	64	static
+../Speeduino/src/PID_v1/PID_v1.cpp:398:6:void integerPID::SetTunings(int16_t, int16_t, int16_t, byte)	32	static
+../Speeduino/src/PID_v1/PID_v1.cpp:435:6:void integerPID::SetSampleTime(uint16_t)	24	static
+../Speeduino/src/PID_v1/PID_v1.cpp:454:6:void integerPID::SetOutputLimits(long int, long int)	24	static
+../Speeduino/src/PID_v1/PID_v1.cpp:475:6:void integerPID::SetMode(int)	24	static
+../Speeduino/src/PID_v1/PID_v1.cpp:489:6:void integerPID::Initialize()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:504:6:void integerPID::SetControllerDirection(byte)	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:520:5:int integerPID::GetMode()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:521:5:int integerPID::GetDirection()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:522:6:void integerPID::ResetIntegeral()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:530:1:integerPID_ideal::integerPID_ideal(long int*, uint16_t*, uint16_t*, uint16_t*, byte*, byte, byte, byte, byte)	24	static
+../Speeduino/src/PID_v1/PID_v1.cpp:555:6:bool integerPID_ideal::Compute()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:567:6:bool integerPID_ideal::Compute(uint16_t)	48	static
+../Speeduino/src/PID_v1/PID_v1.cpp:635:6:void integerPID_ideal::SetTunings(byte, byte, byte)	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:660:6:void integerPID_ideal::SetOutputLimits(long int, long int)	24	static
+../Speeduino/src/PID_v1/PID_v1.cpp:673:6:void integerPID_ideal::Initialize()	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:686:6:void integerPID_ideal::SetControllerDirection(byte)	16	static
+../Speeduino/src/PID_v1/PID_v1.cpp:702:5:int integerPID_ideal::GetDirection()	16	static

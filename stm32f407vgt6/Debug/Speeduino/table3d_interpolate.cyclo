@@ -1,0 +1,8 @@
+../Speeduino/maths.h:240:24:uint16_t udiv_32_16(uint32_t, uint16_t)	1
+../Speeduino/table3d_interpolate.cpp:7:20:bool is_in_bin(const table3d_axis_t&, const table3d_axis_t&, const table3d_axis_t&)	3
+../Speeduino/table3d_interpolate.cpp:15:29:table3d_dim_t find_bin_max(table3d_axis_t&, const table3d_axis_t*, table3d_dim_t, table3d_dim_t, table3d_dim_t)	13
+../Speeduino/table3d_interpolate.cpp:82:15:table3d_dim_t find_xbin(table3d_axis_t&, const table3d_axis_t*, table3d_dim_t, table3d_dim_t)	1
+../Speeduino/table3d_interpolate.cpp:87:15:table3d_dim_t find_ybin(table3d_axis_t&, const table3d_axis_t*, table3d_dim_t, table3d_dim_t)	1
+../Speeduino/table3d_interpolate.cpp:106:23:QU1X8_t mulQU1X8(QU1X8_t, QU1X8_t)	3
+../Speeduino/table3d_interpolate.cpp:129:23:QU1X8_t compute_bin_position(table3d_axis_t, const table3d_dim_t&, const table3d_axis_t*)	3
+../Speeduino/table3d_interpolate.cpp:152:42:table3d_value_t get3DTableValue(table3DGetValueCache*, table3d_dim_t, const table3d_value_t*, const table3d_axis_t*, const table3d_axis_t*, table3d_axis_t, table3d_axis_t)	6

@@ -1,0 +1,11 @@
+../Speeduino/table2d.cpp:16:13:void construct2dTable(table2D&, uint8_t, uint8_t, uint8_t, void*, void*)	1
+../Speeduino/table2d.cpp:27:6:void construct2dTable(table2D&, uint8_t, uint8_t*, uint8_t*)	1
+../Speeduino/table2d.cpp:30:6:void construct2dTable(table2D&, uint8_t, uint8_t*, int8_t*)	1
+../Speeduino/table2d.cpp:33:6:void construct2dTable(table2D&, uint8_t, uint16_t*, uint16_t*)	1
+../Speeduino/table2d.cpp:36:6:void construct2dTable(table2D&, uint8_t, uint8_t*, uint16_t*)	1
+../Speeduino/table2d.cpp:39:6:void construct2dTable(table2D&, uint8_t, uint16_t*, uint8_t*)	1
+../Speeduino/table2d.cpp:42:6:void construct2dTable(table2D&, uint8_t, int16_t*, uint8_t*)	1
+../Speeduino/table2d.cpp:46:23:uint8_t getCacheTime()	1
+../Speeduino/table2d.cpp:61:5:int table2D_getValue(table2D*, int)	12
+../Speeduino/table2d.cpp:162:9:int16_t table2D_getAxisValue(table2D*, byte)	4
+../Speeduino/table2d.cpp:181:9:int16_t table2D_getRawValue(table2D*, byte)	4

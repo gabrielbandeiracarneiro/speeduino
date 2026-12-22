@@ -1,0 +1,10 @@
+../Speeduino/table3d_interpolate.h:13:8:table3DGetValueCache::table3DGetValueCache()	1
+../Speeduino/table3d.h:91:1:table3d16RpmLoad::table3d16RpmLoad()	1
+../Speeduino/table3d.h:91:1:table3d8RpmLoad::table3d8RpmLoad()	1
+../Speeduino/table3d.h:91:1:table3d6RpmLoad::table3d6RpmLoad()	1
+../Speeduino/table3d.h:91:1:table3d4RpmLoad::table3d4RpmLoad()	1
+../Speeduino/globals.h:570:8:statuses::statuses()	1
+../Speeduino/globals.cpp:260:6:bool pinIsOutput(byte)	65
+../Speeduino/globals.cpp:313:6:bool pinIsUsed(byte)	10
+../Speeduino/globals.cpp:329:1:void __static_initialization_and_destruction_0()	1
+../Speeduino/globals.cpp:329:1:cpp)	1

@@ -1,0 +1,34 @@
+../Speeduino/compat/SimplyAtomic.h:15:10:AtomicGuard::AtomicGuard()	1
+../Speeduino/compat/SimplyAtomic.h:16:10:AtomicGuard::~AtomicGuard()	1
+../Speeduino/table3d.h:104:1:table3d_value_t get3DTableValue(table3d6RpmLoad*, table3d_axis_t, table3d_axis_t)	1
+../Speeduino/table3d.h:104:1:table3d_value_t get3DTableValue(table3d4RpmLoad*, table3d_axis_t, table3d_axis_t)	1
+../Speeduino/table3d.h:104:1:table3d_value_t get3DTableValue(table3d8RpmLoad*, table3d_axis_t, table3d_axis_t)	1
+../Speeduino/table3d.h:104:1:table3d_value_t get3DTableValue(table3d16RpmLoad*, table3d_axis_t, table3d_axis_t)	1
+../Speeduino/maths.h:109:24:uint16_t div100(uint16_t)	1
+../Speeduino/maths.h:130:24:uint32_t div100(uint32_t)	1
+../Speeduino/maths.h:142:19:int div100(int)	2
+../Speeduino/maths.h:180:24:uint32_t percentage(uint8_t, uint32_t)	1
+../Speeduino/maths.h:211:23:int16_t nudge(int16_t, int16_t, int16_t, int16_t)	3
+../Speeduino/maths.h:240:24:uint16_t udiv_32_16(uint32_t, uint16_t)	1
+../Speeduino/crankMaths.h:13:23:int16_t ignitionLimits(int16_t)	1
+../Speeduino/crankMaths.h:24:23:int16_t injectorLimits(int16_t)	3
+../Speeduino/comms_legacy.h:52:13:bool serialTransmitInProgress()	7
+../Speeduino/comms_legacy.h:67:13:bool serialRecieveInProgress()	3
+../Speeduino/schedule_calcs.hpp:57:24:uint32_t _calculateIgnitionTimeout(const IgnitionSchedule&, int16_t, int16_t)	5
+../Speeduino/schedule_calcs.hpp:76:24:uint16_t _adjustToIgnChannel(int, int)	2
+../Speeduino/speeduino.cpp:64:6:void setup()	1
+../Speeduino/speeduino.cpp:70:17:uint16_t applyFuelTrimToPW(trimTable3d*, int16_t, int16_t, uint16_t)	1
+../Speeduino/speeduino.cpp:101:37:void loop()	302
+../Speeduino/speeduino.cpp:1223:10:uint16_t PW(int, byte, long int, uint16_t, int)	22
+../Speeduino/speeduino.cpp:1296:6:byte getVE1()	4
+../Speeduino/speeduino.cpp:1325:6:byte getAdvance1()	4
+../Speeduino/speeduino.cpp:1354:6:void calculateIgnitionAngles(uint16_t)	65
+../Speeduino/speeduino.cpp:1463:10:uint16_t calculatePWLimit()	7
+../Speeduino/speeduino.cpp:1493:6:void calculateStaging(uint32_t)	25
+../Speeduino/speeduino.cpp:1689:6:void checkLaunchAndFlatShift()	20
+../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 7]	1
+../Speeduino/bit_shifts.h:44:24:uint32_t lshift(uint32_t) [with unsigned char b = 7]	1
+../Speeduino/bit_shifts.h:44:24:uint32_t lshift(uint32_t) [with unsigned char b = 6]	1
+../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 6]	1
+../Speeduino/bit_shifts.h:44:24:uint32_t lshift(uint32_t) [with unsigned char b = 5]	1
+../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 5]	1
