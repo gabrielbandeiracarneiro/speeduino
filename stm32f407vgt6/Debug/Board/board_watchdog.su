@@ -1,0 +1,8 @@
+../Drivers/CMSIS/Include/core_cm4.h:1722:22:void __NVIC_DisableIRQ(IRQn_Type)	16	static,ignoring_inline_asm
+../Board/board_gpio.h:20:27:constexpr uint32_t board_bsrr_inactive(uint32_t, int)	16	static
+../Board/board_watchdog.cpp:30:13:void {anonymous}::gpio_make_output(GPIO_TypeDef*, uint32_t)	32	static
+../Board/board_watchdog.cpp:47:17:void board_watchdog_safe_outputs_early()	16	static,ignoring_inline_asm
+../Board/board_watchdog.cpp:69:17:void board_watchdog_safe_outputs()	16	static
+../Board/board_watchdog.cpp:95:17:void board_watchdog_start()	4	static
+../Board/board_watchdog.cpp:120:17:void board_watchdog_kick()	4	static
+../Board/board_watchdog.cpp:128:17:void board_watchdog_tick_1ms()	8	static

@@ -19,8 +19,8 @@
 ../Speeduino/pages.cpp:151:14:byte& get_raw_location(page_iterator_t&, uint16_t)	16	static
 ../Speeduino/pages.cpp:156:13:byte get_table_value(page_iterator_t&, uint16_t)	56	static
 ../Speeduino/pages.cpp:164:13:byte get_value(page_iterator_t&, uint16_t)	16	static
-../Speeduino/pages.cpp:177:13:void set_table_value(page_iterator_t&, uint16_t, byte)	56	static
-../Speeduino/pages.cpp:185:13:void set_value(page_iterator_t&, byte, uint16_t)	16	static
+../Speeduino/pages.cpp:177:13:void set_table_value(page_iterator_t&, uint16_t, byte)	64	static
+../Speeduino/pages.cpp:185:13:void set_value(page_iterator_t&, byte, uint16_t)	24	static
 ../Speeduino/pages.cpp:228:30:const page_iterator_t create_end_iterator(uint8_t, uint16_t)	16	static
 ../Speeduino/pages.cpp:247:30:const page_iterator_t create_table_iterator(void*, table_type_t, uint8_t, uint16_t, uint16_t)	24	static
 ../Speeduino/pages.cpp:271:30:const page_iterator_t create_raw_iterator(void*, uint8_t, uint16_t, uint16_t)	24	static
@@ -74,7 +74,7 @@
 ../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 4; short unsigned int min = 128]	4	static
 ../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 6; short unsigned int min = 128]	4	static
 ../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 9; short unsigned int min = 192]	4	static
-../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 10; short unsigned int min = 192]	4	static
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 10; short unsigned int min = 194]	4	static
 ../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 13; short unsigned int min = 128]	4	static
 ../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 15; short unsigned int min = 256]	4	static
 ../Speeduino/pages.cpp:132:25:offset_to_table<table_t>::table_location offset_to_table<table_t>::get_table_location() const [with table_t = table3d6RpmLoad]	24	static

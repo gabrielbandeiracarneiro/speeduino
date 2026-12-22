@@ -1,6 +1,6 @@
 ../Speeduino/compat/SimplyAtomic.h:15:10:AtomicGuard::AtomicGuard()	24	static,ignoring_inline_asm
 ../Speeduino/compat/SimplyAtomic.h:16:10:AtomicGuard::~AtomicGuard()	24	static,ignoring_inline_asm
-../Speeduino/globals.h:700:20:bool HasAnySyncUnsafe(const statuses&)	16	static
+../Speeduino/globals.h:704:20:bool HasAnySyncUnsafe(const statuses&)	16	static
 ../Speeduino/maths.h:240:24:uint16_t udiv_32_16(uint32_t, uint16_t)	16	static
 ../Speeduino/maths.h:339:24:uint16_t LOW_PASS_FILTER(uint16_t, uint8_t, uint16_t)	16	static
 ../Speeduino/maths.h:344:23:int16_t LOW_PASS_FILTER(int16_t, uint8_t, int16_t)	16	static
@@ -59,9 +59,9 @@
 ../Speeduino/sensors.cpp:857:9:uint8_t getAnalogKnock()	16	static
 ../Speeduino/sensors.cpp:873:6:void flexPulse()	24	static
 ../Speeduino/sensors.cpp:891:6:void knockPulse()	4	static
-../Speeduino/sensors.cpp:904:6:void vssPulse()	16	static
-../Speeduino/sensors.cpp:914:10:uint16_t readAuxanalog(uint8_t)	16	static
-../Speeduino/sensors.cpp:919:10:uint16_t readAuxdigital(uint8_t)	24	static
+../Speeduino/sensors.cpp:904:6:void vssPulse()	8	static
+../Speeduino/sensors.cpp:921:10:uint16_t readAuxanalog(uint8_t)	16	static
+../Speeduino/sensors.cpp:926:10:uint16_t readAuxdigital(uint8_t)	24	static
 ../Speeduino/maths.h:316:17:T LOW_PASS_FILTER_8BIT(T, uint8_t, T) [with T = short unsigned int; TPrime = long unsigned int]	32	static
 ../Speeduino/maths.h:316:17:T LOW_PASS_FILTER_8BIT(T, uint8_t, T) [with T = short int; TPrime = long int]	32	static
 ../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 10]	16	static

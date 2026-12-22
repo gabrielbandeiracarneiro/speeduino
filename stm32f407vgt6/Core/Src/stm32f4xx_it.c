@@ -223,11 +223,6 @@ void SysTick_Handler(void)
 /* please refer to the startup file (startup_stm32f4xx.s).                    */
 /******************************************************************************/
 
-/* EXTI0/1/4: donos = Board/board_irq.cpp (bare-metal CMSIS). O CubeMX os
- * regenerou aqui (simbolos duplicados) - removidos. Para NAO voltarem a
- * regenerar, desmarque EXTI0/1/4 na aba NVIC do CubeMX; o initBoard()
- * habilita esses NVIC em runtime. */
-
 /**
   * @brief This function handles CAN1 RX0 interrupts.
   */
@@ -242,10 +237,6 @@ void CAN1_RX0_IRQHandler(void)
   /* USER CODE END CAN1_RX0_IRQn 1 */
 }
 
-/* TIM1_CC/TIM2/TIM3: donos = Board/board_irq.cpp (bare-metal). Removidos
- * (CubeMX regenerou -> duplicados). Desmarque TIM1_CC/TIM2/TIM3 na aba NVIC
- * do CubeMX para nao regenerarem; o initBoard() habilita os NVIC. */
-
 /**
   * @brief This function handles USART1 global interrupt.
   */
@@ -258,23 +249,6 @@ void USART1_IRQHandler(void)
   /* USER CODE BEGIN USART1_IRQn 1 */
 
   /* USER CODE END USART1_IRQn 1 */
-}
-
-/* TIM5: dono = Board/board_irq.cpp (bare-metal). Removido (CubeMX regenerou
- * -> duplicado). Desmarque TIM5 na aba NVIC do CubeMX para nao regenerar. */
-
-/**
-  * @brief This function handles TIM6 global interrupt, DAC1 and DAC2 underrun error interrupts.
-  */
-void TIM6_DAC_IRQHandler(void)
-{
-  /* USER CODE BEGIN TIM6_DAC_IRQn 0 */
-
-  /* USER CODE END TIM6_DAC_IRQn 0 */
-  HAL_TIM_IRQHandler(&htim6);
-  /* USER CODE BEGIN TIM6_DAC_IRQn 1 */
-
-  /* USER CODE END TIM6_DAC_IRQn 1 */
 }
 
 /**

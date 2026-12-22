@@ -1,5 +1,5 @@
-../Speeduino/board_f407_speeduino.h:195:20:void IDLE_TIMER_ENABLE()	1
-../Speeduino/board_f407_speeduino.h:196:20:void IDLE_TIMER_DISABLE()	1
+../Speeduino/board_f407_speeduino.h:199:20:void IDLE_TIMER_ENABLE()	1
+../Speeduino/board_f407_speeduino.h:200:20:void IDLE_TIMER_DISABLE()	1
 ../Speeduino/maths.h:130:24:uint32_t div100(uint32_t)	1
 ../Speeduino/maths.h:180:24:uint32_t percentage(uint8_t, uint32_t)	1
 ../Speeduino/maths.h:240:24:uint16_t udiv_32_16(uint32_t, uint16_t)	1

@@ -1,2 +1,2 @@
-../Speeduino/compat/stm32_core.h:285:3:SPISettings::SPISettings(uint32_t, uint8_t, uint8_t)	1
+../Speeduino/compat/stm32_core.h:290:3:SPISettings::SPISettings(uint32_t, uint8_t, uint8_t)	1
 ../Speeduino/acc_mc33810.cpp:28:6:void initMC33810()	1

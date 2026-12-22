@@ -40,7 +40,7 @@ Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.o: \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h \
  ../Speeduino/compat/stm32_pins.h \
  ../Speeduino/src/SPIAsEEPROM/winbondflash.h ../Core/Inc/SPI.h \
- ../Core/Inc/main.h
+ ../Core/Inc/main.h ../Board/board_watchdog.h
 ../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.h:
 ../Speeduino/compat/stm32_core.h:
 ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h:
@@ -83,3 +83,4 @@ Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.o: \
 ../Speeduino/src/SPIAsEEPROM/winbondflash.h:
 ../Core/Inc/SPI.h:
 ../Core/Inc/main.h:
+../Board/board_watchdog.h:

@@ -1,4 +1,4 @@
-../Speeduino/compat/stm32_core.h:222:8:void Stream::println(const char*)	1
+../Speeduino/compat/stm32_core.h:227:8:void Stream::println(const char*)	1
 ../Speeduino/comms.cpp:115:6:bool isRxTimeout()	1
 ../Speeduino/comms.cpp:125:6:void flushRXbuffer()	2
 ../Speeduino/comms.cpp:135:43:uint32_t reverse_bytes(uint32_t)	1

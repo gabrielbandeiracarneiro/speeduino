@@ -1,4 +1,5 @@
 "./Board/board_irq.o"
+"./Board/board_watchdog.o"
 "./Core/Src/adc.o"
 "./Core/Src/can.o"
 "./Core/Src/dma.o"
@@ -75,6 +76,7 @@
 "./Speeduino/updates.o"
 "./Speeduino/utilities.o"
 "./Speeduino/compat/SerialUSBCDC.o"
+"./Speeduino/compat/stm32_can.o"
 "./Speeduino/compat/stm32_core.o"
 "./Speeduino/src/FastCRC/FastCRChw.o"
 "./Speeduino/src/FastCRC/FastCRCsw.o"

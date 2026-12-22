@@ -1,0 +1,11 @@
+../Speeduino/maths.h:130:24:uint32_t div100(uint32_t)	1
+../Speeduino/compat/stm32_can.cpp:29:20:void can_prepare_std_frame(uint32_t)	1
+../Speeduino/compat/stm32_can.cpp:42:13:void can_tx_nonblocking()	1
+../Speeduino/compat/stm32_can.cpp:59:6:void initCAN()	1
+../Speeduino/compat/stm32_can.cpp:84:5:int CAN_read()	1
+../Speeduino/compat/stm32_can.cpp:91:6:void CAN_write()	1
+../Speeduino/compat/stm32_can.cpp:95:6:void sendCANBroadcast(uint8_t)	6
+../Speeduino/compat/stm32_can.cpp:137:6:void DashMessage(uint16_t)	14
+../Speeduino/compat/stm32_can.cpp:288:6:void can_Command()	1
+../Speeduino/compat/stm32_can.cpp:292:6:void receiveCANwbo()	1
+../Speeduino/compat/stm32_can.cpp:296:6:void readAuxCanBus()	1

@@ -130,7 +130,10 @@ uint32_t pinIsReserved(uint32_t pin) {
     case PD0: case PD1:
     // Triggers, VSS (PA8), A/C request, LED (PA1), saidas fixas, reles,
     // tach, pinos dummy (PA3)
-    case PE0: case PE1: case PA2: case PA3: case PA8: case PA1:
+    // PE0: liberado (crank movido para PA6/TIM3_CH1)
+    case PE1: case PA2: case PA3: case PA8: case PA1:
+    // PA6: crank input capture (TIM3_CH1)
+    case PA6:
     case PD12: case PD13: case PD14: case PD15:
     case PD7: case PB9: case PE2: case PE5: case PE7:
     case PE3: case PE6: case PC6: case PC7: case PD3: case PE9: case PC13:
@@ -213,10 +216,13 @@ int  analogReadResolution(int bits) {
 /* ------------------------------------------------------------------ */
 /* attachInterrupt: registro de ISR + borda EXTI                        */
 /*                                                                      */
-/* Linhas usadas: PE0=crank(0), PE1=cam(1), PD4=flex(4). A ISR e        */
-/* despachada pelos hooks board_on_* sobrescritos abaixo.               */
+/* Linhas EXTI usadas: PE1=cam(1), PD4=flex(4).                         */
+/* CRANK agora usa TIM3_CH1 Input Capture (PA6) em vez de EXTI0.        */
+/* VSS usa TIM1_CH1 Input Capture (PA8).                                */
+/*                                                                      */
+/* Os hooks board_on_* (definidos fracos em Board/board_irq.cpp) sao    */
+/* sobrescritos aqui para despachar a ISR registrada.                   */
 /* ------------------------------------------------------------------ */
-static void (*volatile g_crankIsr)(void) = nullptr;
 static void (*volatile g_camIsr)(void)   = nullptr;
 static void (*volatile g_flexIsr)(void)  = nullptr;
 static void (*volatile g_vssIsr)(void)   = nullptr;
@@ -227,10 +233,7 @@ void attachInterrupt(uint32_t pin, void (*userFunc)(void), int mode) {
   const bool rising  = (mode == RISING) || (mode == CHANGE);
   const bool falling = (mode == FALLING) || (mode == CHANGE);
 
-  if (port == GPIOE && pinNo == BOARD_PIN_CRANK) {
-    g_crankIsr = userFunc;
-    board_exti_set_edge(BOARD_EXTI_LINE_CRANK, rising, falling);
-  } else if (port == GPIOE && pinNo == BOARD_PIN_CAM) {
+  if (port == GPIOE && pinNo == BOARD_PIN_CAM) {
     g_camIsr = userFunc;
     board_exti_set_edge(BOARD_EXTI_LINE_CAM, rising, falling);
   } else if (port == GPIOD && pinNo == BOARD_PIN_FLEX) {
@@ -244,26 +247,29 @@ void attachInterrupt(uint32_t pin, void (*userFunc)(void), int mode) {
     TIM1->DIER |= TIM_DIER_CC1IE;
     TIM1->CR1 |= TIM_CR1_CEN;
   }
+  // CRANK (PE0) nao usa mais EXTI: foi movido para TIM3_CH1 Input Capture (PA6).
+  // Nao facemos nada aqui para PE0/EXTI0.
 }
 
 void detachInterrupt(uint32_t pin) {
   const GPIO_TypeDef* port = digitalPinToPort(pin);
   const uint32_t pinNo = pin & 0xF;
-  if (port == GPIOE && pinNo == BOARD_PIN_CRANK) { g_crankIsr = nullptr; }
-  else if (port == GPIOE && pinNo == BOARD_PIN_CAM) { g_camIsr = nullptr; }
+  if (port == GPIOE && pinNo == BOARD_PIN_CAM) { g_camIsr = nullptr; }
   else if (port == GPIOD && pinNo == BOARD_PIN_FLEX) { g_flexIsr = nullptr; }
   else if (port == GPIOA && pinNo == BOARD_PIN_VSS) {
     g_vssIsr = nullptr;
     TIM1->DIER &= ~TIM_DIER_CC1IE;
   }
+  // CRANK nao usa EXTI; nada a fazer para PE0.
 }
 
 /* ------------------------------------------------------------------ */
 /* Glue: sobrescreve os hooks fracos de Board/board_irq.cpp para        */
 /* despachar as ISR registradas via attachInterrupt.                    */
 /* ------------------------------------------------------------------ */
+/* CRANK e tratado diretamente em TIM3_IRQHandler (Input Capture)       */
+/* e chama board_on_crank(ts) com timestamp do CCR1.                   */
 extern "C" {
-void board_on_crank(uint32_t ts) { (void)ts; if (g_crankIsr) g_crankIsr(); }
 void board_on_cam(uint32_t ts)   { (void)ts; if (g_camIsr)   g_camIsr(); }
 void board_on_flex(uint32_t ts)  { (void)ts; if (g_flexIsr)  g_flexIsr(); }
 void board_on_vss(uint32_t ts)   { (void)ts; if (g_vssIsr)   g_vssIsr(); }

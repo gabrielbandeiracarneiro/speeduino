@@ -18,14 +18,14 @@
 ../Speeduino/schedule_calcs.hpp:76:24:uint16_t _adjustToIgnChannel(int, int)	16	static
 ../Speeduino/speeduino.cpp:64:6:void setup()	8	static
 ../Speeduino/speeduino.cpp:70:17:uint16_t applyFuelTrimToPW(trimTable3d*, int16_t, int16_t, uint16_t)	32	static
-../Speeduino/speeduino.cpp:101:37:void loop()	408	static
-../Speeduino/speeduino.cpp:1223:10:uint16_t PW(int, byte, long int, uint16_t, int)	40	static
-../Speeduino/speeduino.cpp:1296:6:byte getVE1()	16	static
-../Speeduino/speeduino.cpp:1325:6:byte getAdvance1()	16	static
-../Speeduino/speeduino.cpp:1354:6:void calculateIgnitionAngles(uint16_t)	320	static
-../Speeduino/speeduino.cpp:1463:10:uint16_t calculatePWLimit()	16	static
-../Speeduino/speeduino.cpp:1493:6:void calculateStaging(uint32_t)	32	static
-../Speeduino/speeduino.cpp:1689:6:void checkLaunchAndFlatShift()	16	static
+../Speeduino/speeduino.cpp:101:37:void loop()	448	static
+../Speeduino/speeduino.cpp:1258:10:uint16_t PW(int, byte, long int, uint16_t, int)	40	static
+../Speeduino/speeduino.cpp:1331:6:byte getVE1()	16	static
+../Speeduino/speeduino.cpp:1360:6:byte getAdvance1()	16	static
+../Speeduino/speeduino.cpp:1389:6:void calculateIgnitionAngles(uint16_t)	320	static
+../Speeduino/speeduino.cpp:1498:10:uint16_t calculatePWLimit()	16	static
+../Speeduino/speeduino.cpp:1528:6:void calculateStaging(uint32_t)	32	static
+../Speeduino/speeduino.cpp:1724:6:void checkLaunchAndFlatShift()	16	static
 ../Speeduino/bit_shifts.h:349:24:uint32_t rshift(uint32_t) [with unsigned char b = 7]	16	static
 ../Speeduino/bit_shifts.h:44:24:uint32_t lshift(uint32_t) [with unsigned char b = 7]	16	static
 ../Speeduino/bit_shifts.h:44:24:uint32_t lshift(uint32_t) [with unsigned char b = 6]	16	static

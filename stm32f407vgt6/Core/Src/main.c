@@ -26,7 +26,6 @@
 #include "usart.h"
 #include "usb_device.h"
 #include "gpio.h"
-//#include "../Speeduino/port_entry.cpp"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */

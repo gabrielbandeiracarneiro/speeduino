@@ -1,7 +1,7 @@
 ../Speeduino/compat/SimplyAtomic.h:15:10:AtomicGuard::AtomicGuard()	24	static,ignoring_inline_asm
 ../Speeduino/compat/SimplyAtomic.h:16:10:AtomicGuard::~AtomicGuard()	24	static,ignoring_inline_asm
-../Speeduino/globals.h:700:20:bool HasAnySyncUnsafe(const statuses&)	16	static
-../Speeduino/globals.h:704:20:bool HasAnySync(const statuses&)	32	static
+../Speeduino/globals.h:704:20:bool HasAnySyncUnsafe(const statuses&)	16	static
+../Speeduino/globals.h:708:20:bool HasAnySync(const statuses&)	32	static
 ../Speeduino/maths.h:211:23:int16_t nudge(int16_t, int16_t, int16_t, int16_t)	16	static
 ../Speeduino/maths.h:287:24:uint16_t udiv_32_16_closest(uint32_t, uint16_t)	16	static
 ../Speeduino/maths.h:344:23:int16_t LOW_PASS_FILTER(int16_t, uint8_t, int16_t)	16	static
@@ -10,7 +10,7 @@
 ../Speeduino/decoders.cpp:48:6:void nullTriggerHandler()	4	static
 ../Speeduino/decoders.cpp:49:10:uint16_t nullGetRPM()	4	static
 ../Speeduino/decoders.cpp:50:5:int nullGetCrankAngle()	4	static
-../Speeduino/decoders.cpp:141:20:void addToothLogEntry(long unsigned int, byte)	32	static
+../Speeduino/decoders.cpp:141:20:void addToothLogEntry(long unsigned int, byte)	24	static
 ../Speeduino/decoders.cpp:212:6:void loggerPrimaryISR()	16	static
 ../Speeduino/decoders.cpp:246:6:void loggerSecondaryISR()	8	static
 ../Speeduino/decoders.cpp:271:6:void loggerTertiaryISR()	8	static

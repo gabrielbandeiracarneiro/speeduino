@@ -74,7 +74,7 @@
 ../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 4; short unsigned int min = 128]	1
 ../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 6; short unsigned int min = 128]	1
 ../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 9; short unsigned int min = 192]	1
-../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 10; short unsigned int min = 192]	1
+../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 10; short unsigned int min = 194]	1
 ../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 13; short unsigned int min = 128]	1
 ../Speeduino/pages.cpp:201:20:void check_size() [with unsigned char pageNum = 15; short unsigned int min = 256]	1
 ../Speeduino/pages.cpp:132:25:offset_to_table<table_t>::table_location offset_to_table<table_t>::get_table_location() const [with table_t = table3d6RpmLoad]	3

@@ -44,7 +44,8 @@ Speeduino/updates.o: ../Speeduino/updates.cpp ../Speeduino/globals.h \
  ../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.h \
  ../Speeduino/src/SPIAsEEPROM/winbondflash.h ../Core/Inc/SPI.h \
  ../Core/Inc/main.h ../Speeduino/storage.h ../Speeduino/sensors.h \
- ../Speeduino/updates.h ../Speeduino/pages.h ../Speeduino/comms_CAN.h
+ ../Speeduino/updates.h ../Speeduino/pages.h ../Speeduino/comms_CAN.h \
+ ../Speeduino/compat/stm32_can.h
 ../Speeduino/globals.h:
 ../Speeduino/compat/stm32_core.h:
 ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h:
@@ -102,3 +103,4 @@ Speeduino/updates.o: ../Speeduino/updates.cpp ../Speeduino/globals.h \
 ../Speeduino/updates.h:
 ../Speeduino/pages.h:
 ../Speeduino/comms_CAN.h:
+../Speeduino/compat/stm32_can.h:

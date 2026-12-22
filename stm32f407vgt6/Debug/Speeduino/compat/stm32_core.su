@@ -1,14 +1,14 @@
-../Speeduino/compat/stm32_core.h:204:16:virtual void Stream::begin(long unsigned int)	16	static
-../Speeduino/compat/stm32_core.h:205:16:virtual void Stream::end()	16	static
-../Speeduino/compat/stm32_core.h:206:16:virtual int Stream::available()	16	static
-../Speeduino/compat/stm32_core.h:207:16:virtual int Stream::peek()	16	static
-../Speeduino/compat/stm32_core.h:208:16:virtual int Stream::read()	16	static
-../Speeduino/compat/stm32_core.h:209:18:virtual size_t Stream::write(uint8_t)	16	static
-../Speeduino/compat/stm32_core.h:210:18:virtual size_t Stream::write(const uint8_t*, size_t)	24	static
-../Speeduino/compat/stm32_core.h:211:18:virtual size_t Stream::write(const char*)	24	static
-../Speeduino/compat/stm32_core.h:212:18:virtual size_t Stream::availableForWrite()	16	static
-../Speeduino/compat/stm32_core.h:213:16:virtual void Stream::flush()	16	static
-../Speeduino/compat/stm32_core.h:299:3:SPIClass::SPIClass(uint32_t, uint32_t, uint32_t)	24	static
+../Speeduino/compat/stm32_core.h:209:16:virtual void Stream::begin(long unsigned int)	16	static
+../Speeduino/compat/stm32_core.h:210:16:virtual void Stream::end()	16	static
+../Speeduino/compat/stm32_core.h:211:16:virtual int Stream::available()	16	static
+../Speeduino/compat/stm32_core.h:212:16:virtual int Stream::peek()	16	static
+../Speeduino/compat/stm32_core.h:213:16:virtual int Stream::read()	16	static
+../Speeduino/compat/stm32_core.h:214:18:virtual size_t Stream::write(uint8_t)	16	static
+../Speeduino/compat/stm32_core.h:215:18:virtual size_t Stream::write(const uint8_t*, size_t)	24	static
+../Speeduino/compat/stm32_core.h:216:18:virtual size_t Stream::write(const char*)	24	static
+../Speeduino/compat/stm32_core.h:217:18:virtual size_t Stream::availableForWrite()	16	static
+../Speeduino/compat/stm32_core.h:218:16:virtual void Stream::flush()	16	static
+../Speeduino/compat/stm32_core.h:304:3:SPIClass::SPIClass(uint32_t, uint32_t, uint32_t)	24	static
 ../Speeduino/compat/stm32_core.cpp:24:15:GPIO_TypeDef* digitalPinToPort(uint32_t)	24	static
 ../Speeduino/compat/stm32_core.cpp:29:10:uint32_t digitalPinToBitMask(uint32_t)	16	static
 ../Speeduino/compat/stm32_core.cpp:33:20:volatile uint32_t* portOutputRegister(GPIO_TypeDef*)	16	static
@@ -17,44 +17,44 @@
 ../Speeduino/compat/stm32_core.cpp:48:15:long unsigned int millis()	8	static
 ../Speeduino/compat/stm32_core.cpp:57:6:void delay(long unsigned int)	24	static
 ../Speeduino/compat/stm32_core.cpp:63:6:void delayMicroseconds(unsigned int)	24	static
-../Speeduino/compat/stm32_core.cpp:71:6:void pinMode(uint32_t, uint32_t)	32	static
-../Speeduino/compat/stm32_core.cpp:89:6:void digitalWrite(uint32_t, uint32_t)	24	static
-../Speeduino/compat/stm32_core.cpp:97:5:int digitalRead(uint32_t)	32	static
-../Speeduino/compat/stm32_core.cpp:103:10:uint32_t pinIsReserved(uint32_t)	16	static
-../Speeduino/compat/stm32_core.cpp:112:5:int analogRead(uint32_t)	16	static
-../Speeduino/compat/stm32_core.cpp:117:6:void analogWrite(uint32_t, int)	16	static
-../Speeduino/compat/stm32_core.cpp:121:6:void analogWriteResolution(int)	16	static
-../Speeduino/compat/stm32_core.cpp:122:6:int analogReadResolution(int)	16	static
-../Speeduino/compat/stm32_core.cpp:135:6:void attachInterrupt(uint32_t, void (*)(), int)	88	static
-../Speeduino/compat/stm32_core.cpp:154:6:void detachInterrupt(uint32_t)	24	static
-../Speeduino/compat/stm32_core.cpp:167:6:void board_on_crank(uint32_t)	16	static
-../Speeduino/compat/stm32_core.cpp:168:6:void board_on_cam(uint32_t)	16	static
-../Speeduino/compat/stm32_core.cpp:169:6:void board_on_flex(uint32_t)	16	static
-../Speeduino/compat/stm32_core.cpp:170:6:void board_on_vss(uint32_t)	16	static
-../Speeduino/compat/stm32_core.h:201:7:constexpr Stream::Stream()	16	static
-../Speeduino/compat/stm32_core.cpp:182:1:SerialUART::SerialUART()	16	static
-../Speeduino/compat/stm32_core.cpp:184:6:virtual void SerialUART::begin(long unsigned int)	16	static
-../Speeduino/compat/stm32_core.cpp:190:5:virtual int SerialUART::available()	16	static
-../Speeduino/compat/stm32_core.cpp:194:5:virtual int SerialUART::peek()	16	static
-../Speeduino/compat/stm32_core.cpp:198:5:virtual int SerialUART::read()	24	static
-../Speeduino/compat/stm32_core.cpp:205:8:virtual size_t SerialUART::write(uint8_t)	16	static
-../Speeduino/compat/stm32_core.cpp:210:8:virtual size_t SerialUART::write(const uint8_t*, size_t)	24	static
-../Speeduino/compat/stm32_core.cpp:216:8:virtual size_t SerialUART::availableForWrite()	16	static
-../Speeduino/compat/stm32_core.cpp:217:6:virtual void SerialUART::flush()	16	static
-../Speeduino/compat/stm32_core.cpp:219:6:void SerialUART::irqRx()	24	static
-../Speeduino/compat/stm32_core.cpp:229:17:void HAL_UART_RxCpltCallback(UART_HandleTypeDef*)	16	static
-../Speeduino/compat/stm32_core.cpp:246:6:void SPIClass::begin()	16	static
-../Speeduino/compat/stm32_core.cpp:250:6:void SPIClass::end()	16	static
-../Speeduino/compat/stm32_core.cpp:254:6:void SPIClass::beginTransaction(const SPISettings&)	16	static
-../Speeduino/compat/stm32_core.cpp:260:6:void SPIClass::endTransaction()	16	static
-../Speeduino/compat/stm32_core.cpp:264:9:uint8_t SPIClass::transfer(uint8_t)	24	static
-../Speeduino/compat/stm32_core.cpp:274:10:uint16_t SPIClass::transfer16(uint16_t)	24	static
-../Speeduino/compat/stm32_core.cpp:279:10:uint32_t SPIClass::transfer32(uint32_t)	32	static
-../Speeduino/compat/stm32_core.cpp:293:10:uint16_t freeRam()	4	static
-../Speeduino/compat/stm32_core.cpp:299:15:long unsigned int pulseIn(uint32_t, uint32_t, long unsigned int)	24	static
-../Speeduino/compat/stm32_core.cpp:304:6:void shiftOut(uint32_t, uint32_t, uint8_t, uint8_t)	24	static
-../Speeduino/compat/stm32_core.cpp:308:6:void tone(uint32_t, unsigned int, long unsigned int)	24	static
-../Speeduino/compat/stm32_core.cpp:312:6:void noTone(uint32_t)	16	static
-../Speeduino/compat/stm32_core.cpp:314:6:void _init()	4	static
-../Speeduino/compat/stm32_core.cpp:314:77:void __static_initialization_and_destruction_0()	8	static
-../Speeduino/compat/stm32_core.cpp:314:77:cpp)	8	static
+../Speeduino/compat/stm32_core.cpp:71:6:void pinMode(uint32_t, uint32_t)	56	static,ignoring_inline_asm
+../Speeduino/compat/stm32_core.cpp:103:6:void digitalWrite(uint32_t, uint32_t)	24	static
+../Speeduino/compat/stm32_core.cpp:111:5:int digitalRead(uint32_t)	32	static
+../Speeduino/compat/stm32_core.cpp:117:10:uint32_t pinIsReserved(uint32_t)	16	static
+../Speeduino/compat/stm32_core.cpp:165:6:void board_adc_start()	16	static
+../Speeduino/compat/stm32_core.cpp:194:5:int analogRead(uint32_t)	24	static
+../Speeduino/compat/stm32_core.cpp:206:6:void analogWrite(uint32_t, int)	16	static
+../Speeduino/compat/stm32_core.cpp:210:6:void analogWriteResolution(int)	16	static
+../Speeduino/compat/stm32_core.cpp:211:6:int analogReadResolution(int)	16	static
+../Speeduino/compat/stm32_core.cpp:230:6:void attachInterrupt(uint32_t, void (*)(), int)	72	static
+../Speeduino/compat/stm32_core.cpp:254:6:void detachInterrupt(uint32_t)	24	static
+../Speeduino/compat/stm32_core.cpp:273:6:void board_on_cam(uint32_t)	16	static
+../Speeduino/compat/stm32_core.cpp:274:6:void board_on_flex(uint32_t)	16	static
+../Speeduino/compat/stm32_core.cpp:275:6:void board_on_vss(uint32_t)	16	static
+../Speeduino/compat/stm32_core.h:206:7:constexpr Stream::Stream()	16	static
+../Speeduino/compat/stm32_core.cpp:287:1:SerialUART::SerialUART()	16	static
+../Speeduino/compat/stm32_core.cpp:289:6:virtual void SerialUART::begin(long unsigned int)	16	static
+../Speeduino/compat/stm32_core.cpp:295:5:virtual int SerialUART::available()	16	static
+../Speeduino/compat/stm32_core.cpp:299:5:virtual int SerialUART::peek()	16	static
+../Speeduino/compat/stm32_core.cpp:303:5:virtual int SerialUART::read()	24	static
+../Speeduino/compat/stm32_core.cpp:310:8:virtual size_t SerialUART::write(uint8_t)	16	static
+../Speeduino/compat/stm32_core.cpp:315:8:virtual size_t SerialUART::write(const uint8_t*, size_t)	24	static
+../Speeduino/compat/stm32_core.cpp:321:8:virtual size_t SerialUART::availableForWrite()	16	static
+../Speeduino/compat/stm32_core.cpp:322:6:virtual void SerialUART::flush()	16	static
+../Speeduino/compat/stm32_core.cpp:324:6:void SerialUART::irqRx()	24	static
+../Speeduino/compat/stm32_core.cpp:334:17:void HAL_UART_RxCpltCallback(UART_HandleTypeDef*)	16	static
+../Speeduino/compat/stm32_core.cpp:351:6:void SPIClass::begin()	16	static
+../Speeduino/compat/stm32_core.cpp:355:6:void SPIClass::end()	16	static
+../Speeduino/compat/stm32_core.cpp:359:6:void SPIClass::beginTransaction(const SPISettings&)	16	static
+../Speeduino/compat/stm32_core.cpp:365:6:void SPIClass::endTransaction()	16	static
+../Speeduino/compat/stm32_core.cpp:369:9:uint8_t SPIClass::transfer(uint8_t)	24	static
+../Speeduino/compat/stm32_core.cpp:379:10:uint16_t SPIClass::transfer16(uint16_t)	24	static
+../Speeduino/compat/stm32_core.cpp:384:10:uint32_t SPIClass::transfer32(uint32_t)	32	static
+../Speeduino/compat/stm32_core.cpp:398:10:uint16_t freeRam()	4	static
+../Speeduino/compat/stm32_core.cpp:404:15:long unsigned int pulseIn(uint32_t, uint32_t, long unsigned int)	24	static
+../Speeduino/compat/stm32_core.cpp:409:6:void shiftOut(uint32_t, uint32_t, uint8_t, uint8_t)	24	static
+../Speeduino/compat/stm32_core.cpp:413:6:void tone(uint32_t, unsigned int, long unsigned int)	24	static
+../Speeduino/compat/stm32_core.cpp:417:6:void noTone(uint32_t)	16	static
+../Speeduino/compat/stm32_core.cpp:419:6:void _init()	4	static
+../Speeduino/compat/stm32_core.cpp:419:77:void __static_initialization_and_destruction_0()	8	static
+../Speeduino/compat/stm32_core.cpp:419:77:cpp)	8	static

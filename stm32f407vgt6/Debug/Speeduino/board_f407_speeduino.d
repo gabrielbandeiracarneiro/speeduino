@@ -47,7 +47,7 @@ Speeduino/board_f407_speeduino.o: ../Speeduino/board_f407_speeduino.cpp \
  ../Speeduino/scheduler.h ../Speeduino/crankMaths.h ../Speeduino/maths.h \
  ../Speeduino/bit_shifts.h ../Speeduino/idle.h ../Board/board_hooks.h \
  ../Speeduino/comms_secondary.h ../Speeduino/compat/SerialUSBCDC.h \
- ../Speeduino/compat/stm32_core.h
+ ../Speeduino/compat/stm32_core.h ../Board/board_watchdog.h
 ../Speeduino/board_f407_speeduino.h:
 ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h:
 ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h:
@@ -109,3 +109,4 @@ Speeduino/board_f407_speeduino.o: ../Speeduino/board_f407_speeduino.cpp \
 ../Speeduino/comms_secondary.h:
 ../Speeduino/compat/SerialUSBCDC.h:
 ../Speeduino/compat/stm32_core.h:
+../Board/board_watchdog.h:

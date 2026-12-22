@@ -44,9 +44,10 @@ Speeduino/init.o: ../Speeduino/init.cpp ../Speeduino/globals.h \
  ../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.h \
  ../Speeduino/src/SPIAsEEPROM/winbondflash.h ../Core/Inc/SPI.h \
  ../Core/Inc/main.h ../Speeduino/init.h ../Speeduino/storage.h \
- ../Speeduino/updates.h ../Speeduino/speeduino.h ../Speeduino/timers.h \
- ../Speeduino/comms.h ../Speeduino/comms_secondary.h \
- ../Speeduino/comms_CAN.h ../Speeduino/utilities.h \
+ ../Speeduino/pages.h ../Speeduino/updates.h ../Speeduino/speeduino.h \
+ ../Speeduino/timers.h ../Speeduino/comms.h \
+ ../Speeduino/comms_secondary.h ../Speeduino/comms_CAN.h \
+ ../Speeduino/compat/stm32_can.h ../Speeduino/utilities.h \
  ../Speeduino/scheduledIO.h ../Board/board_gpio.h ../Board/board_pins.h \
  ../Speeduino/scheduler.h ../Speeduino/crankMaths.h ../Speeduino/maths.h \
  ../Speeduino/bit_shifts.h ../Speeduino/schedule_calcs.h \
@@ -108,12 +109,14 @@ Speeduino/init.o: ../Speeduino/init.cpp ../Speeduino/globals.h \
 ../Core/Inc/main.h:
 ../Speeduino/init.h:
 ../Speeduino/storage.h:
+../Speeduino/pages.h:
 ../Speeduino/updates.h:
 ../Speeduino/speeduino.h:
 ../Speeduino/timers.h:
 ../Speeduino/comms.h:
 ../Speeduino/comms_secondary.h:
 ../Speeduino/comms_CAN.h:
+../Speeduino/compat/stm32_can.h:
 ../Speeduino/utilities.h:
 ../Speeduino/scheduledIO.h:
 ../Board/board_gpio.h:

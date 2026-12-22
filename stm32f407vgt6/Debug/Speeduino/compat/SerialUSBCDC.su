@@ -1,16 +1,16 @@
-../Speeduino/compat/stm32_core.h:204:16:virtual void Stream::begin(long unsigned int)	16	static
-../Speeduino/compat/stm32_core.h:205:16:virtual void Stream::end()	16	static
-../Speeduino/compat/stm32_core.h:206:16:virtual int Stream::available()	16	static
-../Speeduino/compat/stm32_core.h:207:16:virtual int Stream::peek()	16	static
-../Speeduino/compat/stm32_core.h:208:16:virtual int Stream::read()	16	static
-../Speeduino/compat/stm32_core.h:209:18:virtual size_t Stream::write(uint8_t)	16	static
-../Speeduino/compat/stm32_core.h:210:18:virtual size_t Stream::write(const uint8_t*, size_t)	24	static
-../Speeduino/compat/stm32_core.h:211:18:virtual size_t Stream::write(const char*)	24	static
-../Speeduino/compat/stm32_core.h:212:18:virtual size_t Stream::availableForWrite()	16	static
-../Speeduino/compat/stm32_core.h:213:16:virtual void Stream::flush()	16	static
+../Speeduino/compat/stm32_core.h:209:16:virtual void Stream::begin(long unsigned int)	16	static
+../Speeduino/compat/stm32_core.h:210:16:virtual void Stream::end()	16	static
+../Speeduino/compat/stm32_core.h:211:16:virtual int Stream::available()	16	static
+../Speeduino/compat/stm32_core.h:212:16:virtual int Stream::peek()	16	static
+../Speeduino/compat/stm32_core.h:213:16:virtual int Stream::read()	16	static
+../Speeduino/compat/stm32_core.h:214:18:virtual size_t Stream::write(uint8_t)	16	static
+../Speeduino/compat/stm32_core.h:215:18:virtual size_t Stream::write(const uint8_t*, size_t)	24	static
+../Speeduino/compat/stm32_core.h:216:18:virtual size_t Stream::write(const char*)	24	static
+../Speeduino/compat/stm32_core.h:217:18:virtual size_t Stream::availableForWrite()	16	static
+../Speeduino/compat/stm32_core.h:218:16:virtual void Stream::flush()	16	static
 ../Speeduino/compat/SerialUSBCDC.cpp:14:24:uint32_t cdcTxState()	16	static
 ../Speeduino/compat/SerialUSBCDC.cpp:21:13:bool cdcTxWaitIdle(uint32_t)	16	static
-../Speeduino/compat/stm32_core.h:201:7:constexpr Stream::Stream()	16	static
+../Speeduino/compat/stm32_core.h:206:7:constexpr Stream::Stream()	16	static
 ../Speeduino/compat/SerialUSBCDC.cpp:28:1:SerialUSBCDC::SerialUSBCDC()	16	static
 ../Speeduino/compat/SerialUSBCDC.cpp:30:6:virtual void SerialUSBCDC::begin(long unsigned int)	16	static
 ../Speeduino/compat/SerialUSBCDC.cpp:35:5:virtual int SerialUSBCDC::available()	16	static

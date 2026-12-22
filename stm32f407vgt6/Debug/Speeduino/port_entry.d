@@ -36,7 +36,8 @@ Speeduino/port_entry.o: ../Speeduino/port_entry.cpp \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_usb.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h \
- ../Speeduino/compat/stm32_pins.h ../Speeduino/speeduino.h
+ ../Speeduino/compat/stm32_pins.h ../Speeduino/speeduino.h \
+ ../Board/board_watchdog.h
 ../Speeduino/compat/stm32_core.h:
 ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h:
 ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h:
@@ -76,3 +77,4 @@ Speeduino/port_entry.o: ../Speeduino/port_entry.cpp \
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h:
 ../Speeduino/compat/stm32_pins.h:
 ../Speeduino/speeduino.h:
+../Board/board_watchdog.h:

@@ -53,8 +53,8 @@ Speeduino/speeduino.o: ../Speeduino/speeduino.cpp ../Speeduino/globals.h \
  ../Speeduino/engineProtection.h ../Speeduino/scheduledIO.h \
  ../Board/board_gpio.h ../Board/board_pins.h \
  ../Speeduino/secondaryTables.h ../Speeduino/comms_CAN.h \
- ../Speeduino/schedule_calcs.h ../Speeduino/schedule_calcs.hpp \
- ../Speeduino/compat/rtc_stub.h
+ ../Speeduino/compat/stm32_can.h ../Speeduino/schedule_calcs.h \
+ ../Speeduino/schedule_calcs.hpp ../Speeduino/compat/rtc_stub.h
 ../Speeduino/globals.h:
 ../Speeduino/compat/stm32_core.h:
 ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h:
@@ -130,6 +130,7 @@ Speeduino/speeduino.o: ../Speeduino/speeduino.cpp ../Speeduino/globals.h \
 ../Board/board_pins.h:
 ../Speeduino/secondaryTables.h:
 ../Speeduino/comms_CAN.h:
+../Speeduino/compat/stm32_can.h:
 ../Speeduino/schedule_calcs.h:
 ../Speeduino/schedule_calcs.hpp:
 ../Speeduino/compat/rtc_stub.h:

@@ -44,9 +44,10 @@ Speeduino/comms_secondary.o: ../Speeduino/comms_secondary.cpp \
  ../Speeduino/src/SPIAsEEPROM/SPIAsEEPROM.h \
  ../Speeduino/src/SPIAsEEPROM/winbondflash.h ../Core/Inc/SPI.h \
  ../Core/Inc/main.h ../Speeduino/comms.h ../Speeduino/comms_secondary.h \
- ../Speeduino/comms_CAN.h ../Speeduino/maths.h ../Speeduino/bit_shifts.h \
- ../Speeduino/utilities.h ../Speeduino/comms_legacy.h \
- ../Speeduino/logger.h ../Speeduino/page_crc.h
+ ../Speeduino/comms_CAN.h ../Speeduino/compat/stm32_can.h \
+ ../Speeduino/maths.h ../Speeduino/bit_shifts.h ../Speeduino/utilities.h \
+ ../Speeduino/comms_legacy.h ../Speeduino/logger.h \
+ ../Speeduino/page_crc.h
 ../Speeduino/globals.h:
 ../Speeduino/compat/stm32_core.h:
 ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h:
@@ -102,6 +103,7 @@ Speeduino/comms_secondary.o: ../Speeduino/comms_secondary.cpp \
 ../Speeduino/comms.h:
 ../Speeduino/comms_secondary.h:
 ../Speeduino/comms_CAN.h:
+../Speeduino/compat/stm32_can.h:
 ../Speeduino/maths.h:
 ../Speeduino/bit_shifts.h:
 ../Speeduino/utilities.h:

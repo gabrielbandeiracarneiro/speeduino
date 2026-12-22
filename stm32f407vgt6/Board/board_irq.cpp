@@ -3,12 +3,12 @@
  *
  * Este arquivo e o DONO dos handlers abaixo; as definicoes duplicadas em
  * Core/Src/stm32f4xx_it.c foram removidas. Prioridades NVIC (grupo 4 bits,
- * ja configuradas pelo CubeMX): EXTI0=0, EXTI1=1, TIM5=2, TIM2=3,
- * EXTI4=5, TIM1_CC=5, TIM3=6.
+ * ja configuradas pelo CubeMX): TIM3_IC(crank)=0, EXTI1(cam)=1, TIM5(ign)=2,
+ * TIM2(inj)=3, EXTI4(flex)=5, TIM1_CC(VSS)=5, TIM3_OC(idle)=6.
  *
  * Sem __DSB(): EXTI->PR e rc_w1 (escrever 1 limpa); TIMx->SR tem os flags
  * CCxIF como rc_w0 (escrever 0 limpa, por isso a escrita SR = ~flag). O
- * efeito na linha de interrupcao e imediato; TIM2->CNT e leitura volatile
+ * efeito na linha de interrupcao e imediato; TIM3->CCR1 e leitura volatile
  * de registrador de hardware, nao reordenada pelo compilador.
  * Nenhuma barreira e necessaria neste caminho.
  */
@@ -51,16 +51,11 @@ __attribute__((weak)) void board_on_idle_compare(void) {
 } /* extern "C" */
 
 /* ------------------------------------------------------------------ */
-/* EXTI: crank (linha 0), cam (linha 1), flex (linha 4)                */
-/* TIMESTAMP PRIMEIRO: TIM2->CNT lido como primeira instrucao, antes   */
+/* EXTI: cam (linha 1), flex (linha 4)                                 */
+/* Crank agora usa TIM3_CH1 Input Capture (PA6) em vez de EXTI0.       */
+/* TIMESTAMP PRIMEIRO: TIM3->CCR1 lido como primeira instrucao, antes  */
 /* de limpar o flag ou chamar o hook.                                  */
 /* ------------------------------------------------------------------ */
-extern "C" void EXTI0_IRQHandler() {
-  const uint32_t ts = TIM2->CNT;
-  EXTI->PR = 1u; /* rc_w0: escrever 1 limpa a linha 0 */
-  board_on_crank(ts);
-}
-
 extern "C" void EXTI1_IRQHandler() {
   const uint32_t ts = TIM2->CNT;
   EXTI->PR = 1u << 1;
@@ -71,6 +66,20 @@ extern "C" void EXTI4_IRQHandler() {
   const uint32_t ts = TIM2->CNT;
   EXTI->PR = 1u << 4;
   board_on_flex(ts);
+}
+
+/* ------------------------------------------------------------------ */
+/* TIM3: CH1 Input Capture para CRANK (prioridade 0).                  */
+/* ts = valor capturado em CCR1 (timestamp do bordo lido antes da      */
+/* limpeza do flag; a limpeza de SR nao altera CCR1).                  */
+/* ------------------------------------------------------------------ */
+extern "C" void TIM3_IRQHandler() {
+  const uint32_t trig = TIM3->SR & TIM3->DIER;
+  if (trig & TIM_SR_CC1IF) {
+    const uint32_t ts = TIM3->CCR1;
+    TIM3->SR = ~TIM_SR_CC1IF;
+    board_on_crank(ts);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -127,17 +136,8 @@ extern "C" void TIM5_IRQHandler() {
   }
 }
 
-/* TIM3: passo da lenta, CH1 (prioridade 6). */
-extern "C" void TIM3_IRQHandler() {
-  const uint32_t trig = TIM3->SR & TIM3->DIER;
-  if (trig & TIM_SR_CC1IF) {
-    TIM3->SR = ~TIM_SR_CC1IF;
-    board_on_idle_compare();
-  }
-}
-
 /* TIM1: captura de entrada CH1 em PA8 (VSS), prioridade 5.
- * ts = valor capturado em CCR1 (timestamp do borda lido antes da limpeza
+ * ts = valor capturado em CCR1 (timestamp do bordo lido antes da limpeza
  * do flag; a limpeza de SR nao altera CCR1). */
 extern "C" void TIM1_CC_IRQHandler() {
   const uint32_t trig = TIM1->SR & TIM1->DIER;

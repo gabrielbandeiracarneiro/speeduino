@@ -1,21 +1,21 @@
-../Speeduino/board_f407_speeduino.h:138:20:void FUEL1_TIMER_ENABLE()	1
-../Speeduino/board_f407_speeduino.h:139:20:void FUEL2_TIMER_ENABLE()	1
-../Speeduino/board_f407_speeduino.h:140:20:void FUEL3_TIMER_ENABLE()	1
-../Speeduino/board_f407_speeduino.h:141:20:void FUEL4_TIMER_ENABLE()	1
-../Speeduino/board_f407_speeduino.h:143:20:void FUEL1_TIMER_DISABLE()	1
-../Speeduino/board_f407_speeduino.h:144:20:void FUEL2_TIMER_DISABLE()	1
-../Speeduino/board_f407_speeduino.h:145:20:void FUEL3_TIMER_DISABLE()	1
-../Speeduino/board_f407_speeduino.h:146:20:void FUEL4_TIMER_DISABLE()	1
-../Speeduino/board_f407_speeduino.h:149:20:void IGN1_TIMER_ENABLE()	1
-../Speeduino/board_f407_speeduino.h:150:20:void IGN2_TIMER_ENABLE()	1
-../Speeduino/board_f407_speeduino.h:151:20:void IGN1_TIMER_DISABLE()	1
-../Speeduino/board_f407_speeduino.h:152:20:void IGN2_TIMER_DISABLE()	1
-../Speeduino/board_f407_speeduino.h:155:20:void IGN3_TIMER_ENABLE()	1
-../Speeduino/board_f407_speeduino.h:156:20:void IGN4_TIMER_ENABLE()	1
-../Speeduino/board_f407_speeduino.h:157:20:void IGN5_TIMER_ENABLE()	1
-../Speeduino/board_f407_speeduino.h:158:20:void IGN3_TIMER_DISABLE()	1
-../Speeduino/board_f407_speeduino.h:159:20:void IGN4_TIMER_DISABLE()	1
-../Speeduino/board_f407_speeduino.h:160:20:void IGN5_TIMER_DISABLE()	1
+../Speeduino/board_f407_speeduino.h:142:20:void FUEL1_TIMER_ENABLE()	1
+../Speeduino/board_f407_speeduino.h:143:20:void FUEL2_TIMER_ENABLE()	1
+../Speeduino/board_f407_speeduino.h:144:20:void FUEL3_TIMER_ENABLE()	1
+../Speeduino/board_f407_speeduino.h:145:20:void FUEL4_TIMER_ENABLE()	1
+../Speeduino/board_f407_speeduino.h:147:20:void FUEL1_TIMER_DISABLE()	1
+../Speeduino/board_f407_speeduino.h:148:20:void FUEL2_TIMER_DISABLE()	1
+../Speeduino/board_f407_speeduino.h:149:20:void FUEL3_TIMER_DISABLE()	1
+../Speeduino/board_f407_speeduino.h:150:20:void FUEL4_TIMER_DISABLE()	1
+../Speeduino/board_f407_speeduino.h:153:20:void IGN1_TIMER_ENABLE()	1
+../Speeduino/board_f407_speeduino.h:154:20:void IGN2_TIMER_ENABLE()	1
+../Speeduino/board_f407_speeduino.h:155:20:void IGN1_TIMER_DISABLE()	1
+../Speeduino/board_f407_speeduino.h:156:20:void IGN2_TIMER_DISABLE()	1
+../Speeduino/board_f407_speeduino.h:159:20:void IGN3_TIMER_ENABLE()	1
+../Speeduino/board_f407_speeduino.h:160:20:void IGN4_TIMER_ENABLE()	1
+../Speeduino/board_f407_speeduino.h:161:20:void IGN5_TIMER_ENABLE()	1
+../Speeduino/board_f407_speeduino.h:162:20:void IGN3_TIMER_DISABLE()	1
+../Speeduino/board_f407_speeduino.h:163:20:void IGN4_TIMER_DISABLE()	1
+../Speeduino/board_f407_speeduino.h:164:20:void IGN5_TIMER_DISABLE()	1
 ../Speeduino/maths.h:339:24:uint16_t LOW_PASS_FILTER(uint16_t, uint8_t, uint16_t)	1
 ../Speeduino/scheduler.h:123:3:IgnitionSchedule::IgnitionSchedule(counter_t&, compare_t&, void (&)(), void (&)())	1
 ../Speeduino/scheduler.h:182:3:FuelSchedule::FuelSchedule(counter_t&, compare_t&, void (&)(), void (&)())	1
@@ -28,14 +28,14 @@
 ../Speeduino/scheduler.cpp:259:6:void _setIgnitionScheduleNext(IgnitionSchedule&, long unsigned int, long unsigned int)	2
 ../Speeduino/scheduler.cpp:272:6:void refreshIgnitionSchedule1(long unsigned int)	4
 ../Speeduino/scheduler.cpp:289:13:void beginInjectorPriming()	19
-../Speeduino/scheduler.cpp:366:6:void fuelSchedule1Interrupt()	5
-../Speeduino/scheduler.cpp:376:6:void fuelSchedule2Interrupt()	5
-../Speeduino/scheduler.cpp:386:6:void fuelSchedule3Interrupt()	5
-../Speeduino/scheduler.cpp:396:6:void fuelSchedule4Interrupt()	5
-../Speeduino/scheduler.cpp:489:6:void ignitionSchedule1Interrupt()	6
-../Speeduino/scheduler.cpp:499:6:void ignitionSchedule2Interrupt()	6
-../Speeduino/scheduler.cpp:572:6:void disablePendingFuelSchedule(byte)	9
-../Speeduino/scheduler.cpp:612:6:void disablePendingIgnSchedule(byte)	11
+../Speeduino/scheduler.cpp:399:6:void fuelSchedule1Interrupt()	9
+../Speeduino/scheduler.cpp:409:6:void fuelSchedule2Interrupt()	9
+../Speeduino/scheduler.cpp:419:6:void fuelSchedule3Interrupt()	9
+../Speeduino/scheduler.cpp:429:6:void fuelSchedule4Interrupt()	9
+../Speeduino/scheduler.cpp:522:6:void ignitionSchedule1Interrupt()	6
+../Speeduino/scheduler.cpp:532:6:void ignitionSchedule2Interrupt()	6
+../Speeduino/scheduler.cpp:605:6:void disablePendingFuelSchedule(byte)	9
+../Speeduino/scheduler.cpp:645:6:void disablePendingIgnSchedule(byte)	11
 ../Speeduino/maths.h:316:17:T LOW_PASS_FILTER_8BIT(T, uint8_t, T) [with T = short unsigned int; TPrime = long unsigned int]	1
-../Speeduino/scheduler.cpp:649:1:void __static_initialization_and_destruction_0()	1
-../Speeduino/scheduler.cpp:649:1:cpp)	1
+../Speeduino/scheduler.cpp:682:1:void __static_initialization_and_destruction_0()	1
+../Speeduino/scheduler.cpp:682:1:cpp)	1

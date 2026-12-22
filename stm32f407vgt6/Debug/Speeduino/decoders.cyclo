@@ -1,7 +1,7 @@
 ../Speeduino/compat/SimplyAtomic.h:15:10:AtomicGuard::AtomicGuard()	1
 ../Speeduino/compat/SimplyAtomic.h:16:10:AtomicGuard::~AtomicGuard()	1
-../Speeduino/globals.h:700:20:bool HasAnySyncUnsafe(const statuses&)	3
-../Speeduino/globals.h:704:20:bool HasAnySync(const statuses&)	1
+../Speeduino/globals.h:704:20:bool HasAnySyncUnsafe(const statuses&)	3
+../Speeduino/globals.h:708:20:bool HasAnySync(const statuses&)	1
 ../Speeduino/maths.h:211:23:int16_t nudge(int16_t, int16_t, int16_t, int16_t)	3
 ../Speeduino/maths.h:287:24:uint16_t udiv_32_16_closest(uint32_t, uint16_t)	1
 ../Speeduino/maths.h:344:23:int16_t LOW_PASS_FILTER(int16_t, uint8_t, int16_t)	1

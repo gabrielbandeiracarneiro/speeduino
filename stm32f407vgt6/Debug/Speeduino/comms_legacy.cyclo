@@ -1,9 +1,9 @@
-../Speeduino/compat/stm32_core.h:214:8:void Stream::print(const char*)	1
-../Speeduino/compat/stm32_core.h:215:8:void Stream::print(char)	1
-../Speeduino/compat/stm32_core.h:216:8:void Stream::print(int, int)	1
-../Speeduino/compat/stm32_core.h:221:8:void Stream::println()	1
-../Speeduino/compat/stm32_core.h:222:8:void Stream::println(const char*)	1
-../Speeduino/compat/stm32_core.h:224:8:void Stream::println(int, int)	1
+../Speeduino/compat/stm32_core.h:219:8:void Stream::print(const char*)	1
+../Speeduino/compat/stm32_core.h:220:8:void Stream::print(char)	1
+../Speeduino/compat/stm32_core.h:221:8:void Stream::print(int, int)	1
+../Speeduino/compat/stm32_core.h:226:8:void Stream::println()	1
+../Speeduino/compat/stm32_core.h:227:8:void Stream::println(const char*)	1
+../Speeduino/compat/stm32_core.h:229:8:void Stream::println(int, int)	1
 ../Speeduino/table3d_axes.h:40:17:axis_domain table_axis_iterator::get_domain() const	1
 ../Speeduino/table3d_axes.h:45:26:table_axis_iterator& table_axis_iterator::advance(int8_t)	1
 ../Speeduino/table3d_axes.h:52:26:table_axis_iterator& table_axis_iterator::operator++()	1
